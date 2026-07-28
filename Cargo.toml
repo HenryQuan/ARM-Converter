@@ -1,0 +1,7 @@
+[package]
+name = "arm-enc"
+version = "0.1.0"
+edition = "2021"
+description = "Self-contained ARM32/ARM64 assembler — no external tools needed"
+
+[dependencies]
