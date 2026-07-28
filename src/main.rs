@@ -49,8 +49,8 @@ fn main() {
         };
 
         if let Some((code, mnemonic, operands)) = encode_line(&line) {
-            // Display as big-endian hex (what you see in disassembly)
-            let bytes: [u8; 4] = code.to_be_bytes();
+            // Display as little-endian hex bytes (matching Python converter output)
+            let bytes: [u8; 4] = code.to_le_bytes();
             println!("{:02x}{:02x}{:02x}{:02x}:\t{}\t{}",
                      bytes[0], bytes[1], bytes[2], bytes[3],
                      mnemonic, operands);
