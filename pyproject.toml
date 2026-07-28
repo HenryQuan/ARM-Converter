@@ -1,23 +1,25 @@
 [build-system]
-requires = ["setuptools>=61.0"]
-build-backend = "setuptools.build_meta"
+requires = ["hatchling"]
+build-backend = "hatchling.build"
 
 [project]
 name = "arm_converter"
 version = "0.1.0"
-readme = "README.md"
+description = "Convert ARM instructions to machine code (bundled toolchain)"
 authors = [
     {name = "Yiheng Quan", email = "development.henryquan@gmail.com"},
 ]
-description = "Convert ARM instructions to machine code"
-keywords = ["arm", "converter", "ios"]
-requires-python = ">=3.6"
-classifiers = [
-    "Programming Language :: Python :: 3",
-    "License :: OSI Approved :: GNU Affero General Public License v3",
-    "Operating System :: Microsoft :: Windows",
-    "Topic :: Utilities"
-]
+requires-python = ">=3.8"
+dependencies = []
+
+[project.scripts]
+arm-converter = "arm_converter.__main__:main"
 
 [project.urls]
 Homepage = "https://github.com/HenryQuan/ARM-Converter"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/arm_converter"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/arm_converter/**"]

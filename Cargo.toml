@@ -5,3 +5,16 @@ edition = "2021"
 description = "Self-contained ARM32/ARM64 assembler — no external tools needed"
 
 [dependencies]
+uniffi = { version = "0.32", features = ["cli"] }
+wasm-bindgen = { version = "0.2", optional = true }
+
+[lib]
+crate-type = ["lib", "cdylib", "staticlib"]
+
+[[bin]]
+name = "arm-enc"
+path = "src/main.rs"
+
+[features]
+wasm = ["wasm-bindgen"]
+default = []
