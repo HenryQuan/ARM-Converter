@@ -39,15 +39,20 @@ pub fn parse_reg(s: &str) -> Result<(u8, u8)> {
     }
 }
 
-/// Parse an immediate value (#123, $0x1A, 42, etc.)
+/// Parse an immediate value (#123, $0x1A, -8, 42, etc.)
 pub fn parse_imm(s: &str) -> Result<u64> {
     let s = s.trim().trim_start_matches(|c: char| c == '#' || c == '$');
-    if s.starts_with("0x") || s.starts_with("0X") {
+    if s.starts_with('-') {
+        // Negative value: parse as i64, convert to two's complement u64
+        let val: i64 = s.parse().map_err(|_| Error(format!("bad immediate '{}'", s)))?;
+        Ok(val as u64)
+    } else if s.starts_with("0x") || s.starts_with("0X") {
         u64::from_str_radix(&s[2..], 16)
+            .map_err(|_| Error(format!("bad immediate '{}'", s)))
     } else {
         s.parse::<u64>()
+            .map_err(|_| Error(format!("bad immediate '{}'", s)))
     }
-    .map_err(|_| Error(format!("bad immediate '{}'", s)))
 }
 
 /// Tokenize operands string on commas. Returns trimmed tokens.
@@ -59,27 +64,39 @@ pub fn tokenize(operands: &str) -> Vec<&str> {
         .collect()
 }
 
-/// Check if this is an ARM64 instruction by looking at register names.
+/// Check if this is an ARM64 instruction.
 pub fn is_arm64(mnemonic: &str, operands: &[&str]) -> bool {
-    // Mnemonics that are ARM64-only (or far more common in ARM64)
-    match mnemonic.to_lowercase().as_str() {
-        "nop" | "ret" | "ldp" | "stp" | "adrp" | "adr"
-        | "b" | "bl"
-        | "csel" | "cinc" | "cset" | "csinv" | "csneg"
-        | "mrs" | "msr" | "sxtw" | "sxtb" | "sxth"
-        | "uxtb" | "uxth" => return true,
+    // ARM32-only mnemonics → not ARM64
+    let m_low = mnemonic.to_lowercase();
+    match m_low.as_str() {
+        "push" | "pop" | "bx" | "ldm" | "stm" | "mul" | "mvn" | "tst" | "teq"
+        | "ldrh" | "strh" | "ldrsb" | "ldrsh" => return false,
         _ => {}
     }
-    // Check operands for X/W registers (ARM64 specific)
+    // ARM64-only mnemonics → ARM64
+    match m_low.as_str() {
+        "ret" | "ldp" | "stp" | "adrp" | "adr"
+        | "csel" | "cinc" | "cset" | "csinv" | "csneg"
+        | "mrs" | "msr" | "sxtw" | "sxtb" | "sxth"
+        | "uxtb" | "uxth" | "ldur" | "stur"
+        => return true,
+        _ => {}
+    }
+    // Check operands for X/W registers (ARM64) or R registers (ARM32)
+    let mut has_arm64 = false;
+    let mut has_arm32 = false;
     for op in operands {
-        let clean = op.trim_start_matches('[').trim_end_matches(']').trim();
+        let clean = op.trim_start_matches('[').trim_end_matches(']').trim()
+                      .trim_start_matches('{').trim_end_matches('}').trim();
         if let Ok((_, w)) = parse_reg(clean) {
-            if w == 64 || w == 32 {
-                return true;
-            }
+            if w == 64 || w == 32 { has_arm64 = true; }
+            if w == 0 { has_arm32 = true; }
         }
     }
-    false
+    if has_arm64 { return true; }
+    if has_arm32 { return false; }
+    // Ambiguous (e.g. bare nop, ret): default to ARM64
+    true
 }
 
 /// Extract address operand from `[Xn, #imm]` or `[Xn]` syntax.

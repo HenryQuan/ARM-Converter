@@ -154,6 +154,28 @@ assert_encodes!(test_mov_imm_hw2, "mov x0, #0x100000000\n");
 assert_encodes!(test_mov_w, "mov w0, #42\n");
 assert_encodes!(test_add_imm_shifted, "add x0, x1, #0xFFF000\n");
 
+// ── new instruction tests ────────────────────────────────────────
+assert_encodes!(test_and, "and x0, x1, x2\n");
+assert_encodes!(test_orr, "orr x0, x1, x2\n");
+assert_encodes!(test_eor, "eor x0, x1, x2\n");
+assert_encodes!(test_ands, "ands x0, x1, x2\n");
+assert_encodes!(test_bic, "bic x0, x1, x2\n");
+assert_encodes!(test_lsl, "lsl x3, x4, #5\n");
+assert_encodes!(test_lsr, "lsr x3, x4, #5\n");
+assert_encodes!(test_asr, "asr x3, x4, #5\n");
+assert_encodes!(test_sxtb, "sxtb x0, w1\n");
+assert_encodes!(test_sxth, "sxth x0, w1\n");
+assert_encodes!(test_uxtb, "uxtb w0, w1\n");
+assert_encodes!(test_uxth, "uxth w0, w1\n");
+assert_encodes!(test_csel_eq, "csel x0, x1, x2, eq\n");
+assert_encodes!(test_csel_ne, "csel x0, x1, x2, ne\n");
+assert_encodes!(test_csel_gt, "csel x0, x1, x2, gt\n");
+assert_encodes!(test_csel_le, "csel x0, x1, x2, le\n");
+assert_encodes!(test_ldrb, "ldrb w0, [x1, #4]\n");
+assert_encodes!(test_strb, "strb w0, [x1, #4]\n");
+assert_encodes!(test_ldur_neg, "ldur x0, [x1, #-8]\n");
+assert_encodes!(test_stur_neg, "stur x0, [x1, #-8]\n");
+
 // ── bulk test ────────────────────────────────────────────────────
 
 const BULK_SOURCE: &str = "\
@@ -171,11 +193,31 @@ sub x2, x3, x4
 sub x2, x3, #42
 cmp x5, #100
 cmp x5, x6
+and x0, x1, x2
+orr x0, x1, x2
+eor x0, x1, x2
+ands x0, x1, x2
+bic x0, x1, x2
+lsl x3, x4, #5
+lsr x3, x4, #5
+asr x3, x4, #5
+sxtb x0, w1
+sxth x0, w1
+uxtb w0, w1
+uxth w0, w1
+csel x0, x1, x2, eq
+csel x0, x1, x2, ne
+csel x0, x1, x2, gt
+csel x0, x1, x2, le
 ldr x0, [x1, #8]
 ldr x0, [x1]
 ldr w0, [x1, #8]
 str x2, [x3]
 str x2, [x3, #16]
+ldrb w0, [x1, #4]
+strb w0, [x1, #4]
+ldur x0, [x1, #-8]
+stur x0, [x1, #-8]
 ldp x0, x1, [x2]
 ldp w0, w1, [x2]
 ldp x0, x1, [x2, #64]
