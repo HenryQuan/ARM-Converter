@@ -1,4 +1,4 @@
-//! ARM64 (AArch64) instruction encoder – every encoding verified against GNU as.
+//! ARM64 (AArch64) instruction encoder – verified against GNU as.
 
 use crate::error::{Error, Result};
 use crate::parser;
@@ -21,75 +21,72 @@ fn get_address(operands: &[&str], start: usize) -> Result<(u8, u64)> {
     parser::parse_address(&addr_str)
 }
 
-// ── helpers ──────────────────────────────────────────────────────
+// ── encoding helpers ──────────────────────────────────────────────
 
 fn nop() -> u32 { 0xD503201F }
 fn ret(rn: u8) -> u32 { ic![0xD65F,31,16, rn,9,5, 0,4,0] }
-
 fn b_bl(is_bl: bool, off: u32) -> u32 {
     ic![if is_bl { 0x25 } else { 0x05u32 },31,26, off&0x3FFFFFF,25,0]
 }
-
-fn mov_wide(sf: u32, opc: u32, hw: u32, imm16: u16, rd: u8) -> u32 {
-    let b30 = (opc>>1)&1;
-    ic![sf,31,31, (b30<<7)|0b0100101,30,23, hw,22,21, imm16,20,5, rd,4,0]
+fn mov_wide(sf: u32, oc: u32, hw: u32, imm16: u16, rd: u8) -> u32 {
+    ic![sf,31,31, (((oc>>1)&1)<<7)|0b0100101,30,23, hw,22,21, imm16,20,5, rd,4,0]
 }
-
-/// Logical shifted register: sf opc_bit1:opc_bit0:01010 shift N 0 Rm imm6 Rn Rd
-fn logical_reg(sf: u32, opc: u32, n: u32, rm: u8, sh: u8, i6: u8, rn: u8, rd: u8) -> u32 {
-    // opc[1]→bit30, opc[0]→bit29, bits[28:24]=01010
-    let v = ((opc>>1)&1)<<6 | (opc&1)<<5 | 0b01010;
-    ic![sf,31,31, v,30,24, sh,23,22, n,21,21, 0,20,20, rm,20,16, i6,15,10, rn,9,5, rd,4,0]
+fn logical_reg(sf: u32, oc: u32, n: u32, rm: u8, sh: u8, i6: u8, rn: u8, rd: u8) -> u32 {
+    ic![sf,31,31, ((oc>>1)&1)<<6|(oc&1)<<5|0b01010,30,24, sh,23,22, n,21,21, 0,20,20,
+        rm,20,16, i6,15,10, rn,9,5, rd,4,0]
 }
-
-/// ADD/SUB immediate: bits[30:24]=op:S:10001, bit22=shift, bits[21:10]=imm12
 fn addsub_imm(sf: u32, op: u32, s: u32, sh: u32, imm12: u32, rn: u8, rd: u8) -> u32 {
     ic![sf,31,31, (op<<6)|(s<<5)|0b10001,30,24, 0,23,23, sh,22,22, 0,21,21,
         imm12,21,10, rn,9,5, rd,4,0]
 }
-
-/// ADD/SUB shifted register: bits[30:24]=op:S:01011
 fn addsub_reg(sf: u32, op: u32, s: u32, rm: u8, sh: u8, i6: u8, rn: u8, rd: u8) -> u32 {
     ic![sf,31,31, (op<<6)|(s<<5)|0b01011,30,24, sh,23,22, 0,21,21, 0,20,20,
         rm,20,16, i6,15,10, rn,9,5, rd,4,0]
 }
-
-/// LDR/STR unsigned imm: size 111001 0 V imm12 Rn Rt
-fn ldr_str_imm(sz: u32, is_ldr: bool, imm12: u32, rn: u8, rt: u8) -> u32 {
-    ic![sz,31,30, 0b111001,29,24, 0,23,23, is_ldr as u32,22,22, 0,21,21,
-        imm12,21,10, rn,9,5, rt,4,0]
+fn ldr_str_imm(sz: u32, il: bool, imm12: u32, rn: u8, rt: u8) -> u32 {
+    ic![sz,31,30, 0b111001,29,24, 0,23,23, il as u32,22,22, 0,21,21, imm12,21,10, rn,9,5, rt,4,0]
 }
-
-/// LDUR/STUR unscaled: size 111000 0 V imm9 00 Rn Rt
-fn ldur_stur(sz: u32, is_ldr: bool, imm9: u32, rn: u8, rt: u8) -> u32 {
-    ic![sz,31,30, 0b111000,29,24, 0,23,23, is_ldr as u32,22,22, 0,21,21,
-        imm9&0x1FF,20,12, 0,11,10, rn,9,5, rt,4,0]
+fn ldur_stur(sz: u32, il: bool, imm9: u32, rn: u8, rt: u8) -> u32 {
+    ic![sz,31,30, 0b111000,29,24, 0,23,23, il as u32,22,22, 0,21,21, imm9&0x1FF,20,12, 0,11,10,
+        rn,9,5, rt,4,0]
 }
-
-fn ldp_stp(is64: bool, is_ldp: bool, imm7: u32, rn: u8, r1: u8, r2: u8) -> u32 {
+fn ldr_str_indexed(sz: u32, il: bool, imm9: u32, rn: u8, rt: u8, pre: bool) -> u32 {
+    // Both pre and post: bit23=0, bit22=L/S. Only mode differs.
+    // mode at bits[11:10]: 01=post-indexed, 11=pre-indexed
+    ic![sz,31,30, 0b111000,29,24, 0,23,23, il as u32,22,22, 0,21,21, imm9&0x1FF,20,12,
+        if pre {3} else {1},11,10, rn,9,5, rt,4,0]
+}
+fn ldp_stp(is64: bool, il: bool, imm7: u32, rn: u8, r1: u8, r2: u8) -> u32 {
     ic![is64 as u32,31,31, 0,30,30, 1,29,29, 0,28,28, 1,27,27, 0,26,26, 0,25,25,
-        1,24,24, 0,23,23, is_ldp as u32,22,22, imm7,21,15, r2,14,10, rn,9,5, r1,4,0]
+        1,24,24, 0,23,23, il as u32,22,22, imm7,21,15, r2,14,10, rn,9,5, r1,4,0]
 }
-
-/// Bitfield move: sf opc_bit1:0:1:0:0:1:1 1 N immr imms Rn Rd
-/// opc_bit1=0 for SBFM, 1 for UBFM
-fn bfm(sf: u32, is_ubfm: bool, n: u32, immr: u8, imms: u8, rn: u8, rd: u8) -> u32 {
-    // bits[30:24] = b30:0:1:0:0:1:1, bit23=0, bit22=N, bits[21:16]=immr, bits[15:10]=imms
-    let b30 = is_ubfm as u32;
-    ic![sf,31,31, (b30<<6)|0b010011,30,24, 0,23,23, n,22,22, immr,21,16, imms,15,10, rn,9,5, rd,4,0]
+fn bfm(sf: u32, ub: bool, n: u32, immr: u8, imms: u8, rn: u8, rd: u8) -> u32 {
+    ic![sf,31,31, ((ub as u32)<<6)|0b010011,30,24, 0,23,23, n,22,22, immr,21,16, imms,15,10,
+        rn,9,5, rd,4,0]
 }
-
-/// CSEL: sf 1 1 0 1 0 1 0 0 0 0 0 0 Rm cond 0 0 Rn Rd
-fn csel(sf: u32, rm: u8, cond: u32, rn: u8, rd: u8) -> u32 {
-    // bits[30:23] = 00110101 for CSEL (from 0x9A = 10011010)
-    ic![sf,31,31, 0b00110101,30,23, 0,22,22, 0,21,21, 0,20,20,
-        rm,20,16, cond,15,12, 0,11,11, 0,10,10, rn,9,5, rd,4,0]
+fn cond_op(sf: u32, op: u32, op2: u32, rm: u8, cond: u32, rn: u8, rd: u8) -> u32 {
+    // bits[30:23] = op:0:1:1:0:1:0:1, bits[11:10] = 0:op2
+    ic![sf,31,31, (op<<7)|0b00110101,30,23, 0,22,22, 0,21,21, 0,20,20,
+        rm,20,16, cond,15,12, 0,11,11, op2,10,10, rn,9,5, rd,4,0]
 }
-
-/// ADR: 0 1 1 0 0 0 0 0 imm_hi:19 0 imm_lo:2 Rd:5
+fn extr(sf: u32, rm: u8, imms: u8, rn: u8, rd: u8) -> u32 {
+    // bits[30:24] = 0:0:1:0:0:1:1, bit23=N=sf, bit22=1 (fixed), bit21:20=00
+    ic![sf,31,31, 0b0010011,30,24, sf,23,23, 1,22,22, 0,21,21, rm,20,16, imms,15,10, rn,9,5, rd,4,0]
+}
 fn adr(rd: u8, imm: i32) -> u32 {
-    let imm21 = imm & 0x1FFFFF;
-    ic![0,31,31, 1,30,30, (imm21>>19)&3,29,28, 0b0000,27,24, imm21&0x7FFFF,23,5, rd,4,0]
+    let i21 = imm & 0x1FFFFF;
+    ic![0,31,31, 1,30,30, ((i21>>19)&3) as u32,29,28, 0b0000,27,24, (i21&0x7FFFF) as u32,23,5, rd,4,0]
+}
+
+/// System register name → u32 sysreg field value
+fn parse_sysreg(s: &str) -> Result<u32> {
+    Ok(match s.to_lowercase().as_str() {
+        "nzcv" => 0x4200,
+        "currentel" => 0x4208,
+        "daif" => 0x4210,
+        "spsel" => 0x4218,
+        _ => return Err(Error(format!("unknown system register '{}'", s))),
+    })
 }
 
 fn parse_cond(s: &str) -> Result<u32> {
@@ -101,6 +98,7 @@ fn parse_cond(s: &str) -> Result<u32> {
         _ => return Err(Error(format!("bad condition '{}'", s))),
     })
 }
+fn inv_cond(c: u32) -> u32 { c ^ 1 }
 
 fn try_mov_imm(sf: u32, val: u64, rd: u8) -> Option<u32> {
     for hw in 0..4u32 {
@@ -110,7 +108,9 @@ fn try_mov_imm(sf: u32, val: u64, rd: u8) -> Option<u32> {
     let nv = !val;
     for hw in 0..4u32 {
         let s = hw * 16;
-        if (nv & !(0xFFFFu64 << s)) == 0 { return Some(mov_wide(sf, 0, hw, (nv >> s) as u16, rd)); }
+        if (nv & !(0xFFFFu64 << s)) == 0 && (sf == 1 || (nv >> 32) == 0) {
+            return Some(mov_wide(sf, 0, hw, (nv >> s) as u16, rd));
+        }
     }
     None
 }
@@ -120,110 +120,143 @@ fn try_mov_imm(sf: u32, val: u64, rd: u8) -> Option<u32> {
 pub fn encode(mnemonic: &str, operands: &[&str]) -> Result<u32> {
     match mnemonic {
         "nop" => Ok(nop()),
-        "ret" => {
-            let rn = if operands.is_empty() { 30 } else { parser::parse_reg(operands[0])?.0 };
-            Ok(ret(rn))
-        }
+        "ret" => Ok(ret(if operands.is_empty(){30}else{parser::parse_reg(operands[0])?.0})),
+
         "b"|"bl" => {
             let off = parser::parse_imm(operands.first().ok_or("need offset")?)?;
-            if off%4!=0 { return Err(Error("offset not word-aligned".into())); }
-            let s = (off/4) as i32;
-            if s < -0x2000000 || s > 0x1FFFFFF { return Err(Error("offset out of range".into())); }
-            Ok(b_bl(mnemonic=="bl", (s&0x3FFFFFF) as u32))
+            if off%4!=0{return Err(Error("offset not word-aligned".into()));}
+            let s=(off/4)as i32;
+            if s < -0x2000000 || s > 0x1FFFFFF{return Err(Error("offset out of range".into()));}
+            Ok(b_bl(mnemonic=="bl",(s&0x3FFFFFF)as u32))
         }
+
         "mov" => {
-            if operands.len()<2 { return Err(Error("mov needs Rd,Rm/imm".into())); }
-            let (rd,wd) = parser::parse_reg(operands[0])?;
-            let sf = sf_from(wd);
-            if let Ok((rm,_)) = parser::parse_reg(operands[1]) {
-                return Ok(logical_reg(sf, 1, 0, rm, 0, 0, 31, rd));
-            }
-            let val = parser::parse_imm(operands[1])?;
-            try_mov_imm(sf, val, rd).ok_or_else(|| Error(format!("cannot encode mov #{:#x}",val)))
+            if operands.len()<2{return Err(Error("mov needs Rd,Rm/imm".into()));}
+            let(rd,wd)=parser::parse_reg(operands[0])?;let sf=sf_from(wd);
+            if let Ok((rm,_))=parser::parse_reg(operands[1]){return Ok(logical_reg(sf,1,0,rm,0,0,31,rd));}
+            let val=parser::parse_imm(operands[1])?;
+            try_mov_imm(sf,val,rd).ok_or_else(||Error(format!("cannot encode mov #{:#x}",val)))
         }
-        // logical register
+
         "and"|"orr"|"eor"|"ands"|"bic" => {
-            if operands.len()<3 { return Err(Error(format!("{} needs 3", mnemonic))); }
-            let (rd,w)=parser::parse_reg(operands[0])?; let sf=sf_from(w);
+            if operands.len()<3{return Err(Error(format!("{} needs 3",mnemonic)));}
+            let(rd,w)=parser::parse_reg(operands[0])?;let sf=sf_from(w);
             let rn=parser::parse_reg(operands[1])?.0;
-            if let Ok(_) = parser::parse_imm(operands[2]) {
-                return Err(Error("logical immediate not yet supported".into()));
-            }
+            if parser::parse_imm(operands[2]).is_ok(){return Err(Error("logical imm not yet supported".into()));}
             let rm=parser::parse_reg(operands[2])?.0;
-            let (opc,n)=match mnemonic {
-                "and"=> (0,0), "orr"=> (1,0), "eor"=> (2,0), "ands"=> (3,0), "bic"=> (0,1), _=>(0,0)
-            };
-            Ok(logical_reg(sf, opc, n, rm, 0, 0, rn, rd))
+            let(oc,n)=match mnemonic{"and"=>(0,0),"orr"=>(1,0),"eor"=>(2,0),"ands"=>(3,0),"bic"=>(0,1),_=>(0,0)};
+            Ok(logical_reg(sf,oc,n,rm,0,0,rn,rd))
         }
-        // shifts via bitfield
+
         "lsl"|"lsr"|"asr" => {
-            if operands.len()<3 { return Err(Error("shift needs Rd,Rn,#n".into())); }
-            let (rd,w)=parser::parse_reg(operands[0])?; let sf=sf_from(w);
+            if operands.len()<3{return Err(Error("shift needs Rd,Rn,#n".into()));}
+            let(rd,w)=parser::parse_reg(operands[0])?;let sf=sf_from(w);
             let rn=parser::parse_reg(operands[1])?.0;
-            let sh=parser::parse_imm(operands[2])? as u8;
-            let mx:u8 = if sf==1 {63} else {31};
-            if sh>mx { return Err(Error("shift too large".into())); }
-            match mnemonic {
+            let sh=parser::parse_imm(operands[2])?as u8;let mx:u8=if sf==1{63}else{31};
+            if sh>mx{return Err(Error("shift too large".into()));}
+            match mnemonic{
                 "lsl"=>Ok(bfm(sf,true,sf,(mx+1-sh)&mx,mx-sh,rn,rd)),
                 "lsr"=>Ok(bfm(sf,true,sf,sh,mx,rn,rd)),
                 "asr"=>Ok(bfm(sf,false,sf,sh,mx,rn,rd)),
                 _=>unreachable!()
             }
         }
-        // extend
-        "sxtb" => {
-            let (rd,w)=parser::parse_reg(operands[0])?;
-            let rn=parser::parse_reg(operands[1])?.0;
-            let sf=sf_from(w);
-            Ok(bfm(sf,false,sf,0,7,rn,rd))
+
+        "sxtb"|"sxth"|"uxtb"|"uxth" => {
+            let(rd,w)=parser::parse_reg(operands[0])?;let rn=parser::parse_reg(operands[1])?.0;let sf=sf_from(w);
+            let(ub,imms)=match mnemonic{"sxtb"=>(false,7),"sxth"=>(false,15),"uxtb"=>(true,7),"uxth"=>(true,15),_=>unreachable!()};
+            Ok(bfm(sf,ub,sf,0,imms,rn,rd))
         }
-        "sxth" => {
-            let (rd,w)=parser::parse_reg(operands[0])?;
+
+        // bitfield insert/extract aliases
+        "sbfiz"|"ubfiz"|"sbfx"|"ubfx" => {
+            if operands.len()<4{return Err(Error("needs Rd,Rn,#lsb,#width".into()));}
+            let(rd,w)=parser::parse_reg(operands[0])?;let sf=sf_from(w);
             let rn=parser::parse_reg(operands[1])?.0;
-            let sf=sf_from(w);
-            Ok(bfm(sf,false,sf,0,15,rn,rd))
+            let lsb=parser::parse_imm(operands[2])?as u8;
+            let width=parser::parse_imm(operands[3])?as u8;
+            let mx:u8=if sf==1{63}else{31};
+            let ub = matches!(mnemonic,"ubfiz"|"ubfx");
+            match mnemonic {
+                "sbfiz"|"ubfiz" => {
+                    // SBFIZ/UBFIZ: immr = (-lsb) & mask, imms = width-1
+                    let immr = ((mx as i8).wrapping_add(1).wrapping_sub(lsb as i8)) as u8 & mx;
+                    let imms = width.wrapping_sub(1) & mx;
+                    Ok(bfm(sf,ub,sf,immr,imms,rn,rd))
+                }
+                "sbfx"|"ubfx" => {
+                    // SBFX/UBFX: immr = lsb, imms = lsb+width-1
+                    Ok(bfm(sf,ub,sf,lsb,lsb+width-1,rn,rd))
+                }
+                _ => unreachable!()
+            }
         }
-        "uxtb" => {
-            let (rd,w)=parser::parse_reg(operands[0])?;
+
+        "extr" => {
+            if operands.len()<4{return Err(Error("needs Rd,Rn,Rm,#lsb".into()));}
+            let(rd,w)=parser::parse_reg(operands[0])?;let sf=sf_from(w);
             let rn=parser::parse_reg(operands[1])?.0;
-            let sf=sf_from(w);
-            Ok(bfm(sf,true,sf,0,7,rn,rd))
+            let rm=parser::parse_reg(operands[2])?.0;
+            let lsb=parser::parse_imm(operands[3])?as u8;
+            Ok(extr(sf,rm,lsb,rn,rd))
         }
-        "uxth" => {
-            let (rd,w)=parser::parse_reg(operands[0])?;
-            let rn=parser::parse_reg(operands[1])?.0;
-            let sf=sf_from(w);
-            Ok(bfm(sf,true,sf,0,15,rn,rd))
-        }
-        // conditional select
-        "csel" => {
-            if operands.len()<4 { return Err(Error("csel needs Rd,Rn,Rm,cond".into())); }
-            let (rd,w)=parser::parse_reg(operands[0])?;
+
+        "csel"|"csinc"|"csinv"|"csneg" => {
+            if operands.len()<4{return Err(Error("needs Rd,Rn,Rm,cond".into()));}
+            let(rd,w)=parser::parse_reg(operands[0])?;let sf=sf_from(w);
             let rn=parser::parse_reg(operands[1])?.0;
             let rm=parser::parse_reg(operands[2])?.0;
             let cond=parse_cond(operands[3])?;
-            Ok(csel(sf_from(w),rm,cond,rn,rd))
+            let(op,op2)=match mnemonic{"csel"=>(0,0),"csinc"=>(0,1),"csinv"=>(1,0),"csneg"=>(1,1),_=>(0,0)};
+            Ok(cond_op(sf,op,op2,rm,cond,rn,rd))
         }
-        // address generation
+
+        "cinc" => {
+            if operands.len()<3{return Err(Error("cinc needs Rd,Rn,cond".into()));}
+            let(rd,w)=parser::parse_reg(operands[0])?;let sf=sf_from(w);
+            let rn=parser::parse_reg(operands[1])?.0;
+            let cond=parse_cond(operands[2])?;
+            Ok(cond_op(sf,0,1,rn,inv_cond(cond),rn,rd))
+        }
+        "cset" => {
+            if operands.len()<2{return Err(Error("cset needs Rd,cond".into()));}
+            let(rd,w)=parser::parse_reg(operands[0])?;let sf=sf_from(w);
+            let cond=parse_cond(operands[1])?;
+            Ok(cond_op(sf,0,1,31,inv_cond(cond),31,rd))
+        }
+
+        "mrs" => {
+            // mrs Xt, <sysreg>
+            let rd = parser::parse_reg(operands.first().ok_or("need Rd")?)?.0;
+            let sysreg = parse_sysreg(operands.get(1).ok_or("need system register")?)?;
+            Ok(0xD53B0000 | sysreg | (rd as u32 & 0x1F))
+        }
+        "msr" => {
+            // msr <sysreg>, Xn
+            let sysreg = parse_sysreg(operands.first().ok_or("need system register")?)?;
+            let rn = parser::parse_reg(operands.get(1).ok_or("need Rn")?)?.0;
+            Ok(0xD51B0000 | sysreg | ((rn as u32 & 0x1F) << 5))
+        }
+
         "adr" => {
             let rd=parser::parse_reg(operands[0])?.0;
-            let off=parser::parse_imm(operands[1])? as i32;
-            if off < -0x100000 || off > 0xFFFFF { return Err(Error("adr offset out of range".into())); }
-            Ok(adr(rd, off))
+            let off=parser::parse_imm(operands[1])?as i32;
+            if off < -0x100000 || off > 0xFFFFF{return Err(Error("adr offset out of range".into()));}
+            Ok(adr(rd,off))
         }
-        // add/sub/cmp
+
         "add"|"sub"|"cmp"|"adds"|"subs" => {
-            let op:u32 = if matches!(mnemonic,"add"|"adds"){0}else{1};
-            let s:u32 = matches!(mnemonic,"cmp"|"adds"|"subs") as u32;
-            let nr = mnemonic!="cmp";
-            let rd = if nr{parser::parse_reg(operands[0])?.0}else{31};
-            let oi = if nr{1}else{0};
+            let op:u32=if matches!(mnemonic,"add"|"adds"){0}else{1};
+            let s:u32=matches!(mnemonic,"cmp"|"adds"|"subs")as u32;
+            let nr=mnemonic!="cmp";
+            let rd=if nr{parser::parse_reg(operands[0])?.0}else{31};
+            let oi=if nr{1}else{0};
             let rn=parser::parse_reg(operands.get(oi).ok_or("need Rn")?)?.0;
             let sf=sf_from(parser::parse_reg(operands[0])?.1);
             if operands.len()>oi+1 {
                 let last=operands[operands.len()-1];
-                if let Ok(imm)=parser::parse_imm(last) {
-                    if imm>0xFFF {
+                if let Ok(imm)=parser::parse_imm(last){
+                    if imm>0xFFF{
                         if imm&0xFFF==0&&imm<=0xFFF000{return Ok(addsub_imm(sf,op,s,1,(imm>>12)as u32,rn,rd));}
                         return Err(Error("imm out of range".into()));
                     }
@@ -234,20 +267,36 @@ pub fn encode(mnemonic: &str, operands: &[&str]) -> Result<u32> {
             }
             Err(Error("need more operands".into()))
         }
-        // load/store unsigned offset
+
+        // LDR/STR with pre/post-indexed detection
         "ldr"|"str"|"ldrb"|"strb" => {
             let il=matches!(mnemonic,"ldr"|"ldrb");
             let ib=matches!(mnemonic,"ldrb"|"strb");
             let (rt,w)=parser::parse_reg(operands[0])?;
-            let (rn,offset)=get_address(operands,1)?;
+            // Check for pre/post-indexed: the address operand may end with "!" (pre-indexed)
+            // or the operand after comma is an immediate without brackets (post-indexed)
+            let addr_str: String = operands[1..].join(", ");
+            let has_bang = addr_str.contains('!');
+            let is_post = !has_bang && addr_str.contains("],");
+            // Strip ! for parse_address, then parse
+            let clean = addr_str.trim().trim_end_matches('!');
+            let (rn,offset)=parser::parse_address(clean)?;
             let sz=if ib{0}else if w==64{3}else{2};
             let sc=if ib{0}else if w==64{3}else{2};
+
+            if has_bang || is_post || (offset > 0 && offset <= 0x1FF && ((offset>>sc)<<sc)!=offset) {
+                let pre = has_bang;
+                let i = offset as i32;
+                if i < -256 || i > 255{return Err(Error("indexed offset out of 9-bit range".into()));}
+                return Ok(ldr_str_indexed(sz,il,(i&0x1FF)as u32,rn,rt,pre));
+            }
+            // Otherwise, try unsigned offset
             let s=offset>>sc;
             if s>0xFFF{return Err(Error("offset too large".into()));}
             if s<<sc!=offset{return Err(Error("offset not aligned".into()));}
             Ok(ldr_str_imm(sz,il,s as u32,rn,rt))
         }
-        // unscaled offset
+
         "ldur"|"stur" => {
             let il=mnemonic=="ldur";
             let (rt,w)=parser::parse_reg(operands[0])?;
@@ -257,7 +306,7 @@ pub fn encode(mnemonic: &str, operands: &[&str]) -> Result<u32> {
             if i < -256 || i > 255{return Err(Error("offset out of 9-bit range".into()));}
             Ok(ldur_stur(sz,il,(i&0x1FF)as u32,rn,rt))
         }
-        // load/store pair
+
         "ldp"|"stp" => {
             let (r1,w)=parser::parse_reg(operands[0])?;
             let r2=parser::parse_reg(operands[1])?.0;
@@ -268,6 +317,7 @@ pub fn encode(mnemonic: &str, operands: &[&str]) -> Result<u32> {
             if i < -64 || i > 63{return Err(Error("offset out of range".into()));}
             Ok(ldp_stp(w==64,mnemonic=="ldp",(i&0x7F)as u32,rn,r1,r2))
         }
+
         _ => Err(Error(format!("unsupported ARM64 '{}'",mnemonic))),
     }
 }

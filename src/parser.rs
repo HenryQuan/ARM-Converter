@@ -76,9 +76,11 @@ pub fn is_arm64(mnemonic: &str, operands: &[&str]) -> bool {
     // ARM64-only mnemonics → ARM64
     match m_low.as_str() {
         "ret" | "ldp" | "stp" | "adrp" | "adr"
-        | "csel" | "cinc" | "cset" | "csinv" | "csneg"
+        | "csel" | "csinc" | "csinv" | "csneg"
+        | "cinc" | "cset"
         | "mrs" | "msr" | "sxtw" | "sxtb" | "sxth"
         | "uxtb" | "uxth" | "ldur" | "stur"
+        | "sbfiz" | "ubfiz" | "sbfx" | "ubfx" | "extr"
         => return true,
         _ => {}
     }
@@ -99,16 +101,26 @@ pub fn is_arm64(mnemonic: &str, operands: &[&str]) -> bool {
     true
 }
 
-/// Extract address operand from `[Xn, #imm]` or `[Xn]` syntax.
+/// Extract address operand from `[Xn, #imm]`, `[Xn]`, or `[Xn], #imm` syntax.
 /// Returns (base_reg, offset).
 pub fn parse_address(s: &str) -> Result<(u8, u64)> {
-    let s = s.trim().trim_start_matches('[').trim_end_matches(']');
-    if let Some((reg_part, imm_part)) = s.split_once(',') {
-        let rn = parse_reg(reg_part.trim())?.0;
-        let off = parse_imm(imm_part.trim()).unwrap_or(0);
-        Ok((rn, off))
-    } else {
-        let rn = parse_reg(s.trim())?.0;
-        Ok((rn, 0))
+    let s = s.trim();
+    // Strip outer brackets and find ] to handle "[Xn], #imm" (post-indexed) or "[Xn, #imm]"
+    if let Some(brace_pos) = s.find(']') {
+        // Extract content between [ and the first ]
+        let inside = s[1..brace_pos].trim();
+        let after = s[brace_pos+1..].trim().trim_start_matches(',').trim();
+        let (rn_str, imm_str) = if let Some(comma_pos) = inside.find(',') {
+            (inside[..comma_pos].trim(), Some(inside[comma_pos+1..].trim()))
+        } else {
+            (inside, None)
+        };
+        let rn = parse_reg(rn_str)?.0;
+        let off = imm_str.and_then(|s| parse_imm(s).ok())
+            .or_else(|| if !after.is_empty() { parse_imm(after).ok() } else { None })
+            .unwrap_or(0);
+        return Ok((rn, off));
     }
+    // Fallback: no brackets found
+    Err(Error(format!("bad address '{}'", s)))
 }
