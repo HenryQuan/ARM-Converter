@@ -1,0 +1,11 @@
+{
+  "name": "arm-converter",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "wasm": "cd core && boltffi pack wasm --release",
+    "dev": "bun run wasm && cd frontend && bun run dev",
+    "build": "bun run wasm && cd frontend && bun run build",
+    "test": "cd core && cargo test"
+  }
+}

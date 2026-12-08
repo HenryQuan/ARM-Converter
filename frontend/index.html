@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>ARM Encoder</title>
+        <meta
+            name="description"
+            content="Self-contained ARM32 and ARM64 assembly to machine code converter. Runs in the browser with WebAssembly."
+        />
+    </head>
+    <body>
+        <main class="app">
+            <header class="header">
+                <h1>ARM Encoder</h1>
+                <p class="subtitle">
+                    ARM32 &amp; ARM64 assembly to machine code. No assembler, no objdump, just the bits.
+                </p>
+            </header>
+
+            <section class="panels">
+                <div class="panel">
+                    <div class="panel-head">
+                        <span>Assembly</span>
+                        <span class="hint" id="detected">auto-detect</span>
+                    </div>
+                    <textarea
+                        id="input"
+                        spellcheck="false"
+                        autocomplete="off"
+                        placeholder="mov x0, x1&#10;add r0, r1, r2"
+                    ></textarea>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-head">
+                        <span>Machine code</span>
+                        <button class="copy" id="copy" type="button">Copy</button>
+                    </div>
+                    <div class="output" id="output">
+                        <p class="empty">Encoded instructions appear here.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="examples">
+                <span class="hint">Try:</span>
+                <button type="button" data-example="mov x0, x1">mov x0, x1</button>
+                <button type="button" data-example="ldp x0, x1, [x2]">ldp x0, x1, [x2]</button>
+                <button type="button" data-example="add r0, r1, r2">add r0, r1, r2</button>
+                <button type="button" data-example="push {r4, lr}">push {r4, lr}</button>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <span>AGPL-3.0. Runs fully in your browser.</span>
+            <a href="https://github.com/HenryQuan/ARM-Converter" target="_blank" rel="noreferrer">Source</a>
+        </footer>
+
+        <script type="module" src="/src/main.ts"></script>
+    </body>
+</html>
