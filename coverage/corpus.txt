@@ -1,0 +1,9592 @@
+a64	sub sp, sp, #0x10
+a64	str w0, [sp, #12]
+a64	str w1, [sp, #8]
+a64	str w2, [sp, #4]
+a64	ldr w8, [sp, #12]
+a64	ldr w9, [sp, #8]
+a64	add w8, w8, w9
+a64	ldr w9, [sp, #4]
+a64	add w0, w8, w9
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str w0, [sp, #12]
+a64	str w1, [sp, #8]
+a64	str w2, [sp, #4]
+a64	ldr w8, [sp, #12]
+a64	ldr w9, [sp, #8]
+a64	subs w8, w8, w9
+a64	ldr w9, [sp, #4]
+a64	subs w0, w8, w9
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str w0, [sp, #12]
+a64	str w1, [sp, #8]
+a64	str w2, [sp, #4]
+a64	ldr w8, [sp, #12]
+a64	ldr w9, [sp, #8]
+a64	mul w8, w8, w9
+a64	ldr w9, [sp, #4]
+a64	mul w0, w8, w9
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str w0, [sp, #12]
+a64	str w1, [sp, #8]
+a64	ldr w8, [sp, #12]
+a64	ldr w9, [sp, #8]
+a64	udiv w0, w8, w9
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str w0, [sp, #12]
+a64	str w1, [sp, #8]
+a64	ldr w8, [sp, #12]
+a64	ldr w10, [sp, #8]
+a64	udiv w9, w8, w10
+a64	mul w9, w9, w10
+a64	subs w0, w8, w9
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str w0, [sp, #12]
+a64	str w1, [sp, #8]
+a64	ldr w8, [sp, #12]
+a64	ldr w9, [sp, #8]
+a64	sdiv w0, w8, w9
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str w0, [sp, #12]
+a64	str w1, [sp, #8]
+a64	ldr w8, [sp, #12]
+a64	ldr w10, [sp, #8]
+a64	sdiv w9, w8, w10
+a64	mul w9, w9, w10
+a64	subs w0, w8, w9
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str x0, [sp, #8]
+a64	str x1, [sp]
+a64	ldr x8, [sp, #8]
+a64	ldr x9, [sp]
+a64	udiv x0, x8, x9
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str w0, [sp, #12]
+a64	str w1, [sp, #8]
+a64	ldr w8, [sp, #12]
+a64	ldr w9, [sp, #8]
+a64	lsl w0, w8, w9
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str w0, [sp, #12]
+a64	str w1, [sp, #8]
+a64	ldr w8, [sp, #12]
+a64	ldr w9, [sp, #8]
+a64	lsr w0, w8, w9
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str w0, [sp, #12]
+a64	str w1, [sp, #8]
+a64	ldr w8, [sp, #12]
+a64	ldr w9, [sp, #8]
+a64	asr w0, w8, w9
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str w0, [sp, #12]
+a64	str w1, [sp, #8]
+a64	ldr w8, [sp, #12]
+a64	ldr w9, [sp, #8]
+a64	lsl w8, w8, w9
+a64	ldr w9, [sp, #12]
+a64	ldr w11, [sp, #8]
+a64	mov w10, #0x20
+a64	subs w10, w10, w11
+a64	lsr w9, w9, w10
+a64	orr w0, w8, w9
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str w0, [sp, #12]
+a64	str w1, [sp, #8]
+a64	ldr w8, [sp, #12]
+a64	ldr w9, [sp, #8]
+a64	lsr w8, w8, w9
+a64	ldr w9, [sp, #12]
+a64	ldr w11, [sp, #8]
+a64	mov w10, #0x20
+a64	subs w10, w10, w11
+a64	lsl w9, w9, w10
+a64	orr w0, w8, w9
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str w0, [sp, #12]
+a64	str w1, [sp, #8]
+a64	ldr w8, [sp, #12]
+a64	ldr w10, [sp, #8]
+a64	mov w9, #0x1
+a64	lsl w9, w9, w10
+a64	orr w0, w8, w9
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str w0, [sp, #12]
+a64	str w1, [sp, #8]
+a64	ldr w8, [sp, #12]
+a64	ldr w10, [sp, #8]
+a64	mov w9, #0x1
+a64	lsl w9, w9, w10
+a64	bic w0, w8, w9
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str w0, [sp, #12]
+a64	str w1, [sp, #8]
+a64	ldr w8, [sp, #12]
+a64	ldr w9, [sp, #8]
+a64	lsr w8, w8, w9
+a64	and w0, w8, #0x1
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str w0, [sp, #12]
+a64	ldr w8, [sp, #12]
+a64	tbz w8, #31, 2a0 <abs_i+0x28>
+a64	b 28c <abs_i+0x14>
+a64	ldr w9, [sp, #12]
+a64	mov w8, wzr
+a64	subs w8, w8, w9
+a64	str w8, [sp, #8]
+a64	b 2ac <abs_i+0x34>
+a64	ldr w8, [sp, #12]
+a64	str w8, [sp, #8]
+a64	b 2ac <abs_i+0x34>
+a64	ldr w0, [sp, #8]
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str w0, [sp, #12]
+a64	str w1, [sp, #8]
+a64	ldr w8, [sp, #12]
+a64	ldr w9, [sp, #8]
+a64	subs w8, w8, w9
+a64	b.ge 2e4 <min_i+0x2c>
+a64	b 2d8 <min_i+0x20>
+a64	ldr w8, [sp, #12]
+a64	str w8, [sp, #4]
+a64	b 2f0 <min_i+0x38>
+a64	ldr w8, [sp, #8]
+a64	str w8, [sp, #4]
+a64	b 2f0 <min_i+0x38>
+a64	ldr w0, [sp, #4]
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str w0, [sp, #12]
+a64	str w1, [sp, #8]
+a64	ldr w8, [sp, #12]
+a64	ldr w9, [sp, #8]
+a64	subs w8, w8, w9
+a64	b.le 328 <max_i+0x2c>
+a64	b 31c <max_i+0x20>
+a64	ldr w8, [sp, #12]
+a64	str w8, [sp, #4]
+a64	b 334 <max_i+0x38>
+a64	ldr w8, [sp, #8]
+a64	str w8, [sp, #4]
+a64	b 334 <max_i+0x38>
+a64	ldr w0, [sp, #4]
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str w0, [sp, #12]
+a64	str w1, [sp, #8]
+a64	ldr w8, [sp, #12]
+a64	ldr w9, [sp, #8]
+a64	subs w8, w8, w9
+a64	b.cs 36c <umin+0x2c>
+a64	b 360 <umin+0x20>
+a64	ldr w8, [sp, #12]
+a64	str w8, [sp, #4]
+a64	b 378 <umin+0x38>
+a64	ldr w8, [sp, #8]
+a64	str w8, [sp, #4]
+a64	b 378 <umin+0x38>
+a64	ldr w0, [sp, #4]
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str w0, [sp, #12]
+a64	str wzr, [sp, #8]
+a64	b 394 <popcount+0x10>
+a64	ldr w8, [sp, #12]
+a64	cbz w8, 3c4 <popcount+0x40>
+a64	b 3a0 <popcount+0x1c>
+a64	ldr w8, [sp, #12]
+a64	and w9, w8, #0x1
+a64	ldr w8, [sp, #8]
+a64	add w8, w8, w9
+a64	str w8, [sp, #8]
+a64	ldr w8, [sp, #12]
+a64	lsr w8, w8, #1
+a64	str w8, [sp, #12]
+a64	b 394 <popcount+0x10>
+a64	ldr w0, [sp, #8]
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str w0, [sp, #8]
+a64	str wzr, [sp, #4]
+a64	ldr w8, [sp, #8]
+a64	cbnz w8, 3f4 <clz+0x24>
+a64	b 3e8 <clz+0x18>
+a64	mov w8, #0x20
+a64	str w8, [sp, #12]
+a64	b 42c <clz+0x5c>
+a64	b 3f8 <clz+0x28>
+a64	ldr w8, [sp, #8]
+a64	tbnz w8, #31, 420 <clz+0x50>
+a64	b 404 <clz+0x34>
+a64	ldr w8, [sp, #8]
+a64	lsl w8, w8, #1
+a64	str w8, [sp, #8]
+a64	ldr w8, [sp, #4]
+a64	add w8, w8, #0x1
+a64	str w8, [sp, #4]
+a64	b 3f8 <clz+0x28>
+a64	ldr w8, [sp, #4]
+a64	str w8, [sp, #12]
+a64	b 42c <clz+0x5c>
+a64	ldr w0, [sp, #12]
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str w0, [sp, #12]
+a64	ldrb w9, [sp, #12]
+a64	ldr w8, [sp, #12]
+a64	and w8, w8, #0xff00
+a64	lsl w8, w8, #8
+a64	orr w8, w8, w9, lsl #24
+a64	ldr w9, [sp, #12]
+a64	lsr w9, w9, #8
+a64	and w9, w9, #0xff00
+a64	orr w8, w8, w9
+a64	ldr w9, [sp, #12]
+a64	lsr w9, w9, #24
+a64	and w9, w9, #0xff
+a64	orr w0, w8, w9
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str w0, [sp, #12]
+a64	str w1, [sp, #8]
+a64	ldr w8, [sp, #12]
+a64	ldr w9, [sp, #8]
+a64	subs w8, w8, w9
+a64	b.ge 4a8 <cmp3+0x2c>
+a64	b 49c <cmp3+0x20>
+a64	mov w8, #0xffffffff
+a64	str w8, [sp, #4]
+a64	b 4c4 <cmp3+0x48>
+a64	ldr w9, [sp, #12]
+a64	ldr w10, [sp, #8]
+a64	mov w8, wzr
+a64	subs w9, w9, w10
+a64	csinc w8, w8, wzr, le
+a64	str w8, [sp, #4]
+a64	b 4c4 <cmp3+0x48>
+a64	ldr w0, [sp, #4]
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str x0, [sp, #8]
+a64	str x1, [sp]
+a64	ldr x8, [sp, #8]
+a64	ldr x9, [sp]
+a64	mul x0, x8, x9
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str w0, [sp, #12]
+a64	str w1, [sp, #8]
+a64	str w2, [sp, #4]
+a64	ldr w8, [sp, #12]
+a64	ldr w9, [sp, #8]
+a64	lsr w8, w8, w9
+a64	ldr w9, [sp, #4]
+a64	ldr w10, [sp, #8]
+a64	subs w10, w9, w10
+a64	mov w9, #0x1
+a64	add w10, w10, #0x1
+a64	lsl w9, w9, w10
+a64	subs w9, w9, #0x1
+a64	and w0, w8, w9
+a64	add sp, sp, #0x10
+a64	ret
+a64	add w8, w1, w0
+a64	add w0, w8, w2
+a64	ret
+a64	add w8, w1, w2
+a64	sub w0, w0, w8
+a64	ret
+a64	mul w8, w1, w0
+a64	mul w0, w8, w2
+a64	ret
+a64	udiv w0, w0, w1
+a64	ret
+a64	udiv w8, w0, w1
+a64	msub w0, w8, w1, w0
+a64	ret
+a64	sdiv w0, w0, w1
+a64	ret
+a64	sdiv w8, w0, w1
+a64	msub w0, w8, w1, w0
+a64	ret
+a64	udiv x0, x0, x1
+a64	ret
+a64	lsl w0, w0, w1
+a64	ret
+a64	lsr w0, w0, w1
+a64	ret
+a64	asr w0, w0, w1
+a64	ret
+a64	neg w8, w1
+a64	ror w0, w0, w8
+a64	ret
+a64	ror w0, w0, w1
+a64	ret
+a64	mov w8, #0x1
+a64	lsl w8, w8, w1
+a64	orr w0, w8, w0
+a64	ret
+a64	mov w8, #0x1
+a64	lsl w8, w8, w1
+a64	bic w0, w0, w8
+a64	ret
+a64	lsr w8, w0, w1
+a64	and w0, w8, #0x1
+a64	ret
+a64	cmp w0, #0x0
+a64	cneg w0, w0, mi
+a64	ret
+a64	cmp w0, w1
+a64	csel w0, w0, w1, lt
+a64	ret
+a64	cmp w0, w1
+a64	csel w0, w0, w1, gt
+a64	ret
+a64	cmp w0, w1
+a64	csel w0, w0, w1, cc
+a64	ret
+a64	cbz w0, 100 <popcount+0x24>
+a64	mov w8, w0
+a64	mov w0, wzr
+a64	lsr w9, w8, #1
+a64	and w10, w8, #0x1
+a64	cmp w8, #0x1
+a64	add w0, w0, w10
+a64	mov w8, w9
+a64	b.hi e8 <popcount+0xc>
+a64	ret
+a64	cbz w0, 124 <clz+0x20>
+a64	mov w8, w0
+a64	tbnz w0, #31, 12c <clz+0x28>
+a64	mov w0, wzr
+a64	lsl w8, w8, #1
+a64	add w0, w0, #0x1
+a64	tbz w8, #31, 114 <clz+0x10>
+a64	ret
+a64	mov w0, #0x20
+a64	ret
+a64	mov w0, wzr
+a64	ret
+a64	rev w0, w0
+a64	ret
+a64	cmp w0, w1
+a64	cset w8, gt
+a64	csinv w0, w8, wzr, ge
+a64	ret
+a64	mul x0, x1, x0
+a64	ret
+a64	sub w8, w2, w1
+a64	mov w9, #0xffffffff
+a64	lsr w10, w0, w1
+a64	add w8, w8, #0x1
+a64	lsl w8, w9, w8
+a64	bic w0, w10, w8
+a64	ret
+a64	add w8, w1, w0
+a64	add w0, w8, w2
+a64	ret
+a64	add w8, w1, w2
+a64	sub w0, w0, w8
+a64	ret
+a64	mul w8, w1, w0
+a64	mul w0, w8, w2
+a64	ret
+a64	udiv w0, w0, w1
+a64	ret
+a64	udiv w8, w0, w1
+a64	msub w0, w8, w1, w0
+a64	ret
+a64	sdiv w0, w0, w1
+a64	ret
+a64	sdiv w8, w0, w1
+a64	msub w0, w8, w1, w0
+a64	ret
+a64	udiv x0, x0, x1
+a64	ret
+a64	lsl w0, w0, w1
+a64	ret
+a64	lsr w0, w0, w1
+a64	ret
+a64	asr w0, w0, w1
+a64	ret
+a64	neg w8, w1
+a64	ror w0, w0, w8
+a64	ret
+a64	ror w0, w0, w1
+a64	ret
+a64	mov w8, #0x1
+a64	lsl w8, w8, w1
+a64	orr w0, w8, w0
+a64	ret
+a64	mov w8, #0x1
+a64	lsl w8, w8, w1
+a64	bic w0, w0, w8
+a64	ret
+a64	lsr w8, w0, w1
+a64	and w0, w8, #0x1
+a64	ret
+a64	cmp w0, #0x0
+a64	cneg w0, w0, mi
+a64	ret
+a64	cmp w0, w1
+a64	csel w0, w0, w1, lt
+a64	ret
+a64	cmp w0, w1
+a64	csel w0, w0, w1, gt
+a64	ret
+a64	cmp w0, w1
+a64	csel w0, w0, w1, cc
+a64	ret
+a64	cbz w0, 100 <popcount+0x24>
+a64	mov w8, w0
+a64	mov w0, wzr
+a64	lsr w9, w8, #1
+a64	and w10, w8, #0x1
+a64	cmp w8, #0x1
+a64	add w0, w0, w10
+a64	mov w8, w9
+a64	b.hi e8 <popcount+0xc>
+a64	ret
+a64	cbz w0, 124 <clz+0x20>
+a64	mov w8, w0
+a64	tbnz w0, #31, 12c <clz+0x28>
+a64	mov w0, wzr
+a64	lsl w8, w8, #1
+a64	add w0, w0, #0x1
+a64	tbz w8, #31, 114 <clz+0x10>
+a64	ret
+a64	mov w0, #0x20
+a64	ret
+a64	mov w0, wzr
+a64	ret
+a64	rev w0, w0
+a64	ret
+a64	cmp w0, w1
+a64	cset w8, gt
+a64	csinv w0, w8, wzr, ge
+a64	ret
+a64	mul x0, x1, x0
+a64	ret
+a64	sub w8, w2, w1
+a64	mov w9, #0xffffffff
+a64	lsr w10, w0, w1
+a64	add w8, w8, #0x1
+a64	lsl w8, w9, w8
+a64	bic w0, w10, w8
+a64	ret
+a64	add w8, w1, w0
+a64	add w0, w8, w2
+a64	ret
+a64	add w8, w1, w2
+a64	sub w0, w0, w8
+a64	ret
+a64	mul w8, w1, w0
+a64	mul w0, w8, w2
+a64	ret
+a64	udiv w0, w0, w1
+a64	ret
+a64	udiv w8, w0, w1
+a64	msub w0, w8, w1, w0
+a64	ret
+a64	sdiv w0, w0, w1
+a64	ret
+a64	sdiv w8, w0, w1
+a64	msub w0, w8, w1, w0
+a64	ret
+a64	udiv x0, x0, x1
+a64	ret
+a64	lsl w0, w0, w1
+a64	ret
+a64	lsr w0, w0, w1
+a64	ret
+a64	asr w0, w0, w1
+a64	ret
+a64	neg w8, w1
+a64	ror w0, w0, w8
+a64	ret
+a64	ror w0, w0, w1
+a64	ret
+a64	mov w8, #0x1
+a64	lsl w8, w8, w1
+a64	orr w0, w8, w0
+a64	ret
+a64	mov w8, #0x1
+a64	lsl w8, w8, w1
+a64	bic w0, w0, w8
+a64	ret
+a64	lsr w8, w0, w1
+a64	and w0, w8, #0x1
+a64	ret
+a64	cmp w0, #0x0
+a64	cneg w0, w0, mi
+a64	ret
+a64	cmp w0, w1
+a64	csel w0, w0, w1, lt
+a64	ret
+a64	cmp w0, w1
+a64	csel w0, w0, w1, gt
+a64	ret
+a64	cmp w0, w1
+a64	csel w0, w0, w1, cc
+a64	ret
+a64	cbz w0, 100 <popcount+0x24>
+a64	mov w8, w0
+a64	mov w0, wzr
+a64	lsr w9, w8, #1
+a64	and w10, w8, #0x1
+a64	cmp w8, #0x1
+a64	add w0, w0, w10
+a64	mov w8, w9
+a64	b.hi e8 <popcount+0xc>
+a64	ret
+a64	cbz w0, 124 <clz+0x20>
+a64	mov w8, w0
+a64	tbnz w0, #31, 12c <clz+0x28>
+a64	mov w0, wzr
+a64	lsl w8, w8, #1
+a64	add w0, w0, #0x1
+a64	tbz w8, #31, 114 <clz+0x10>
+a64	ret
+a64	mov w0, #0x20
+a64	ret
+a64	mov w0, wzr
+a64	ret
+a64	rev w0, w0
+a64	ret
+a64	cmp w0, w1
+a64	cset w8, gt
+a64	csinv w0, w8, wzr, ge
+a64	ret
+a64	mul x0, x1, x0
+a64	ret
+a64	sub w8, w2, w1
+a64	mov w9, #0xffffffff
+a64	lsr w10, w0, w1
+a64	add w8, w8, #0x1
+a64	lsl w8, w9, w8
+a64	bic w0, w10, w8
+a64	ret
+a64	add w8, w1, w0
+a64	add w0, w8, w2
+a64	ret
+a64	add w8, w1, w2
+a64	sub w0, w0, w8
+a64	ret
+a64	mul w8, w1, w0
+a64	mul w0, w8, w2
+a64	ret
+a64	udiv w0, w0, w1
+a64	ret
+a64	udiv w8, w0, w1
+a64	msub w0, w8, w1, w0
+a64	ret
+a64	sdiv w0, w0, w1
+a64	ret
+a64	sdiv w8, w0, w1
+a64	msub w0, w8, w1, w0
+a64	ret
+a64	udiv x0, x0, x1
+a64	ret
+a64	lsl w0, w0, w1
+a64	ret
+a64	lsr w0, w0, w1
+a64	ret
+a64	asr w0, w0, w1
+a64	ret
+a64	neg w8, w1
+a64	ror w0, w0, w8
+a64	ret
+a64	ror w0, w0, w1
+a64	ret
+a64	mov w8, #0x1
+a64	lsl w8, w8, w1
+a64	orr w0, w8, w0
+a64	ret
+a64	mov w8, #0x1
+a64	lsl w8, w8, w1
+a64	bic w0, w0, w8
+a64	ret
+a64	lsr w8, w0, w1
+a64	and w0, w8, #0x1
+a64	ret
+a64	cmp w0, #0x0
+a64	cneg w0, w0, mi
+a64	ret
+a64	cmp w0, w1
+a64	csel w0, w0, w1, lt
+a64	ret
+a64	cmp w0, w1
+a64	csel w0, w0, w1, gt
+a64	ret
+a64	cmp w0, w1
+a64	csel w0, w0, w1, cc
+a64	ret
+a64	cbz w0, 100 <popcount+0x24>
+a64	mov w8, w0
+a64	mov w0, wzr
+a64	lsr w9, w8, #1
+a64	and w10, w8, #0x1
+a64	cmp w8, #0x1
+a64	add w0, w0, w10
+a64	mov w8, w9
+a64	b.hi e8 <popcount+0xc>
+a64	ret
+a64	cbz w0, 124 <clz+0x20>
+a64	mov w8, w0
+a64	tbnz w0, #31, 12c <clz+0x28>
+a64	mov w0, wzr
+a64	lsl w8, w8, #1
+a64	add w0, w0, #0x1
+a64	tbz w8, #31, 114 <clz+0x10>
+a64	ret
+a64	mov w0, #0x20
+a64	ret
+a64	mov w0, wzr
+a64	ret
+a64	rev w0, w0
+a64	ret
+a64	cmp w0, w1
+a64	cset w8, gt
+a64	csinv w0, w8, wzr, ge
+a64	ret
+a64	mul x0, x1, x0
+a64	ret
+a64	sub w8, w2, w1
+a64	mov w9, #0xffffffff
+a64	lsr w10, w0, w1
+a64	add w8, w8, #0x1
+a64	lsl w8, w9, w8
+a64	bic w0, w10, w8
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str w0, [sp, #12]
+a64	str wzr, [sp, #8]
+a64	b 10 <count_down+0x10>
+a64	ldr w8, [sp, #12]
+a64	subs w8, w8, #0x0
+a64	b.le 3c <count_down+0x3c>
+a64	b 20 <count_down+0x20>
+a64	ldr w8, [sp, #8]
+a64	add w8, w8, #0x1
+a64	str w8, [sp, #8]
+a64	ldr w8, [sp, #12]
+a64	subs w8, w8, #0x1
+a64	str w8, [sp, #12]
+a64	b 10 <count_down+0x10>
+a64	ldr w0, [sp, #8]
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str w0, [sp, #12]
+a64	str wzr, [sp, #8]
+a64	str wzr, [sp, #4]
+a64	b 5c <count_up+0x14>
+a64	ldr w8, [sp, #4]
+a64	ldr w9, [sp, #12]
+a64	subs w8, w8, w9
+a64	b.ge 94 <count_up+0x4c>
+a64	b 70 <count_up+0x28>
+a64	ldr w9, [sp, #4]
+a64	ldr w8, [sp, #8]
+a64	add w8, w8, w9
+a64	str w8, [sp, #8]
+a64	b 84 <count_up+0x3c>
+a64	ldr w8, [sp, #4]
+a64	add w8, w8, #0x1
+a64	str w8, [sp, #4]
+a64	b 5c <count_up+0x14>
+a64	ldr w0, [sp, #8]
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str w0, [sp, #12]
+a64	str wzr, [sp, #8]
+a64	b b0 <do_while+0x10>
+a64	ldr w9, [sp, #12]
+a64	ldr w8, [sp, #8]
+a64	add w8, w8, w9
+a64	str w8, [sp, #8]
+a64	ldr w8, [sp, #12]
+a64	subs w8, w8, #0x1
+a64	str w8, [sp, #12]
+a64	b d0 <do_while+0x30>
+a64	ldr w8, [sp, #12]
+a64	cbnz w8, b0 <do_while+0x10>
+a64	b dc <do_while+0x3c>
+a64	ldr w0, [sp, #8]
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str w0, [sp, #8]
+a64	ldr w8, [sp, #8]
+a64	str w8, [sp, #4]
+a64	cbz w8, 140 <dense_switch+0x58>
+a64	b 100 <dense_switch+0x18>
+a64	ldr w8, [sp, #4]
+a64	subs w8, w8, #0x1
+a64	b.eq 14c <dense_switch+0x64>
+a64	b 110 <dense_switch+0x28>
+a64	ldr w8, [sp, #4]
+a64	subs w8, w8, #0x2
+a64	b.eq 158 <dense_switch+0x70>
+a64	b 120 <dense_switch+0x38>
+a64	ldr w8, [sp, #4]
+a64	subs w8, w8, #0x3
+a64	b.eq 164 <dense_switch+0x7c>
+a64	b 130 <dense_switch+0x48>
+a64	ldr w8, [sp, #4]
+a64	subs w8, w8, #0x4
+a64	b.eq 170 <dense_switch+0x88>
+a64	b 17c <dense_switch+0x94>
+a64	mov w8, #0xa
+a64	str w8, [sp, #12]
+a64	b 188 <dense_switch+0xa0>
+a64	mov w8, #0x14
+a64	str w8, [sp, #12]
+a64	b 188 <dense_switch+0xa0>
+a64	mov w8, #0x1e
+a64	str w8, [sp, #12]
+a64	b 188 <dense_switch+0xa0>
+a64	mov w8, #0x28
+a64	str w8, [sp, #12]
+a64	b 188 <dense_switch+0xa0>
+a64	mov w8, #0x32
+a64	str w8, [sp, #12]
+a64	b 188 <dense_switch+0xa0>
+a64	mov w8, #0xffffffff
+a64	str w8, [sp, #12]
+a64	b 188 <dense_switch+0xa0>
+a64	ldr w0, [sp, #12]
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str w0, [sp, #8]
+a64	ldr w8, [sp, #8]
+a64	str w8, [sp, #4]
+a64	subs w8, w8, #0x1
+a64	b.eq 1e0 <sparse_switch+0x4c>
+a64	b 1b0 <sparse_switch+0x1c>
+a64	ldr w8, [sp, #4]
+a64	subs w8, w8, #0xa
+a64	b.eq 1ec <sparse_switch+0x58>
+a64	b 1c0 <sparse_switch+0x2c>
+a64	ldr w8, [sp, #4]
+a64	subs w8, w8, #0x64
+a64	b.eq 1f8 <sparse_switch+0x64>
+a64	b 1d0 <sparse_switch+0x3c>
+a64	ldr w8, [sp, #4]
+a64	subs w8, w8, #0x3e8
+a64	b.eq 204 <sparse_switch+0x70>
+a64	b 210 <sparse_switch+0x7c>
+a64	mov w8, #0x2
+a64	str w8, [sp, #12]
+a64	b 218 <sparse_switch+0x84>
+a64	mov w8, #0x14
+a64	str w8, [sp, #12]
+a64	b 218 <sparse_switch+0x84>
+a64	mov w8, #0xc8
+a64	str w8, [sp, #12]
+a64	b 218 <sparse_switch+0x84>
+a64	mov w8, #0x7d0
+a64	str w8, [sp, #12]
+a64	b 218 <sparse_switch+0x84>
+a64	str wzr, [sp, #12]
+a64	b 218 <sparse_switch+0x84>
+a64	ldr w0, [sp, #12]
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x20
+a64	stp x29, x30, [sp, #16]
+a64	add x29, sp, #0x10
+a64	stur w0, [x29, #-4]
+a64	ldur w8, [x29, #-4]
+a64	subs w8, w8, #0x2
+a64	b.ge 250 <fib+0x2c>
+a64	b 244 <fib+0x20>
+a64	ldur w8, [x29, #-4]
+a64	str w8, [sp, #8]
+a64	b 280 <fib+0x5c>
+a64	ldur w8, [x29, #-4]
+a64	subs w0, w8, #0x1
+a64	bl 224 <fib>
+a64	str w0, [sp, #4]
+a64	ldur w8, [x29, #-4]
+a64	subs w0, w8, #0x2
+a64	bl 224 <fib>
+a64	mov w8, w0
+a64	ldr w0, [sp, #4]
+a64	add w8, w0, w8
+a64	str w8, [sp, #8]
+a64	b 280 <fib+0x5c>
+a64	ldr w0, [sp, #8]
+a64	ldp x29, x30, [sp, #16]
+a64	add sp, sp, #0x20
+a64	ret
+a64	sub sp, sp, #0x20
+a64	stp x29, x30, [sp, #16]
+a64	add x29, sp, #0x10
+a64	str w0, [sp, #8]
+a64	str w1, [sp, #4]
+a64	ldr w8, [sp, #8]
+a64	cbnz w8, 2c0 <ack+0x30>
+a64	b 2b0 <ack+0x20>
+a64	ldr w8, [sp, #4]
+a64	add w8, w8, #0x1
+a64	stur w8, [x29, #-4]
+a64	b 314 <ack+0x84>
+a64	ldr w8, [sp, #4]
+a64	cbnz w8, 2e4 <ack+0x54>
+a64	b 2cc <ack+0x3c>
+a64	ldr w8, [sp, #8]
+a64	mov w1, #0x1
+a64	subs w0, w8, #0x1
+a64	bl 290 <ack>
+a64	stur w0, [x29, #-4]
+a64	b 314 <ack+0x84>
+a64	ldr w8, [sp, #8]
+a64	subs w8, w8, #0x1
+a64	str w8, [sp]
+a64	ldr w0, [sp, #8]
+a64	ldr w8, [sp, #4]
+a64	subs w1, w8, #0x1
+a64	bl 290 <ack>
+a64	mov w1, w0
+a64	ldr w0, [sp]
+a64	bl 290 <ack>
+a64	stur w0, [x29, #-4]
+a64	b 314 <ack+0x84>
+a64	ldur w0, [x29, #-4]
+a64	ldp x29, x30, [sp, #16]
+a64	add sp, sp, #0x20
+a64	ret
+a64	sub sp, sp, #0x20
+a64	stp x29, x30, [sp, #16]
+a64	add x29, sp, #0x10
+a64	str x0, [sp, #8]
+a64	str w1, [sp, #4]
+a64	str w2, [sp]
+a64	ldr x8, [sp, #8]
+a64	ldr w0, [sp, #4]
+a64	ldr w1, [sp]
+a64	blr x8
+a64	ldp x29, x30, [sp, #16]
+a64	add sp, sp, #0x20
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str w0, [sp, #8]
+a64	str w1, [sp, #4]
+a64	str w2, [sp]
+a64	ldr w8, [sp, #8]
+a64	ldr w9, [sp, #4]
+a64	subs w8, w8, w9
+a64	b.le 39c <branchy+0x44>
+a64	b 37c <branchy+0x24>
+a64	ldr w8, [sp, #4]
+a64	ldr w9, [sp]
+a64	subs w8, w8, w9
+a64	b.le 39c <branchy+0x44>
+a64	b 390 <branchy+0x38>
+a64	mov w8, #0x1
+a64	str w8, [sp, #12]
+a64	b 3f4 <branchy+0x9c>
+a64	ldr w8, [sp, #8]
+a64	ldr w9, [sp, #4]
+a64	subs w8, w8, w9
+a64	b.eq 3c4 <branchy+0x6c>
+a64	b 3b0 <branchy+0x58>
+a64	ldr w8, [sp, #4]
+a64	ldr w9, [sp]
+a64	subs w8, w8, w9
+a64	b.ne 3d0 <branchy+0x78>
+a64	b 3c4 <branchy+0x6c>
+a64	mov w8, #0x2
+a64	str w8, [sp, #12]
+a64	b 3f4 <branchy+0x9c>
+a64	ldr w8, [sp, #8]
+a64	cbnz w8, 3e8 <branchy+0x90>
+a64	b 3dc <branchy+0x84>
+a64	mov w8, #0x3
+a64	str w8, [sp, #12]
+a64	b 3f4 <branchy+0x9c>
+a64	mov w8, #0x4
+a64	str w8, [sp, #12]
+a64	b 3f4 <branchy+0x9c>
+a64	ldr w0, [sp, #12]
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str w0, [sp, #12]
+a64	ldr w8, [sp, #12]
+a64	tbz w8, #31, 420 <ternary_chain+0x20>
+a64	b 414 <ternary_chain+0x14>
+a64	mov w8, #0xffffffff
+a64	str w8, [sp, #8]
+a64	b 488 <ternary_chain+0x88>
+a64	ldr w8, [sp, #12]
+a64	cbnz w8, 438 <ternary_chain+0x38>
+a64	b 42c <ternary_chain+0x2c>
+a64	mov w8, wzr
+a64	str w8, [sp, #4]
+a64	b 47c <ternary_chain+0x7c>
+a64	ldr w8, [sp, #12]
+a64	subs w8, w8, #0xa
+a64	b.ge 454 <ternary_chain+0x54>
+a64	b 448 <ternary_chain+0x48>
+a64	mov w8, #0x1
+a64	str w8, [sp]
+a64	b 470 <ternary_chain+0x70>
+a64	ldr w10, [sp, #12]
+a64	mov w9, #0x3
+a64	mov w8, #0x2
+a64	subs w10, w10, #0x64
+a64	csel w8, w8, w9, lt
+a64	str w8, [sp]
+a64	b 470 <ternary_chain+0x70>
+a64	ldr w8, [sp]
+a64	str w8, [sp, #4]
+a64	b 47c <ternary_chain+0x7c>
+a64	ldr w8, [sp, #4]
+a64	str w8, [sp, #8]
+a64	b 488 <ternary_chain+0x88>
+a64	ldr w0, [sp, #8]
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str w0, [sp, #12]
+a64	str wzr, [sp, #8]
+a64	str wzr, [sp, #4]
+a64	b 4a8 <loop_break+0x14>
+a64	ldr w8, [sp, #4]
+a64	ldr w9, [sp, #12]
+a64	subs w8, w8, w9
+a64	b.lt 4c0 <loop_break+0x2c>
+a64	b 4bc <loop_break+0x28>
+a64	b 4f4 <loop_break+0x60>
+a64	ldr w8, [sp, #4]
+a64	tbz w8, #0, 4d0 <loop_break+0x3c>
+a64	b 4cc <loop_break+0x38>
+a64	b 4e4 <loop_break+0x50>
+a64	ldr w9, [sp, #4]
+a64	ldr w8, [sp, #8]
+a64	add w8, w8, w9
+a64	str w8, [sp, #8]
+a64	b 4e4 <loop_break+0x50>
+a64	ldr w8, [sp, #4]
+a64	add w8, w8, #0x1
+a64	str w8, [sp, #4]
+a64	b 4a8 <loop_break+0x14>
+a64	ldr w0, [sp, #8]
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str w0, [sp, #12]
+a64	str wzr, [sp, #8]
+a64	ldr w8, [sp, #12]
+a64	tbz w8, #31, 51c <goto_cleanup+0x1c>
+a64	b 518 <goto_cleanup+0x18>
+a64	b 52c <goto_cleanup+0x2c>
+a64	ldr w8, [sp, #12]
+a64	lsl w8, w8, #1
+a64	str w8, [sp, #8]
+a64	b 52c <goto_cleanup+0x2c>
+a64	ldr w0, [sp, #8]
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str w0, [sp, #12]
+a64	ldr w8, [sp, #12]
+a64	mov w10, #0x3
+a64	sdiv w9, w8, w10
+a64	mul w9, w9, w10
+a64	subs w8, w8, w9
+a64	cbnz w8, 560 <fb+0x28>
+a64	b 55c <fb+0x24>
+a64	b 5a8 <fb+0x70>
+a64	ldr w8, [sp, #12]
+a64	mov w10, #0x5
+a64	sdiv w9, w8, w10
+a64	mul w9, w9, w10
+a64	subs w8, w8, w9
+a64	cbnz w8, 580 <fb+0x48>
+a64	b 57c <fb+0x44>
+a64	b 5a4 <fb+0x6c>
+a64	ldr w8, [sp, #12]
+a64	mov w10, #0x7
+a64	sdiv w9, w8, w10
+a64	mul w9, w9, w10
+a64	subs w8, w8, w9
+a64	cbnz w8, 5a0 <fb+0x68>
+a64	b 59c <fb+0x64>
+a64	b 5a0 <fb+0x68>
+a64	b 5a4 <fb+0x6c>
+a64	b 5a8 <fb+0x70>
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str w0, [sp, #12]
+a64	str w1, [sp, #8]
+a64	str w2, [sp, #4]
+a64	ldr w8, [sp, #12]
+a64	cbz w8, 5d8 <sel+0x28>
+a64	b 5cc <sel+0x1c>
+a64	ldr w8, [sp, #8]
+a64	str w8, [sp]
+a64	b 5e4 <sel+0x34>
+a64	ldr w8, [sp, #4]
+a64	str w8, [sp]
+a64	b 5e4 <sel+0x34>
+a64	ldr w0, [sp]
+a64	add sp, sp, #0x10
+a64	ret
+a64	bic w0, w0, w0, asr #31
+a64	ret
+a64	subs w8, w0, #0x1
+a64	b.lt 24 <count_up+0x1c>
+a64	sub w9, w0, #0x2
+a64	umull x9, w8, w9
+a64	lsr x9, x9, #1
+a64	add w0, w8, w9
+a64	ret
+a64	mov w0, wzr
+a64	ret
+a64	sub w8, w0, #0x1
+a64	sub w9, w0, #0x2
+a64	umull x9, w8, w9
+a64	madd w8, w8, w8, w0
+a64	lsr x9, x9, #1
+a64	sub w0, w8, w9
+a64	ret
+a64	mov w8, #0xa
+a64	mov w9, #0xa
+a64	cmp w0, #0x5
+a64	madd w8, w0, w8, w9
+a64	csinv w0, w8, wzr, cc
+a64	ret
+a64	cmp w0, #0x63
+a64	b.gt 80 <sparse_switch+0x20>
+a64	cmp w0, #0x1
+a64	b.eq a0 <sparse_switch+0x40>
+a64	cmp w0, #0xa
+a64	b.ne 98 <sparse_switch+0x38>
+a64	mov w0, #0x14
+a64	ret
+a64	cmp w0, #0x64
+a64	b.eq a8 <sparse_switch+0x48>
+a64	cmp w0, #0x3e8
+a64	b.ne 98 <sparse_switch+0x38>
+a64	mov w0, #0x7d0
+a64	ret
+a64	mov w0, wzr
+a64	ret
+a64	mov w0, #0x2
+a64	ret
+a64	mov w0, #0xc8
+a64	ret
+a64	stp x29, x30, [sp, #-32]!
+a64	stp x20, x19, [sp, #16]
+a64	mov w19, wzr
+a64	mov x29, sp
+a64	subs w20, w0, #0x2
+a64	b.lt e4 <fib+0x34>
+a64	sub w0, w0, #0x1
+a64	bl b0 <fib>
+a64	mov w8, w0
+a64	mov w0, w20
+a64	add w19, w19, w8
+a64	subs w20, w0, #0x2
+a64	b.ge c8 <fib+0x18>
+a64	add w0, w0, w19
+a64	ldp x20, x19, [sp, #16]
+a64	ldp x29, x30, [sp], #32
+a64	ret
+a64	stp x29, x30, [sp, #-32]!
+a64	str x19, [sp, #16]
+a64	mov w19, w0
+a64	mov x29, sp
+a64	cbnz w19, 118 <ack+0x24>
+a64	b 134 <ack+0x40>
+a64	mov w1, #0x1
+a64	sub w19, w19, #0x1
+a64	cbz w19, 134 <ack+0x40>
+a64	cbz w1, 10c <ack+0x18>
+a64	sub w1, w1, #0x1
+a64	mov w0, w19
+a64	bl f4 <ack>
+a64	mov w1, w0
+a64	sub w19, w19, #0x1
+a64	cbnz w19, 118 <ack+0x24>
+a64	ldr x19, [sp, #16]
+a64	add w0, w1, #0x1
+a64	ldp x29, x30, [sp], #32
+a64	ret
+a64	mov x3, x0
+a64	mov w0, w1
+a64	mov w1, w2
+a64	br x3
+a64	cmp w0, w1
+a64	b.le 16c <branchy+0x18>
+a64	cmp w1, w2
+a64	b.le 16c <branchy+0x18>
+a64	mov w0, #0x1
+a64	ret
+a64	cmp w0, w1
+a64	mov w8, #0x2
+a64	b.eq 18c <branchy+0x38>
+a64	cmp w1, w2
+a64	b.eq 18c <branchy+0x38>
+a64	cmp w0, #0x0
+a64	mov w8, #0x3
+a64	cinc w8, w8, ne
+a64	mov w0, w8
+a64	ret
+a64	tbnz w0, #31, 1ac <ternary_chain+0x18>
+a64	cbz w0, 1c0 <ternary_chain+0x2c>
+a64	cmp w0, #0xa
+a64	b.ge 1b4 <ternary_chain+0x20>
+a64	mov w0, #0x1
+a64	ret
+a64	mov w0, #0xffffffff
+a64	ret
+a64	cmp w0, #0x64
+a64	mov w8, #0x2
+a64	cinc w0, w8, ge
+a64	ret
+a64	cmp w0, #0x1
+a64	b.lt 1f4 <loop_break+0x30>
+a64	mov w9, wzr
+a64	mov w8, wzr
+a64	tst w9, #0x1
+a64	csel w10, w9, wzr, eq
+a64	add w9, w9, #0x1
+a64	cmp w0, w9
+a64	add w8, w10, w8
+a64	b.ne 1d4 <loop_break+0x10>
+a64	mov w0, w8
+a64	ret
+a64	mov w8, wzr
+a64	mov w0, w8
+a64	ret
+a64	lsl w8, w0, #1
+a64	cmp w0, #0x0
+a64	csel w0, wzr, w8, lt
+a64	ret
+a64	ret
+a64	cmp w0, #0x0
+a64	csel w0, w2, w1, eq
+a64	ret
+a64	bic w0, w0, w0, asr #31
+a64	ret
+a64	subs w8, w0, #0x1
+a64	b.lt 24 <count_up+0x1c>
+a64	sub w9, w0, #0x2
+a64	umull x9, w8, w9
+a64	lsr x9, x9, #1
+a64	add w0, w8, w9
+a64	ret
+a64	mov w0, wzr
+a64	ret
+a64	sub w8, w0, #0x1
+a64	sub w9, w0, #0x2
+a64	umull x9, w8, w9
+a64	madd w8, w8, w8, w0
+a64	lsr x9, x9, #1
+a64	sub w0, w8, w9
+a64	ret
+a64	mov w8, #0xa
+a64	mov w9, #0xa
+a64	cmp w0, #0x5
+a64	madd w8, w0, w8, w9
+a64	csinv w0, w8, wzr, cc
+a64	ret
+a64	cmp w0, #0x63
+a64	b.gt 80 <sparse_switch+0x20>
+a64	cmp w0, #0x1
+a64	b.eq a0 <sparse_switch+0x40>
+a64	cmp w0, #0xa
+a64	b.ne 98 <sparse_switch+0x38>
+a64	mov w0, #0x14
+a64	ret
+a64	cmp w0, #0x64
+a64	b.eq a8 <sparse_switch+0x48>
+a64	cmp w0, #0x3e8
+a64	b.ne 98 <sparse_switch+0x38>
+a64	mov w0, #0x7d0
+a64	ret
+a64	mov w0, wzr
+a64	ret
+a64	mov w0, #0x2
+a64	ret
+a64	mov w0, #0xc8
+a64	ret
+a64	stp x29, x30, [sp, #-32]!
+a64	cmp w0, #0x2
+a64	stp x20, x19, [sp, #16]
+a64	mov x29, sp
+a64	b.ge cc <fib+0x1c>
+a64	mov w19, wzr
+a64	b f4 <fib+0x44>
+a64	mov w19, wzr
+a64	mov w20, w0
+a64	sub w0, w20, #0x1
+a64	bl b0 <fib>
+a64	mov w8, w0
+a64	sub w0, w20, #0x2
+a64	cmp w20, #0x3
+a64	add w19, w8, w19
+a64	mov w20, w0
+a64	b.hi d4 <fib+0x24>
+a64	add w0, w0, w19
+a64	ldp x20, x19, [sp, #16]
+a64	ldp x29, x30, [sp], #32
+a64	ret
+a64	stp x29, x30, [sp, #-32]!
+a64	str x19, [sp, #16]
+a64	mov w19, w0
+a64	mov w0, w1
+a64	mov x29, sp
+a64	cbnz w19, 12c <ack+0x28>
+a64	b 144 <ack+0x40>
+a64	mov w0, #0x1
+a64	subs w19, w19, #0x1
+a64	b.eq 144 <ack+0x40>
+a64	cbz w0, 120 <ack+0x1c>
+a64	sub w1, w0, #0x1
+a64	mov w0, w19
+a64	bl 104 <ack>
+a64	subs w19, w19, #0x1
+a64	b.ne 12c <ack+0x28>
+a64	ldr x19, [sp, #16]
+a64	add w0, w0, #0x1
+a64	ldp x29, x30, [sp], #32
+a64	ret
+a64	mov x3, x0
+a64	mov w0, w1
+a64	mov w1, w2
+a64	br x3
+a64	cmp w0, w1
+a64	b.le 17c <branchy+0x18>
+a64	cmp w1, w2
+a64	b.le 17c <branchy+0x18>
+a64	mov w0, #0x1
+a64	ret
+a64	cmp w0, w1
+a64	mov w8, #0x2
+a64	b.eq 19c <branchy+0x38>
+a64	cmp w1, w2
+a64	b.eq 19c <branchy+0x38>
+a64	cmp w0, #0x0
+a64	mov w8, #0x3
+a64	cinc w8, w8, ne
+a64	mov w0, w8
+a64	ret
+a64	tbnz w0, #31, 1bc <ternary_chain+0x18>
+a64	cbz w0, 1d0 <ternary_chain+0x2c>
+a64	cmp w0, #0xa
+a64	b.cs 1c4 <ternary_chain+0x20>
+a64	mov w0, #0x1
+a64	ret
+a64	mov w0, #0xffffffff
+a64	ret
+a64	cmp w0, #0x64
+a64	mov w8, #0x2
+a64	cinc w0, w8, cs
+a64	ret
+a64	cmp w0, #0x1
+a64	b.lt 1f0 <loop_break+0x1c>
+a64	cmp w0, #0x7
+a64	b.hi 1fc <loop_break+0x28>
+a64	mov w9, wzr
+a64	mov w8, wzr
+a64	b 25c <loop_break+0x88>
+a64	mov w8, wzr
+a64	mov w0, w8
+a64	ret
+a64	movi v0.2d, #0x0
+a64	movi v1.4s, #0x4
+a64	adrp x8, 0 <count_down>
+a64	movi v2.4s, #0x1
+a64	movi v3.4s, #0x8
+a64	ldr q5, [x8]
+a64	movi v4.2d, #0x0
+a64	and w9, w0, #0x7ffffff8
+a64	mov w8, w9
+a64	and v6.16b, v5.16b, v2.16b
+a64	add v7.4s, v5.4s, v1.4s
+a64	subs w8, w8, #0x8
+a64	cmeq v6.4s, v6.4s, #0
+a64	and v16.16b, v5.16b, v6.16b
+a64	and v6.16b, v7.16b, v6.16b
+a64	add v5.4s, v5.4s, v3.4s
+a64	add v0.4s, v16.4s, v0.4s
+a64	add v4.4s, v6.4s, v4.4s
+a64	b.ne 220 <loop_break+0x4c>
+a64	add v0.4s, v4.4s, v0.4s
+a64	cmp w9, w0
+a64	addv s0, v0.4s
+a64	fmov w8, s0
+a64	b.eq 274 <loop_break+0xa0>
+a64	tst w9, #0x1
+a64	csel w10, w9, wzr, eq
+a64	add w9, w9, #0x1
+a64	cmp w0, w9
+a64	add w8, w10, w8
+a64	b.ne 25c <loop_break+0x88>
+a64	mov w0, w8
+a64	ret
+a64	lsl w8, w0, #1
+a64	cmp w0, #0x0
+a64	csel w0, wzr, w8, lt
+a64	ret
+a64	ret
+a64	cmp w0, #0x0
+a64	csel w0, w2, w1, eq
+a64	ret
+a64	bic w0, w0, w0, asr #31
+a64	ret
+a64	subs w8, w0, #0x1
+a64	b.lt 24 <count_up+0x1c>
+a64	sub w9, w0, #0x2
+a64	umull x9, w8, w9
+a64	lsr x9, x9, #1
+a64	add w0, w8, w9
+a64	ret
+a64	mov w0, wzr
+a64	ret
+a64	sub w8, w0, #0x1
+a64	sub w9, w0, #0x2
+a64	umull x9, w8, w9
+a64	madd w8, w8, w8, w0
+a64	lsr x9, x9, #1
+a64	sub w0, w8, w9
+a64	ret
+a64	mov w8, #0xa
+a64	mov w9, #0xa
+a64	cmp w0, #0x5
+a64	madd w8, w0, w8, w9
+a64	csinv w0, w8, wzr, cc
+a64	ret
+a64	cmp w0, #0x63
+a64	b.gt 80 <sparse_switch+0x20>
+a64	cmp w0, #0x1
+a64	b.eq a0 <sparse_switch+0x40>
+a64	cmp w0, #0xa
+a64	b.ne 98 <sparse_switch+0x38>
+a64	mov w0, #0x14
+a64	ret
+a64	cmp w0, #0x64
+a64	b.eq a8 <sparse_switch+0x48>
+a64	cmp w0, #0x3e8
+a64	b.ne 98 <sparse_switch+0x38>
+a64	mov w0, #0x7d0
+a64	ret
+a64	mov w0, wzr
+a64	ret
+a64	mov w0, #0x2
+a64	ret
+a64	mov w0, #0xc8
+a64	ret
+a64	stp x29, x30, [sp, #-32]!
+a64	cmp w0, #0x2
+a64	stp x20, x19, [sp, #16]
+a64	mov x29, sp
+a64	b.ge d4 <fib+0x24>
+a64	add w0, w0, wzr
+a64	ldp x20, x19, [sp, #16]
+a64	ldp x29, x30, [sp], #32
+a64	ret
+a64	mov w19, wzr
+a64	mov w20, w0
+a64	sub w0, w20, #0x1
+a64	bl b0 <fib>
+a64	mov w8, w0
+a64	sub w0, w20, #0x2
+a64	cmp w20, #0x3
+a64	add w19, w8, w19
+a64	mov w20, w0
+a64	b.hi dc <fib+0x2c>
+a64	add w0, w0, w19
+a64	ldp x20, x19, [sp, #16]
+a64	ldp x29, x30, [sp], #32
+a64	ret
+a64	stp x29, x30, [sp, #-32]!
+a64	str x19, [sp, #16]
+a64	mov w19, w0
+a64	mov w0, w1
+a64	mov x29, sp
+a64	cbnz w19, 134 <ack+0x28>
+a64	b 14c <ack+0x40>
+a64	mov w0, #0x1
+a64	subs w19, w19, #0x1
+a64	b.eq 14c <ack+0x40>
+a64	cbz w0, 128 <ack+0x1c>
+a64	sub w1, w0, #0x1
+a64	mov w0, w19
+a64	bl 10c <ack>
+a64	subs w19, w19, #0x1
+a64	b.ne 134 <ack+0x28>
+a64	ldr x19, [sp, #16]
+a64	add w0, w0, #0x1
+a64	ldp x29, x30, [sp], #32
+a64	ret
+a64	mov x3, x0
+a64	mov w0, w1
+a64	mov w1, w2
+a64	br x3
+a64	cmp w0, w1
+a64	b.le 184 <branchy+0x18>
+a64	cmp w1, w2
+a64	b.le 184 <branchy+0x18>
+a64	mov w0, #0x1
+a64	ret
+a64	cmp w0, w1
+a64	mov w8, #0x2
+a64	b.eq 1a4 <branchy+0x38>
+a64	cmp w1, w2
+a64	b.eq 1a4 <branchy+0x38>
+a64	cmp w0, #0x0
+a64	mov w8, #0x3
+a64	cinc w8, w8, ne
+a64	mov w0, w8
+a64	ret
+a64	tbnz w0, #31, 1c4 <ternary_chain+0x18>
+a64	cbz w0, 1d8 <ternary_chain+0x2c>
+a64	cmp w0, #0xa
+a64	b.cs 1cc <ternary_chain+0x20>
+a64	mov w0, #0x1
+a64	ret
+a64	mov w0, #0xffffffff
+a64	ret
+a64	cmp w0, #0x64
+a64	mov w8, #0x2
+a64	cinc w0, w8, cs
+a64	ret
+a64	cmp w0, #0x1
+a64	b.lt 1f8 <loop_break+0x1c>
+a64	cmp w0, #0x7
+a64	b.hi 204 <loop_break+0x28>
+a64	mov w9, wzr
+a64	mov w8, wzr
+a64	b 264 <loop_break+0x88>
+a64	mov w8, wzr
+a64	mov w0, w8
+a64	ret
+a64	movi v0.2d, #0x0
+a64	movi v1.4s, #0x4
+a64	adrp x8, 0 <count_down>
+a64	movi v2.4s, #0x1
+a64	movi v3.4s, #0x8
+a64	ldr q5, [x8]
+a64	movi v4.2d, #0x0
+a64	and w9, w0, #0x7ffffff8
+a64	mov w8, w9
+a64	and v6.16b, v5.16b, v2.16b
+a64	add v7.4s, v5.4s, v1.4s
+a64	subs w8, w8, #0x8
+a64	cmeq v6.4s, v6.4s, #0
+a64	and v16.16b, v5.16b, v6.16b
+a64	and v6.16b, v7.16b, v6.16b
+a64	add v5.4s, v5.4s, v3.4s
+a64	add v0.4s, v16.4s, v0.4s
+a64	add v4.4s, v6.4s, v4.4s
+a64	b.ne 228 <loop_break+0x4c>
+a64	add v0.4s, v4.4s, v0.4s
+a64	cmp w9, w0
+a64	addv s0, v0.4s
+a64	fmov w8, s0
+a64	b.eq 27c <loop_break+0xa0>
+a64	tst w9, #0x1
+a64	csel w10, w9, wzr, eq
+a64	add w9, w9, #0x1
+a64	cmp w0, w9
+a64	add w8, w10, w8
+a64	b.ne 264 <loop_break+0x88>
+a64	mov w0, w8
+a64	ret
+a64	lsl w8, w0, #1
+a64	cmp w0, #0x0
+a64	csel w0, wzr, w8, lt
+a64	ret
+a64	ret
+a64	cmp w0, #0x0
+a64	csel w0, w2, w1, eq
+a64	ret
+a64	bic w0, w0, w0, asr #31
+a64	ret
+a64	subs w8, w0, #0x1
+a64	b.lt 24 <count_up+0x1c>
+a64	sub w9, w0, #0x2
+a64	umull x9, w8, w9
+a64	lsr x9, x9, #1
+a64	add w0, w8, w9
+a64	ret
+a64	mov w0, wzr
+a64	ret
+a64	sub w8, w0, #0x1
+a64	sub w9, w0, #0x2
+a64	umull x9, w8, w9
+a64	madd w8, w8, w8, w0
+a64	lsr x9, x9, #1
+a64	sub w0, w8, w9
+a64	ret
+a64	mov w8, #0xa
+a64	mov w9, #0xa
+a64	cmp w0, #0x5
+a64	madd w8, w0, w8, w9
+a64	csinv w0, w8, wzr, cc
+a64	ret
+a64	cmp w0, #0x63
+a64	b.gt 80 <sparse_switch+0x20>
+a64	cmp w0, #0x1
+a64	b.eq a0 <sparse_switch+0x40>
+a64	cmp w0, #0xa
+a64	b.ne 98 <sparse_switch+0x38>
+a64	mov w0, #0x14
+a64	ret
+a64	cmp w0, #0x64
+a64	b.eq a8 <sparse_switch+0x48>
+a64	cmp w0, #0x3e8
+a64	b.ne 98 <sparse_switch+0x38>
+a64	mov w0, #0x7d0
+a64	ret
+a64	mov w0, wzr
+a64	ret
+a64	mov w0, #0x2
+a64	ret
+a64	mov w0, #0xc8
+a64	ret
+a64	stp x29, x30, [sp, #-32]!
+a64	cmp w0, #0x2
+a64	stp x20, x19, [sp, #16]
+a64	mov x29, sp
+a64	b.ge cc <fib+0x1c>
+a64	mov w19, wzr
+a64	b f4 <fib+0x44>
+a64	mov w19, wzr
+a64	mov w20, w0
+a64	sub w0, w20, #0x1
+a64	bl b0 <fib>
+a64	mov w8, w0
+a64	sub w0, w20, #0x2
+a64	cmp w20, #0x3
+a64	add w19, w8, w19
+a64	mov w20, w0
+a64	b.hi d4 <fib+0x24>
+a64	add w0, w0, w19
+a64	ldp x20, x19, [sp, #16]
+a64	ldp x29, x30, [sp], #32
+a64	ret
+a64	stp x29, x30, [sp, #-32]!
+a64	str x19, [sp, #16]
+a64	mov w19, w0
+a64	mov w0, w1
+a64	mov x29, sp
+a64	cbz w19, 13c <ack+0x38>
+a64	cbz w0, 130 <ack+0x2c>
+a64	sub w1, w0, #0x1
+a64	mov w0, w19
+a64	bl 104 <ack>
+a64	b 134 <ack+0x30>
+a64	mov w0, #0x1
+a64	subs w19, w19, #0x1
+a64	b.ne 11c <ack+0x18>
+a64	ldr x19, [sp, #16]
+a64	add w0, w0, #0x1
+a64	ldp x29, x30, [sp], #32
+a64	ret
+a64	mov x3, x0
+a64	mov w0, w1
+a64	mov w1, w2
+a64	br x3
+a64	cmp w0, w1
+a64	b.le 174 <branchy+0x18>
+a64	cmp w1, w2
+a64	b.le 174 <branchy+0x18>
+a64	mov w8, #0x1
+a64	b 194 <branchy+0x38>
+a64	cmp w0, w1
+a64	mov w8, #0x2
+a64	b.eq 194 <branchy+0x38>
+a64	cmp w1, w2
+a64	b.eq 194 <branchy+0x38>
+a64	cmp w0, #0x0
+a64	mov w8, #0x3
+a64	cinc w8, w8, ne
+a64	mov w0, w8
+a64	ret
+a64	tbnz w0, #31, 1b4 <ternary_chain+0x18>
+a64	cbz w0, 1c8 <ternary_chain+0x2c>
+a64	cmp w0, #0xa
+a64	b.cs 1bc <ternary_chain+0x20>
+a64	mov w0, #0x1
+a64	ret
+a64	mov w0, #0xffffffff
+a64	ret
+a64	cmp w0, #0x64
+a64	mov w8, #0x2
+a64	cinc w0, w8, cs
+a64	ret
+a64	subs w8, w0, #0x1
+a64	b.lt 22c <loop_break+0x60>
+a64	movi v0.2d, #0x0
+a64	movi v1.4s, #0x1
+a64	adrp x9, 0 <count_down>
+a64	movi v2.4s, #0x4
+a64	dup v3.4s, w8
+a64	add w8, w0, #0x3
+a64	ldr q5, [x9]
+a64	and w8, w8, #0xfffffffc
+a64	mov v4.16b, v5.16b
+a64	and v5.16b, v5.16b, v1.16b
+a64	subs w8, w8, #0x4
+a64	mov v6.16b, v0.16b
+a64	cmeq v5.4s, v5.4s, #0
+a64	and v5.16b, v4.16b, v5.16b
+a64	add v0.4s, v5.4s, v0.4s
+a64	add v5.4s, v4.4s, v2.4s
+a64	b.ne 1f4 <loop_break+0x28>
+a64	cmhi v1.4s, v4.4s, v3.4s
+a64	bit v0.16b, v6.16b, v1.16b
+a64	addv s0, v0.4s
+a64	fmov w0, s0
+a64	ret
+a64	mov w0, wzr
+a64	ret
+a64	lsl w8, w0, #1
+a64	cmp w0, #0x0
+a64	csel w0, wzr, w8, lt
+a64	ret
+a64	ret
+a64	cmp w0, #0x0
+a64	csel w0, w2, w1, eq
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str s0, [sp, #12]
+a64	str s1, [sp, #8]
+a64	ldr s0, [sp, #12]
+a64	ldr s1, [sp, #8]
+a64	fadd s0, s0, s1
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str s0, [sp, #12]
+a64	str s1, [sp, #8]
+a64	ldr s0, [sp, #12]
+a64	ldr s1, [sp, #8]
+a64	fmul s0, s0, s1
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str s0, [sp, #12]
+a64	str s1, [sp, #8]
+a64	ldr s0, [sp, #12]
+a64	ldr s1, [sp, #8]
+a64	fdiv s0, s0, s1
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str s0, [sp, #12]
+a64	ldr s0, [sp, #12]
+a64	fneg s0, s0
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str d0, [sp, #8]
+a64	str d1, [sp]
+a64	ldr d0, [sp, #8]
+a64	ldr d1, [sp]
+a64	fadd d0, d0, d1
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str d0, [sp, #8]
+a64	str d1, [sp]
+a64	ldr d0, [sp, #8]
+a64	ldr d1, [sp]
+a64	fmul d0, d0, d1
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str s0, [sp, #12]
+a64	str s1, [sp, #8]
+a64	str s2, [sp, #4]
+a64	ldr s0, [sp, #12]
+a64	ldr s1, [sp, #8]
+a64	ldr s2, [sp, #4]
+a64	fmadd s0, s0, s1, s2
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str s0, [sp, #12]
+a64	str s1, [sp, #8]
+a64	ldr s0, [sp, #12]
+a64	ldr s1, [sp, #8]
+a64	fcmp s0, s1
+a64	b.pl 10c <fcmp+0x2c>
+a64	b 100 <fcmp+0x20>
+a64	mov w8, #0xffffffff
+a64	str w8, [sp, #4]
+a64	b 128 <fcmp+0x48>
+a64	ldr s0, [sp, #12]
+a64	ldr s1, [sp, #8]
+a64	mov w8, wzr
+a64	fcmp s0, s1
+a64	csinc w8, w8, wzr, le
+a64	str w8, [sp, #4]
+a64	b 128 <fcmp+0x48>
+a64	ldr w0, [sp, #4]
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str s0, [sp, #12]
+a64	ldr s0, [sp, #12]
+a64	fcmp s0, #0.0
+a64	b.pl 15c <fabs_f+0x28>
+a64	b 14c <fabs_f+0x18>
+a64	ldr s0, [sp, #12]
+a64	fneg s0, s0
+a64	str s0, [sp, #8]
+a64	b 168 <fabs_f+0x34>
+a64	ldr s0, [sp, #12]
+a64	str s0, [sp, #8]
+a64	b 168 <fabs_f+0x34>
+a64	ldr s0, [sp, #8]
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str w0, [sp, #12]
+a64	ldr s0, [sp, #12]
+a64	fmov w8, s0
+a64	scvtf d0, w8
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str d0, [sp, #8]
+a64	ldr d0, [sp, #8]
+a64	fcvtzs w0, d0
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str x0, [sp, #8]
+a64	ldr d0, [sp, #8]
+a64	fmov x8, d0
+a64	scvtf s0, x8
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str d0, [sp, #8]
+a64	ldr d1, [sp, #8]
+a64	fmov d0, #3.000000000000000000e+000
+a64	fmul d0, d0, d1
+a64	ldr d1, [sp, #8]
+a64	ldr d3, [sp, #8]
+a64	fmov d2, #2.000000000000000000e+000
+a64	fmul d2, d2, d3
+a64	fmadd d0, d0, d1, d2
+a64	fmov d1, #1.000000000000000000e+000
+a64	fadd d0, d0, d1
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str s0, [sp, #12]
+a64	ldr s0, [sp, #12]
+a64	fmov s1, #5.000000000000000000e-001
+a64	fmul s0, s0, s1
+a64	str s0, [sp, #8]
+a64	str wzr, [sp, #4]
+a64	b 21c <newton_sqrt+0x20>
+a64	ldr w8, [sp, #4]
+a64	subs w8, w8, #0x5
+a64	b.ge 260 <newton_sqrt+0x64>
+a64	b 22c <newton_sqrt+0x30>
+a64	ldr s0, [sp, #8]
+a64	ldr s1, [sp, #12]
+a64	ldr s2, [sp, #8]
+a64	fdiv s1, s1, s2
+a64	fadd s1, s0, s1
+a64	fmov s0, #5.000000000000000000e-001
+a64	fmul s0, s0, s1
+a64	str s0, [sp, #8]
+a64	b 250 <newton_sqrt+0x54>
+a64	ldr w8, [sp, #4]
+a64	add w8, w8, #0x1
+a64	str w8, [sp, #4]
+a64	b 21c <newton_sqrt+0x20>
+a64	ldr s0, [sp, #8]
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x20
+a64	str x0, [sp, #24]
+a64	str w1, [sp, #20]
+a64	movi d0, #0x0
+a64	str d0, [sp, #8]
+a64	str wzr, [sp, #4]
+a64	b 288 <sum_d+0x1c>
+a64	ldr w8, [sp, #4]
+a64	ldr w9, [sp, #20]
+a64	subs w8, w8, w9
+a64	b.ge 2c8 <sum_d+0x5c>
+a64	b 29c <sum_d+0x30>
+a64	ldr x8, [sp, #24]
+a64	ldrsw x9, [sp, #4]
+a64	ldr d1, [x8, x9, lsl #3]
+a64	ldr d0, [sp, #8]
+a64	fadd d0, d0, d1
+a64	str d0, [sp, #8]
+a64	b 2b8 <sum_d+0x4c>
+a64	ldr w8, [sp, #4]
+a64	add w8, w8, #0x1
+a64	str w8, [sp, #4]
+a64	b 288 <sum_d+0x1c>
+a64	ldr d0, [sp, #8]
+a64	add sp, sp, #0x20
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str s0, [sp, #8]
+a64	str s1, [sp, #4]
+a64	str s2, [sp]
+a64	ldr s0, [sp, #8]
+a64	ldr s1, [sp, #4]
+a64	fcmp s0, s1
+a64	b.pl 304 <clampf+0x30>
+a64	b 2f8 <clampf+0x24>
+a64	ldr s0, [sp, #4]
+a64	str s0, [sp, #12]
+a64	b 330 <clampf+0x5c>
+a64	ldr s0, [sp, #8]
+a64	ldr s1, [sp]
+a64	fcmp s0, s1
+a64	b.le 324 <clampf+0x50>
+a64	b 318 <clampf+0x44>
+a64	ldr s0, [sp]
+a64	str s0, [sp, #12]
+a64	b 330 <clampf+0x5c>
+a64	ldr s0, [sp, #8]
+a64	str s0, [sp, #12]
+a64	b 330 <clampf+0x5c>
+a64	ldr s0, [sp, #12]
+a64	add sp, sp, #0x10
+a64	ret
+a64	fadd s0, s0, s1
+a64	ret
+a64	fmul s0, s0, s1
+a64	ret
+a64	fdiv s0, s0, s1
+a64	ret
+a64	fneg s0, s0
+a64	ret
+a64	fadd d0, d0, d1
+a64	ret
+a64	fmul d0, d0, d1
+a64	ret
+a64	fmadd s0, s0, s1, s2
+a64	ret
+a64	fcmp s0, s1
+a64	cset w8, gt
+a64	csinv w0, w8, wzr, pl
+a64	ret
+a64	fneg s1, s0
+a64	fcmp s0, #0.0
+a64	fcsel s0, s1, s0, mi
+a64	ret
+a64	scvtf d0, w0
+a64	ret
+a64	fcvtzs w0, d0
+a64	ret
+a64	scvtf s0, x0
+a64	ret
+a64	fmov d1, #3.000000000000000000e+000
+a64	fadd d2, d0, d0
+a64	fmul d1, d0, d1
+a64	fmadd d0, d1, d0, d2
+a64	fmov d1, #1.000000000000000000e+000
+a64	fadd d0, d0, d1
+a64	ret
+a64	fmov s2, #5.000000000000000000e-001
+a64	mov w8, #0x5
+a64	fmul s1, s0, s2
+a64	fdiv s3, s0, s1
+a64	subs w8, w8, #0x1
+a64	fadd s1, s1, s3
+a64	fmul s1, s1, s2
+a64	b.ne 98 <newton_sqrt+0xc>
+a64	fmov s0, s1
+a64	ret
+a64	movi d0, #0x0
+a64	cmp w1, #0x1
+a64	b.lt d4 <sum_d+0x20>
+a64	mov w8, w1
+a64	ldr d1, [x0], #8
+a64	subs x8, x8, #0x1
+a64	fadd d0, d0, d1
+a64	b.ne c4 <sum_d+0x10>
+a64	ret
+a64	fcmp s0, s2
+a64	fcsel s2, s2, s0, gt
+a64	fcmp s0, s1
+a64	fcsel s0, s1, s2, mi
+a64	ret
+a64	fadd s0, s0, s1
+a64	ret
+a64	fmul s0, s0, s1
+a64	ret
+a64	fdiv s0, s0, s1
+a64	ret
+a64	fneg s0, s0
+a64	ret
+a64	fadd d0, d0, d1
+a64	ret
+a64	fmul d0, d0, d1
+a64	ret
+a64	fmadd s0, s0, s1, s2
+a64	ret
+a64	fcmp s0, s1
+a64	cset w8, gt
+a64	csinv w0, w8, wzr, pl
+a64	ret
+a64	fneg s1, s0
+a64	fcmp s0, #0.0
+a64	fcsel s0, s1, s0, mi
+a64	ret
+a64	scvtf d0, w0
+a64	ret
+a64	fcvtzs w0, d0
+a64	ret
+a64	scvtf s0, x0
+a64	ret
+a64	fmov d1, #3.000000000000000000e+000
+a64	fadd d2, d0, d0
+a64	fmul d1, d0, d1
+a64	fmadd d0, d1, d0, d2
+a64	fmov d1, #1.000000000000000000e+000
+a64	fadd d0, d0, d1
+a64	ret
+a64	fmov s1, #5.000000000000000000e-001
+a64	fmul s2, s0, s1
+a64	fdiv s3, s0, s2
+a64	fadd s2, s2, s3
+a64	fmul s2, s2, s1
+a64	fdiv s3, s0, s2
+a64	fadd s2, s2, s3
+a64	fmul s2, s2, s1
+a64	fdiv s3, s0, s2
+a64	fadd s2, s2, s3
+a64	fmul s2, s2, s1
+a64	fdiv s3, s0, s2
+a64	fadd s2, s2, s3
+a64	fmul s2, s2, s1
+a64	fdiv s0, s0, s2
+a64	fadd s0, s2, s0
+a64	fmul s0, s0, s1
+a64	ret
+a64	cmp w1, #0x1
+a64	b.lt f4 <sum_d+0x20>
+a64	movi d0, #0x0
+a64	cmp w1, #0x3
+a64	mov w8, w1
+a64	b.hi fc <sum_d+0x28>
+a64	mov x9, xzr
+a64	b 138 <sum_d+0x64>
+a64	movi d0, #0x0
+a64	ret
+a64	and x9, x8, #0x7ffffffc
+a64	add x10, x0, #0x10
+a64	mov x11, x9
+a64	ldp q1, q2, [x10, #-16]
+a64	subs x11, x11, #0x4
+a64	add x10, x10, #0x20
+a64	mov d3, v1.d[1]
+a64	fadd d0, d0, d1
+a64	mov d1, v2.d[1]
+a64	fadd d0, d0, d3
+a64	fadd d0, d0, d2
+a64	fadd d0, d0, d1
+a64	b.ne 108 <sum_d+0x34>
+a64	cmp x9, x8
+a64	b.eq 150 <sum_d+0x7c>
+a64	add x10, x0, x9, lsl #3
+a64	sub x8, x8, x9
+a64	ldr d1, [x10], #8
+a64	subs x8, x8, #0x1
+a64	fadd d0, d0, d1
+a64	b.ne 140 <sum_d+0x6c>
+a64	ret
+a64	fcmp s0, s2
+a64	fcsel s2, s2, s0, gt
+a64	fcmp s0, s1
+a64	fcsel s0, s1, s2, mi
+a64	ret
+a64	fadd s0, s0, s1
+a64	ret
+a64	fmul s0, s0, s1
+a64	ret
+a64	fdiv s0, s0, s1
+a64	ret
+a64	fneg s0, s0
+a64	ret
+a64	fadd d0, d0, d1
+a64	ret
+a64	fmul d0, d0, d1
+a64	ret
+a64	fmadd s0, s0, s1, s2
+a64	ret
+a64	fcmp s0, s1
+a64	cset w8, gt
+a64	csinv w0, w8, wzr, pl
+a64	ret
+a64	fneg s1, s0
+a64	fcmp s0, #0.0
+a64	fcsel s0, s1, s0, mi
+a64	ret
+a64	scvtf d0, w0
+a64	ret
+a64	fcvtzs w0, d0
+a64	ret
+a64	scvtf s0, x0
+a64	ret
+a64	fmov d1, #3.000000000000000000e+000
+a64	fadd d2, d0, d0
+a64	fmul d1, d0, d1
+a64	fmadd d0, d1, d0, d2
+a64	fmov d1, #1.000000000000000000e+000
+a64	fadd d0, d0, d1
+a64	ret
+a64	fmov s1, #5.000000000000000000e-001
+a64	fmul s2, s0, s1
+a64	fdiv s3, s0, s2
+a64	fadd s2, s2, s3
+a64	fmul s2, s2, s1
+a64	fdiv s3, s0, s2
+a64	fadd s2, s2, s3
+a64	fmul s2, s2, s1
+a64	fdiv s3, s0, s2
+a64	fadd s2, s2, s3
+a64	fmul s2, s2, s1
+a64	fdiv s3, s0, s2
+a64	fadd s2, s2, s3
+a64	fmul s2, s2, s1
+a64	fdiv s0, s0, s2
+a64	fadd s0, s2, s0
+a64	fmul s0, s0, s1
+a64	ret
+a64	cmp w1, #0x1
+a64	b.lt f4 <sum_d+0x20>
+a64	movi d0, #0x0
+a64	cmp w1, #0x3
+a64	mov w8, w1
+a64	b.hi fc <sum_d+0x28>
+a64	mov x9, xzr
+a64	b 138 <sum_d+0x64>
+a64	movi d0, #0x0
+a64	ret
+a64	and x9, x8, #0x7ffffffc
+a64	add x10, x0, #0x10
+a64	mov x11, x9
+a64	ldp q1, q2, [x10, #-16]
+a64	subs x11, x11, #0x4
+a64	add x10, x10, #0x20
+a64	mov d3, v1.d[1]
+a64	fadd d0, d0, d1
+a64	mov d1, v2.d[1]
+a64	fadd d0, d0, d3
+a64	fadd d0, d0, d2
+a64	fadd d0, d0, d1
+a64	b.ne 108 <sum_d+0x34>
+a64	cmp x9, x8
+a64	b.eq 150 <sum_d+0x7c>
+a64	add x10, x0, x9, lsl #3
+a64	sub x8, x8, x9
+a64	ldr d1, [x10], #8
+a64	subs x8, x8, #0x1
+a64	fadd d0, d0, d1
+a64	b.ne 140 <sum_d+0x6c>
+a64	ret
+a64	fcmp s0, s2
+a64	fcsel s2, s2, s0, gt
+a64	fcmp s0, s1
+a64	fcsel s0, s1, s2, mi
+a64	ret
+a64	fadd s0, s0, s1
+a64	ret
+a64	fmul s0, s0, s1
+a64	ret
+a64	fdiv s0, s0, s1
+a64	ret
+a64	fneg s0, s0
+a64	ret
+a64	fadd d0, d0, d1
+a64	ret
+a64	fmul d0, d0, d1
+a64	ret
+a64	fmadd s0, s0, s1, s2
+a64	ret
+a64	fcmp s0, s1
+a64	cset w8, gt
+a64	csinv w0, w8, wzr, pl
+a64	ret
+a64	fneg s1, s0
+a64	fcmp s0, #0.0
+a64	fcsel s0, s1, s0, mi
+a64	ret
+a64	scvtf d0, w0
+a64	ret
+a64	fcvtzs w0, d0
+a64	ret
+a64	scvtf s0, x0
+a64	ret
+a64	fmov d1, #3.000000000000000000e+000
+a64	fadd d2, d0, d0
+a64	fmul d1, d0, d1
+a64	fmadd d0, d1, d0, d2
+a64	fmov d1, #1.000000000000000000e+000
+a64	fadd d0, d0, d1
+a64	ret
+a64	fmov s2, #5.000000000000000000e-001
+a64	mov w8, #0x5
+a64	fmul s1, s0, s2
+a64	fdiv s3, s0, s1
+a64	subs w8, w8, #0x1
+a64	fadd s1, s1, s3
+a64	fmul s1, s1, s2
+a64	b.ne 98 <newton_sqrt+0xc>
+a64	fmov s0, s1
+a64	ret
+a64	movi d0, #0x0
+a64	cmp w1, #0x1
+a64	b.lt d4 <sum_d+0x20>
+a64	mov w8, w1
+a64	ldr d1, [x0], #8
+a64	subs x8, x8, #0x1
+a64	fadd d0, d0, d1
+a64	b.ne c4 <sum_d+0x10>
+a64	ret
+a64	fcmp s0, s2
+a64	fcsel s2, s2, s0, gt
+a64	fcmp s0, s1
+a64	fcsel s0, s1, s2, mi
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str x0, [sp, #8]
+a64	ldr x8, [sp, #8]
+a64	ldr w0, [x8]
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str x0, [sp, #8]
+a64	ldr x8, [sp, #8]
+a64	ldr x0, [x8]
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str x0, [sp, #8]
+a64	ldr x8, [sp, #8]
+a64	ldrb w0, [x8]
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str x0, [sp, #8]
+a64	ldr x8, [sp, #8]
+a64	ldrh w0, [x8]
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str x0, [sp, #8]
+a64	str w1, [sp, #4]
+a64	ldr w8, [sp, #4]
+a64	ldr x9, [sp, #8]
+a64	str w8, [x9]
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str x0, [sp, #8]
+a64	strb w1, [sp, #7]
+a64	ldrb w8, [sp, #7]
+a64	ldr x9, [sp, #8]
+a64	strb w8, [x9]
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str x0, [sp, #8]
+a64	strh w1, [sp, #6]
+a64	ldrh w8, [sp, #6]
+a64	ldr x9, [sp, #8]
+a64	strh w8, [x9]
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str x0, [sp, #8]
+a64	str w1, [sp, #4]
+a64	ldr x8, [sp, #8]
+a64	ldrsw x9, [sp, #4]
+a64	ldr w0, [x8, x9, lsl #2]
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str x0, [sp, #8]
+a64	str w1, [sp, #4]
+a64	ldr x8, [sp, #8]
+a64	ldr w9, [sp, #4]
+a64	add w9, w9, #0x4
+a64	ldr w0, [x8, w9, sxtw #2]
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str x0, [sp, #8]
+a64	str w1, [sp, #4]
+a64	str w2, [sp]
+a64	ldr w8, [sp]
+a64	ldr x9, [sp, #8]
+a64	ldr w10, [sp, #4]
+a64	add w10, w10, #0x2
+a64	str w8, [x9, w10, sxtw #2]
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str w0, [sp, #4]
+a64	str w1, [sp]
+a64	ldr w8, [sp, #4]
+a64	str w8, [sp, #8]
+a64	ldr w8, [sp]
+a64	str w8, [sp, #12]
+a64	ldr x0, [sp, #8]
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	mov x9, x0
+a64	str x9, [sp, #8]
+a64	ldr q0, [x0]
+a64	str q0, [x8]
+a64	ldr q0, [x0, #16]
+a64	str q0, [x8, #16]
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x20
+a64	str x0, [sp, #24]
+a64	str w1, [sp, #20]
+a64	str wzr, [sp, #16]
+a64	str wzr, [sp, #12]
+a64	b 194 <sum_array+0x18>
+a64	ldr w8, [sp, #12]
+a64	ldr w9, [sp, #20]
+a64	subs w8, w8, w9
+a64	b.ge 1d4 <sum_array+0x58>
+a64	b 1a8 <sum_array+0x2c>
+a64	ldr x8, [sp, #24]
+a64	ldrsw x9, [sp, #12]
+a64	ldr w9, [x8, x9, lsl #2]
+a64	ldr w8, [sp, #16]
+a64	add w8, w8, w9
+a64	str w8, [sp, #16]
+a64	b 1c4 <sum_array+0x48>
+a64	ldr w8, [sp, #12]
+a64	add w8, w8, #0x1
+a64	str w8, [sp, #12]
+a64	b 194 <sum_array+0x18>
+a64	ldr w0, [sp, #16]
+a64	add sp, sp, #0x20
+a64	ret
+a64	sub sp, sp, #0x20
+a64	str x0, [sp, #24]
+a64	str w1, [sp, #20]
+a64	strb w2, [sp, #19]
+a64	str wzr, [sp, #12]
+a64	b 1f8 <fill_bytes+0x18>
+a64	ldr w8, [sp, #12]
+a64	ldr w9, [sp, #20]
+a64	subs w8, w8, w9
+a64	b.ge 234 <fill_bytes+0x54>
+a64	b 20c <fill_bytes+0x2c>
+a64	ldrb w8, [sp, #19]
+a64	ldr x9, [sp, #24]
+a64	ldrsw x10, [sp, #12]
+a64	add x9, x9, x10
+a64	strb w8, [x9]
+a64	b 224 <fill_bytes+0x44>
+a64	ldr w8, [sp, #12]
+a64	add w8, w8, #0x1
+a64	str w8, [sp, #12]
+a64	b 1f8 <fill_bytes+0x18>
+a64	add sp, sp, #0x20
+a64	ret
+a64	sub sp, sp, #0x20
+a64	str x0, [sp, #24]
+a64	str x1, [sp, #16]
+a64	str w2, [sp, #12]
+a64	str wzr, [sp, #8]
+a64	b 254 <copy_bytes+0x18>
+a64	ldr w8, [sp, #8]
+a64	ldr w9, [sp, #12]
+a64	subs w8, w8, w9
+a64	b.ge 29c <copy_bytes+0x60>
+a64	b 268 <copy_bytes+0x2c>
+a64	ldr x8, [sp, #16]
+a64	ldrsw x9, [sp, #8]
+a64	add x8, x8, x9
+a64	ldrb w8, [x8]
+a64	ldr x9, [sp, #24]
+a64	ldrsw x10, [sp, #8]
+a64	add x9, x9, x10
+a64	strb w8, [x9]
+a64	b 28c <copy_bytes+0x50>
+a64	ldr w8, [sp, #8]
+a64	add w8, w8, #0x1
+a64	str w8, [sp, #8]
+a64	b 254 <copy_bytes+0x18>
+a64	add sp, sp, #0x20
+a64	ret
+a64	sub sp, sp, #0x20
+a64	str x0, [sp, #24]
+a64	str x1, [sp, #16]
+a64	str w2, [sp, #12]
+a64	str wzr, [sp, #8]
+a64	b 2bc <copy_words+0x18>
+a64	ldr w8, [sp, #8]
+a64	ldr w9, [sp, #12]
+a64	subs w8, w8, w9
+a64	b.ge 2fc <copy_words+0x58>
+a64	b 2d0 <copy_words+0x2c>
+a64	ldr x8, [sp, #16]
+a64	ldrsw x9, [sp, #8]
+a64	ldr w8, [x8, x9, lsl #2]
+a64	ldr x9, [sp, #24]
+a64	ldrsw x10, [sp, #8]
+a64	str w8, [x9, x10, lsl #2]
+a64	b 2ec <copy_words+0x48>
+a64	ldr w8, [sp, #8]
+a64	add w8, w8, #0x1
+a64	str w8, [sp, #8]
+a64	b 2bc <copy_words+0x18>
+a64	add sp, sp, #0x20
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str x0, [sp, #8]
+a64	ldr x8, [sp, #8]
+a64	str x8, [sp]
+a64	b 318 <str_len+0x14>
+a64	ldr x8, [sp]
+a64	ldrb w8, [x8]
+a64	cbz w8, 338 <str_len+0x34>
+a64	b 328 <str_len+0x24>
+a64	ldr x8, [sp]
+a64	add x8, x8, #0x1
+a64	str x8, [sp]
+a64	b 318 <str_len+0x14>
+a64	ldr x8, [sp]
+a64	ldr x9, [sp, #8]
+a64	subs x8, x8, x9
+a64	mov w0, w8
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x20
+a64	str x0, [sp, #24]
+a64	str x1, [sp, #16]
+a64	b 360 <str_cmp+0x10>
+a64	ldr x8, [sp, #24]
+a64	ldrb w8, [x8]
+a64	mov w9, #0x0
+a64	str w9, [sp, #12]
+a64	cbz w8, 398 <str_cmp+0x48>
+a64	b 378 <str_cmp+0x28>
+a64	ldr x8, [sp, #24]
+a64	ldrb w8, [x8]
+a64	ldr x9, [sp, #16]
+a64	ldrb w9, [x9]
+a64	subs w8, w8, w9
+a64	cset w8, eq
+a64	str w8, [sp, #12]
+a64	b 398 <str_cmp+0x48>
+a64	ldr w8, [sp, #12]
+a64	tbz w8, #0, 3c0 <str_cmp+0x70>
+a64	b 3a4 <str_cmp+0x54>
+a64	ldr x8, [sp, #24]
+a64	add x8, x8, #0x1
+a64	str x8, [sp, #24]
+a64	ldr x8, [sp, #16]
+a64	add x8, x8, #0x1
+a64	str x8, [sp, #16]
+a64	b 360 <str_cmp+0x10>
+a64	ldr x8, [sp, #24]
+a64	ldrb w8, [x8]
+a64	ldr x9, [sp, #16]
+a64	ldrb w9, [x9]
+a64	subs w0, w8, w9
+a64	add sp, sp, #0x20
+a64	ret
+a64	sub sp, sp, #0x20
+a64	str x0, [sp, #24]
+a64	str w1, [sp, #20]
+a64	b 3ec <str_chr+0x10>
+a64	ldr x8, [sp, #24]
+a64	ldrb w8, [x8]
+a64	mov w9, #0x0
+a64	str w9, [sp, #16]
+a64	cbz w8, 420 <str_chr+0x44>
+a64	b 404 <str_chr+0x28>
+a64	ldr x8, [sp, #24]
+a64	ldrb w8, [x8]
+a64	ldr w9, [sp, #20]
+a64	subs w8, w8, w9, uxtb
+a64	cset w8, ne
+a64	str w8, [sp, #16]
+a64	b 420 <str_chr+0x44>
+a64	ldr w8, [sp, #16]
+a64	tbz w8, #0, 43c <str_chr+0x60>
+a64	b 42c <str_chr+0x50>
+a64	ldr x8, [sp, #24]
+a64	add x8, x8, #0x1
+a64	str x8, [sp, #24]
+a64	b 3ec <str_chr+0x10>
+a64	ldr x8, [sp, #24]
+a64	ldrb w8, [x8]
+a64	ldr w9, [sp, #20]
+a64	subs w8, w8, w9, uxtb
+a64	b.ne 460 <str_chr+0x84>
+a64	b 454 <str_chr+0x78>
+a64	ldr x8, [sp, #24]
+a64	str x8, [sp, #8]
+a64	b 46c <str_chr+0x90>
+a64	mov x8, xzr
+a64	str x8, [sp, #8]
+a64	b 46c <str_chr+0x90>
+a64	ldr x0, [sp, #8]
+a64	add sp, sp, #0x20
+a64	ret
+a64	sub sp, sp, #0x20
+a64	str x0, [sp, #24]
+a64	str x1, [sp, #16]
+a64	ldr x8, [sp, #24]
+a64	ldr x8, [x8]
+a64	str x8, [sp, #8]
+a64	ldr x8, [sp, #16]
+a64	ldr x8, [x8]
+a64	ldr x9, [sp, #24]
+a64	str x8, [x9]
+a64	ldr x8, [sp, #8]
+a64	ldr x9, [sp, #16]
+a64	str x8, [x9]
+a64	add sp, sp, #0x20
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str x0, [sp, #8]
+a64	ldr x8, [sp, #8]
+a64	add x9, x8, #0x4
+a64	str x9, [sp, #8]
+a64	ldr w0, [x8]
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str x0, [sp, #8]
+a64	ldr x8, [sp, #8]
+a64	ldr x0, [x8]
+a64	add sp, sp, #0x10
+a64	ret
+a64	ldr w0, [x0]
+a64	ret
+a64	ldr x0, [x0]
+a64	ret
+a64	ldrb w0, [x0]
+a64	ret
+a64	ldrh w0, [x0]
+a64	ret
+a64	str w1, [x0]
+a64	ret
+a64	strb w1, [x0]
+a64	ret
+a64	strh w1, [x0]
+a64	ret
+a64	ldr w0, [x0, w1, sxtw #2]
+a64	ret
+a64	add x8, x0, w1, sxtw #2
+a64	ldr w0, [x8, #16]
+a64	ret
+a64	add x8, x0, w1, sxtw #2
+a64	str w2, [x8, #8]
+a64	ret
+a64	mov w8, w0
+a64	orr x0, x8, x1, lsl #32
+a64	ret
+a64	ldp q0, q1, [x0]
+a64	stp q0, q1, [x8]
+a64	ret
+a64	cmp w1, #0x1
+a64	b.lt 98 <sum_array+0x28>
+a64	mov x8, x0
+a64	mov w0, wzr
+a64	mov w9, w1
+a64	ldr w10, [x8], #4
+a64	subs x9, x9, #0x1
+a64	add w0, w10, w0
+a64	b.ne 84 <sum_array+0x14>
+a64	ret
+a64	mov w0, wzr
+a64	ret
+a64	cmp w1, #0x1
+a64	b.lt b8 <fill_bytes+0x18>
+a64	mov w8, w1
+a64	subs x8, x8, #0x1
+a64	strb w2, [x0], #1
+a64	b.ne ac <fill_bytes+0xc>
+a64	ret
+a64	cmp w2, #0x1
+a64	b.lt d8 <copy_bytes+0x1c>
+a64	mov w8, w2
+a64	ldrb w9, [x1], #1
+a64	subs x8, x8, #0x1
+a64	strb w9, [x0], #1
+a64	b.ne c8 <copy_bytes+0xc>
+a64	ret
+a64	cmp w2, #0x1
+a64	b.lt f8 <copy_words+0x1c>
+a64	mov w8, w2
+a64	ldr w9, [x1], #4
+a64	subs x8, x8, #0x1
+a64	str w9, [x0], #4
+a64	b.ne e8 <copy_words+0xc>
+a64	ret
+a64	mov x8, x0
+a64	mov w0, #0xffffffff
+a64	ldrb w9, [x8], #1
+a64	add w0, w0, #0x1
+a64	cbnz w9, 104 <str_len+0x8>
+a64	ret
+a64	ldrb w8, [x0]
+a64	cbz w8, 138 <str_cmp+0x24>
+a64	add x9, x0, #0x1
+a64	ldrb w10, [x1]
+a64	cmp w8, w10
+a64	b.ne 138 <str_cmp+0x24>
+a64	ldrb w8, [x9], #1
+a64	add x1, x1, #0x1
+a64	cbnz w8, 120 <str_cmp+0xc>
+a64	ldrb w9, [x1]
+a64	sub w0, w8, w9
+a64	ret
+a64	and w9, w1, #0xff
+a64	sub x8, x0, #0x1
+a64	ldrb w10, [x8, #1]!
+a64	cbz w10, 15c <str_chr+0x18>
+a64	cmp w10, w9
+a64	b.ne 14c <str_chr+0x8>
+a64	cmp w10, w9
+a64	csel x0, x8, xzr, eq
+a64	ret
+a64	ldr x8, [x1]
+a64	ldr x9, [x0]
+a64	str x8, [x0]
+a64	str x9, [x1]
+a64	ret
+a64	ldr w0, [x0]
+a64	ret
+a64	ldr x0, [x0]
+a64	ret
+a64	ldr w0, [x0]
+a64	ret
+a64	ldr x0, [x0]
+a64	ret
+a64	ldrb w0, [x0]
+a64	ret
+a64	ldrh w0, [x0]
+a64	ret
+a64	str w1, [x0]
+a64	ret
+a64	strb w1, [x0]
+a64	ret
+a64	strh w1, [x0]
+a64	ret
+a64	ldr w0, [x0, w1, sxtw #2]
+a64	ret
+a64	add x8, x0, w1, sxtw #2
+a64	ldr w0, [x8, #16]
+a64	ret
+a64	add x8, x0, w1, sxtw #2
+a64	str w2, [x8, #8]
+a64	ret
+a64	mov w8, w0
+a64	orr x0, x8, x1, lsl #32
+a64	ret
+a64	ldp q0, q1, [x0]
+a64	stp q0, q1, [x8]
+a64	ret
+a64	cmp w1, #0x1
+a64	b.lt 90 <sum_array+0x20>
+a64	cmp w1, #0x7
+a64	mov w9, w1
+a64	b.hi 9c <sum_array+0x2c>
+a64	mov x10, xzr
+a64	mov w8, wzr
+a64	b dc <sum_array+0x6c>
+a64	mov w8, wzr
+a64	mov w0, w8
+a64	ret
+a64	movi v0.2d, #0x0
+a64	movi v1.2d, #0x0
+a64	and x10, x9, #0x7ffffff8
+a64	add x8, x0, #0x10
+a64	mov x11, x10
+a64	ldp q2, q3, [x8, #-16]
+a64	subs x11, x11, #0x8
+a64	add x8, x8, #0x20
+a64	add v0.4s, v2.4s, v0.4s
+a64	add v1.4s, v3.4s, v1.4s
+a64	b.ne b0 <sum_array+0x40>
+a64	add v0.4s, v1.4s, v0.4s
+a64	cmp x10, x9
+a64	addv s0, v0.4s
+a64	fmov w8, s0
+a64	b.eq f4 <sum_array+0x84>
+a64	add x11, x0, x10, lsl #2
+a64	sub x9, x9, x10
+a64	ldr w10, [x11], #4
+a64	subs x9, x9, #0x1
+a64	add w8, w10, w8
+a64	b.ne e4 <sum_array+0x74>
+a64	mov w0, w8
+a64	ret
+a64	cmp w1, #0x1
+a64	b.lt 194 <fill_bytes+0x98>
+a64	cmp w1, #0x8
+a64	mov w8, w1
+a64	b.cs 118 <fill_bytes+0x1c>
+a64	mov x9, xzr
+a64	b 180 <fill_bytes+0x84>
+a64	cmp w1, #0x20
+a64	b.cs 128 <fill_bytes+0x2c>
+a64	mov x9, xzr
+a64	b 158 <fill_bytes+0x5c>
+a64	dup v0.16b, w2
+a64	and x9, x8, #0x7fffffe0
+a64	add x10, x0, #0x10
+a64	mov x11, x9
+a64	subs x11, x11, #0x20
+a64	stp q0, q0, [x10, #-16]
+a64	add x10, x10, #0x20
+a64	b.ne 138 <fill_bytes+0x3c>
+a64	cmp x9, x8
+a64	b.eq 194 <fill_bytes+0x98>
+a64	tst x8, #0x18
+a64	b.eq 180 <fill_bytes+0x84>
+a64	dup v0.8b, w2
+a64	mov x11, x9
+a64	and x9, x8, #0x7ffffff8
+a64	add x10, x0, x11
+a64	sub x11, x11, x9
+a64	adds x11, x11, #0x8
+a64	str d0, [x10], #8
+a64	b.ne 16c <fill_bytes+0x70>
+a64	cmp x9, x8
+a64	b.eq 194 <fill_bytes+0x98>
+a64	add x10, x0, x9
+a64	sub x8, x8, x9
+a64	subs x8, x8, #0x1
+a64	strb w2, [x10], #1
+a64	b.ne 188 <fill_bytes+0x8c>
+a64	ret
+a64	cmp w2, #0x1
+a64	b.lt 24c <copy_bytes+0xb4>
+a64	mov x9, xzr
+a64	cmp w2, #0x8
+a64	mov w8, w2
+a64	b.cc 230 <copy_bytes+0x98>
+a64	sub x10, x0, x1
+a64	cmp x10, #0x20
+a64	b.cc 230 <copy_bytes+0x98>
+a64	cmp w2, #0x20
+a64	b.cs 1cc <copy_bytes+0x34>
+a64	mov x9, xzr
+a64	b 204 <copy_bytes+0x6c>
+a64	and x9, x8, #0x7fffffe0
+a64	add x10, x1, #0x10
+a64	add x11, x0, #0x10
+a64	mov x12, x9
+a64	ldp q0, q1, [x10, #-16]
+a64	subs x12, x12, #0x20
+a64	add x10, x10, #0x20
+a64	stp q0, q1, [x11, #-16]
+a64	add x11, x11, #0x20
+a64	b.ne 1dc <copy_bytes+0x44>
+a64	cmp x9, x8
+a64	b.eq 24c <copy_bytes+0xb4>
+a64	tst x8, #0x18
+a64	b.eq 230 <copy_bytes+0x98>
+a64	mov x12, x9
+a64	and x9, x8, #0x7ffffff8
+a64	add x10, x1, x12
+a64	add x11, x0, x12
+a64	sub x12, x12, x9
+a64	ldr d0, [x10], #8
+a64	adds x12, x12, #0x8
+a64	str d0, [x11], #8
+a64	b.ne 218 <copy_bytes+0x80>
+a64	cmp x9, x8
+a64	b.eq 24c <copy_bytes+0xb4>
+a64	add x10, x0, x9
+a64	add x11, x1, x9
+a64	sub x8, x8, x9
+a64	ldrb w9, [x11], #1
+a64	subs x8, x8, #0x1
+a64	strb w9, [x10], #1
+a64	b.ne 23c <copy_bytes+0xa4>
+a64	ret
+a64	cmp w2, #0x1
+a64	b.lt 2c4 <copy_words+0x74>
+a64	mov x8, xzr
+a64	cmp w2, #0x8
+a64	mov w9, w2
+a64	b.cc 2a4 <copy_words+0x54>
+a64	sub x10, x0, x1
+a64	cmp x10, #0x1f
+a64	b.ls 2a4 <copy_words+0x54>
+a64	and x8, x9, #0x7ffffff8
+a64	add x10, x1, #0x10
+a64	add x11, x0, #0x10
+a64	mov x12, x8
+a64	ldp q0, q1, [x10, #-16]
+a64	subs x12, x12, #0x8
+a64	add x10, x10, #0x20
+a64	stp q0, q1, [x11, #-16]
+a64	add x11, x11, #0x20
+a64	b.ne 284 <copy_words+0x34>
+a64	cmp x8, x9
+a64	b.eq 2c4 <copy_words+0x74>
+a64	lsl x11, x8, #2
+a64	sub x8, x9, x8
+a64	add x10, x0, x11
+a64	add x11, x1, x11
+a64	ldr w9, [x11], #4
+a64	subs x8, x8, #0x1
+a64	str w9, [x10], #4
+a64	b.ne 2b4 <copy_words+0x64>
+a64	ret
+a64	mov x8, x0
+a64	mov w0, #0xffffffff
+a64	ldrb w9, [x8], #1
+a64	add w0, w0, #0x1
+a64	cbnz w9, 2d0 <str_len+0x8>
+a64	ret
+a64	ldrb w8, [x0]
+a64	cbz w8, 304 <str_cmp+0x24>
+a64	add x9, x0, #0x1
+a64	ldrb w10, [x1]
+a64	cmp w8, w10
+a64	b.ne 304 <str_cmp+0x24>
+a64	ldrb w8, [x9], #1
+a64	add x1, x1, #0x1
+a64	cbnz w8, 2ec <str_cmp+0xc>
+a64	ldrb w9, [x1]
+a64	sub w0, w8, w9
+a64	ret
+a64	and w9, w1, #0xff
+a64	sub x8, x0, #0x1
+a64	ldrb w10, [x8, #1]!
+a64	cbz w10, 328 <str_chr+0x18>
+a64	cmp w10, w9
+a64	b.ne 318 <str_chr+0x8>
+a64	cmp w10, w9
+a64	csel x0, x8, xzr, eq
+a64	ret
+a64	ldr x8, [x1]
+a64	ldr x9, [x0]
+a64	str x8, [x0]
+a64	str x9, [x1]
+a64	ret
+a64	ldr w0, [x0]
+a64	ret
+a64	ldr x0, [x0]
+a64	ret
+a64	ldr w0, [x0]
+a64	ret
+a64	ldr x0, [x0]
+a64	ret
+a64	ldrb w0, [x0]
+a64	ret
+a64	ldrh w0, [x0]
+a64	ret
+a64	str w1, [x0]
+a64	ret
+a64	strb w1, [x0]
+a64	ret
+a64	strh w1, [x0]
+a64	ret
+a64	ldr w0, [x0, w1, sxtw #2]
+a64	ret
+a64	add x8, x0, w1, sxtw #2
+a64	ldr w0, [x8, #16]
+a64	ret
+a64	add x8, x0, w1, sxtw #2
+a64	str w2, [x8, #8]
+a64	ret
+a64	mov w8, w0
+a64	orr x0, x8, x1, lsl #32
+a64	ret
+a64	ldp q0, q1, [x0]
+a64	stp q0, q1, [x8]
+a64	ret
+a64	cmp w1, #0x1
+a64	b.lt 90 <sum_array+0x20>
+a64	cmp w1, #0x7
+a64	mov w9, w1
+a64	b.hi 9c <sum_array+0x2c>
+a64	mov x10, xzr
+a64	mov w8, wzr
+a64	b dc <sum_array+0x6c>
+a64	mov w8, wzr
+a64	mov w0, w8
+a64	ret
+a64	movi v0.2d, #0x0
+a64	movi v1.2d, #0x0
+a64	and x10, x9, #0x7ffffff8
+a64	add x8, x0, #0x10
+a64	mov x11, x10
+a64	ldp q2, q3, [x8, #-16]
+a64	subs x11, x11, #0x8
+a64	add x8, x8, #0x20
+a64	add v0.4s, v2.4s, v0.4s
+a64	add v1.4s, v3.4s, v1.4s
+a64	b.ne b0 <sum_array+0x40>
+a64	add v0.4s, v1.4s, v0.4s
+a64	cmp x10, x9
+a64	addv s0, v0.4s
+a64	fmov w8, s0
+a64	b.eq f4 <sum_array+0x84>
+a64	add x11, x0, x10, lsl #2
+a64	sub x9, x9, x10
+a64	ldr w10, [x11], #4
+a64	subs x9, x9, #0x1
+a64	add w8, w10, w8
+a64	b.ne e4 <sum_array+0x74>
+a64	mov w0, w8
+a64	ret
+a64	cmp w1, #0x1
+a64	b.lt 194 <fill_bytes+0x98>
+a64	cmp w1, #0x8
+a64	mov w8, w1
+a64	b.cs 118 <fill_bytes+0x1c>
+a64	mov x9, xzr
+a64	b 180 <fill_bytes+0x84>
+a64	cmp w1, #0x20
+a64	b.cs 128 <fill_bytes+0x2c>
+a64	mov x9, xzr
+a64	b 158 <fill_bytes+0x5c>
+a64	dup v0.16b, w2
+a64	and x9, x8, #0x7fffffe0
+a64	add x10, x0, #0x10
+a64	mov x11, x9
+a64	subs x11, x11, #0x20
+a64	stp q0, q0, [x10, #-16]
+a64	add x10, x10, #0x20
+a64	b.ne 138 <fill_bytes+0x3c>
+a64	cmp x9, x8
+a64	b.eq 194 <fill_bytes+0x98>
+a64	tst x8, #0x18
+a64	b.eq 180 <fill_bytes+0x84>
+a64	dup v0.8b, w2
+a64	mov x11, x9
+a64	and x9, x8, #0x7ffffff8
+a64	add x10, x0, x11
+a64	sub x11, x11, x9
+a64	adds x11, x11, #0x8
+a64	str d0, [x10], #8
+a64	b.ne 16c <fill_bytes+0x70>
+a64	cmp x9, x8
+a64	b.eq 194 <fill_bytes+0x98>
+a64	add x10, x0, x9
+a64	sub x8, x8, x9
+a64	subs x8, x8, #0x1
+a64	strb w2, [x10], #1
+a64	b.ne 188 <fill_bytes+0x8c>
+a64	ret
+a64	cmp w2, #0x1
+a64	b.lt 24c <copy_bytes+0xb4>
+a64	mov x9, xzr
+a64	cmp w2, #0x8
+a64	mov w8, w2
+a64	b.cc 230 <copy_bytes+0x98>
+a64	sub x10, x0, x1
+a64	cmp x10, #0x20
+a64	b.cc 230 <copy_bytes+0x98>
+a64	cmp w2, #0x20
+a64	b.cs 1cc <copy_bytes+0x34>
+a64	mov x9, xzr
+a64	b 204 <copy_bytes+0x6c>
+a64	and x9, x8, #0x7fffffe0
+a64	add x10, x1, #0x10
+a64	add x11, x0, #0x10
+a64	mov x12, x9
+a64	ldp q0, q1, [x10, #-16]
+a64	subs x12, x12, #0x20
+a64	add x10, x10, #0x20
+a64	stp q0, q1, [x11, #-16]
+a64	add x11, x11, #0x20
+a64	b.ne 1dc <copy_bytes+0x44>
+a64	cmp x9, x8
+a64	b.eq 24c <copy_bytes+0xb4>
+a64	tst x8, #0x18
+a64	b.eq 230 <copy_bytes+0x98>
+a64	mov x12, x9
+a64	and x9, x8, #0x7ffffff8
+a64	add x10, x1, x12
+a64	add x11, x0, x12
+a64	sub x12, x12, x9
+a64	ldr d0, [x10], #8
+a64	adds x12, x12, #0x8
+a64	str d0, [x11], #8
+a64	b.ne 218 <copy_bytes+0x80>
+a64	cmp x9, x8
+a64	b.eq 24c <copy_bytes+0xb4>
+a64	add x10, x0, x9
+a64	add x11, x1, x9
+a64	sub x8, x8, x9
+a64	ldrb w9, [x11], #1
+a64	subs x8, x8, #0x1
+a64	strb w9, [x10], #1
+a64	b.ne 23c <copy_bytes+0xa4>
+a64	ret
+a64	cmp w2, #0x1
+a64	b.lt 2c4 <copy_words+0x74>
+a64	mov x8, xzr
+a64	cmp w2, #0x8
+a64	mov w9, w2
+a64	b.cc 2a4 <copy_words+0x54>
+a64	sub x10, x0, x1
+a64	cmp x10, #0x1f
+a64	b.ls 2a4 <copy_words+0x54>
+a64	and x8, x9, #0x7ffffff8
+a64	add x10, x1, #0x10
+a64	add x11, x0, #0x10
+a64	mov x12, x8
+a64	ldp q0, q1, [x10, #-16]
+a64	subs x12, x12, #0x8
+a64	add x10, x10, #0x20
+a64	stp q0, q1, [x11, #-16]
+a64	add x11, x11, #0x20
+a64	b.ne 284 <copy_words+0x34>
+a64	cmp x8, x9
+a64	b.eq 2c4 <copy_words+0x74>
+a64	lsl x11, x8, #2
+a64	sub x8, x9, x8
+a64	add x10, x0, x11
+a64	add x11, x1, x11
+a64	ldr w9, [x11], #4
+a64	subs x8, x8, #0x1
+a64	str w9, [x10], #4
+a64	b.ne 2b4 <copy_words+0x64>
+a64	ret
+a64	mov x8, x0
+a64	mov w0, #0xffffffff
+a64	ldrb w9, [x8], #1
+a64	add w0, w0, #0x1
+a64	cbnz w9, 2d0 <str_len+0x8>
+a64	ret
+a64	ldrb w8, [x0]
+a64	cbz w8, 304 <str_cmp+0x24>
+a64	add x9, x0, #0x1
+a64	ldrb w10, [x1]
+a64	cmp w8, w10
+a64	b.ne 304 <str_cmp+0x24>
+a64	ldrb w8, [x9], #1
+a64	add x1, x1, #0x1
+a64	cbnz w8, 2ec <str_cmp+0xc>
+a64	ldrb w9, [x1]
+a64	sub w0, w8, w9
+a64	ret
+a64	and w9, w1, #0xff
+a64	sub x8, x0, #0x1
+a64	ldrb w10, [x8, #1]!
+a64	cbz w10, 328 <str_chr+0x18>
+a64	cmp w10, w9
+a64	b.ne 318 <str_chr+0x8>
+a64	cmp w10, w9
+a64	csel x0, x8, xzr, eq
+a64	ret
+a64	ldr x8, [x1]
+a64	ldr x9, [x0]
+a64	str x8, [x0]
+a64	str x9, [x1]
+a64	ret
+a64	ldr w0, [x0]
+a64	ret
+a64	ldr x0, [x0]
+a64	ret
+a64	ldr w0, [x0]
+a64	ret
+a64	ldr x0, [x0]
+a64	ret
+a64	ldrb w0, [x0]
+a64	ret
+a64	ldrh w0, [x0]
+a64	ret
+a64	str w1, [x0]
+a64	ret
+a64	strb w1, [x0]
+a64	ret
+a64	strh w1, [x0]
+a64	ret
+a64	ldr w0, [x0, w1, sxtw #2]
+a64	ret
+a64	add x8, x0, w1, sxtw #2
+a64	ldr w0, [x8, #16]
+a64	ret
+a64	add x8, x0, w1, sxtw #2
+a64	str w2, [x8, #8]
+a64	ret
+a64	mov w8, w0
+a64	orr x0, x8, x1, lsl #32
+a64	ret
+a64	ldp q0, q1, [x0]
+a64	stp q0, q1, [x8]
+a64	ret
+a64	cmp w1, #0x1
+a64	b.lt 98 <sum_array+0x28>
+a64	mov x8, x0
+a64	mov w0, wzr
+a64	mov w9, w1
+a64	ldr w10, [x8], #4
+a64	subs x9, x9, #0x1
+a64	add w0, w10, w0
+a64	b.ne 84 <sum_array+0x14>
+a64	ret
+a64	mov w0, wzr
+a64	ret
+a64	cmp w1, #0x1
+a64	b.lt 2b4 <fill_bytes+0x214>
+a64	adrp x8, 0 <load_i>
+a64	mov w9, w1
+a64	ldr q0, [x8]
+a64	adrp x8, 0 <load_i>
+a64	sub x9, x9, #0x1
+a64	ldr q1, [x8]
+a64	adrp x8, 0 <load_i>
+a64	dup v3.2d, x9
+a64	ldr q2, [x8]
+a64	adrp x8, 0 <load_i>
+a64	adrp x9, 0 <load_i>
+a64	ldr q4, [x8]
+a64	adrp x8, 0 <load_i>
+a64	ldr q6, [x9]
+a64	ldr q5, [x8]
+a64	mov w8, #0x10
+a64	adrp x9, 0 <load_i>
+a64	dup v7.2d, x8
+a64	adrp x8, 0 <load_i>
+a64	ldr q16, [x9]
+a64	add w9, w1, #0xf
+a64	ldr q17, [x8]
+a64	and x8, x9, #0xfffffff0
+a64	add x9, x0, #0x7
+a64	cmhs v18.2d, v3.2d, v17.2d
+a64	xtn v18.2s, v18.2d
+a64	uzp1 v19.4h, v18.4h, v0.4h
+a64	uzp1 v19.8b, v19.8b, v0.8b
+a64	umov w10, v19.b[0]
+a64	tbz w10, #0, 124 <fill_bytes+0x84>
+a64	sturb w2, [x9, #-7]
+a64	uzp1 v18.4h, v18.4h, v0.4h
+a64	uzp1 v18.8b, v18.8b, v0.8b
+a64	umov w10, v18.b[1]
+a64	tbz w10, #0, 138 <fill_bytes+0x98>
+a64	sturb w2, [x9, #-6]
+a64	cmhs v18.2d, v3.2d, v16.2d
+a64	xtn v18.2s, v18.2d
+a64	uzp1 v19.4h, v0.4h, v18.4h
+a64	uzp1 v19.8b, v19.8b, v0.8b
+a64	umov w10, v19.b[2]
+a64	tbz w10, #0, 154 <fill_bytes+0xb4>
+a64	sturb w2, [x9, #-5]
+a64	uzp1 v18.4h, v0.4h, v18.4h
+a64	uzp1 v18.8b, v18.8b, v0.8b
+a64	umov w10, v18.b[3]
+a64	tbz w10, #0, 168 <fill_bytes+0xc8>
+a64	sturb w2, [x9, #-4]
+a64	cmhs v18.2d, v3.2d, v6.2d
+a64	xtn v18.2s, v18.2d
+a64	uzp1 v19.4h, v18.4h, v0.4h
+a64	uzp1 v19.8b, v0.8b, v19.8b
+a64	umov w10, v19.b[4]
+a64	tbz w10, #0, 184 <fill_bytes+0xe4>
+a64	sturb w2, [x9, #-3]
+a64	uzp1 v18.4h, v18.4h, v0.4h
+a64	uzp1 v18.8b, v0.8b, v18.8b
+a64	umov w10, v18.b[5]
+a64	tbz w10, #0, 198 <fill_bytes+0xf8>
+a64	sturb w2, [x9, #-2]
+a64	cmhs v18.2d, v3.2d, v5.2d
+a64	xtn v18.2s, v18.2d
+a64	uzp1 v19.4h, v0.4h, v18.4h
+a64	uzp1 v19.8b, v0.8b, v19.8b
+a64	umov w10, v19.b[6]
+a64	tbz w10, #0, 1b4 <fill_bytes+0x114>
+a64	sturb w2, [x9, #-1]
+a64	uzp1 v18.4h, v0.4h, v18.4h
+a64	uzp1 v18.8b, v0.8b, v18.8b
+a64	umov w10, v18.b[7]
+a64	tbz w10, #0, 1c8 <fill_bytes+0x128>
+a64	strb w2, [x9]
+a64	cmhs v18.2d, v3.2d, v4.2d
+a64	xtn v18.2s, v18.2d
+a64	uzp1 v19.4h, v18.4h, v0.4h
+a64	uzp1 v19.8b, v19.8b, v0.8b
+a64	umov w10, v19.b[0]
+a64	tbz w10, #0, 1e4 <fill_bytes+0x144>
+a64	strb w2, [x9, #1]
+a64	uzp1 v18.4h, v18.4h, v0.4h
+a64	uzp1 v18.8b, v18.8b, v0.8b
+a64	umov w10, v18.b[1]
+a64	tbz w10, #0, 1f8 <fill_bytes+0x158>
+a64	strb w2, [x9, #2]
+a64	cmhs v18.2d, v3.2d, v2.2d
+a64	xtn v18.2s, v18.2d
+a64	uzp1 v19.4h, v0.4h, v18.4h
+a64	uzp1 v19.8b, v19.8b, v0.8b
+a64	umov w10, v19.b[2]
+a64	tbz w10, #0, 214 <fill_bytes+0x174>
+a64	strb w2, [x9, #3]
+a64	uzp1 v18.4h, v0.4h, v18.4h
+a64	uzp1 v18.8b, v18.8b, v0.8b
+a64	umov w10, v18.b[3]
+a64	tbz w10, #0, 228 <fill_bytes+0x188>
+a64	strb w2, [x9, #4]
+a64	cmhs v18.2d, v3.2d, v1.2d
+a64	xtn v18.2s, v18.2d
+a64	uzp1 v19.4h, v18.4h, v0.4h
+a64	uzp1 v19.8b, v0.8b, v19.8b
+a64	umov w10, v19.b[4]
+a64	tbz w10, #0, 244 <fill_bytes+0x1a4>
+a64	strb w2, [x9, #5]
+a64	uzp1 v18.4h, v18.4h, v0.4h
+a64	uzp1 v18.8b, v0.8b, v18.8b
+a64	umov w10, v18.b[5]
+a64	tbz w10, #0, 258 <fill_bytes+0x1b8>
+a64	strb w2, [x9, #6]
+a64	cmhs v18.2d, v3.2d, v0.2d
+a64	xtn v18.2s, v18.2d
+a64	uzp1 v19.4h, v0.4h, v18.4h
+a64	uzp1 v19.8b, v0.8b, v19.8b
+a64	umov w10, v19.b[6]
+a64	tbz w10, #0, 274 <fill_bytes+0x1d4>
+a64	strb w2, [x9, #7]
+a64	uzp1 v18.4h, v0.4h, v18.4h
+a64	uzp1 v18.8b, v0.8b, v18.8b
+a64	umov w10, v18.b[7]
+a64	tbz w10, #0, 288 <fill_bytes+0x1e8>
+a64	strb w2, [x9, #8]
+a64	add v6.2d, v6.2d, v7.2d
+a64	add v16.2d, v16.2d, v7.2d
+a64	subs x8, x8, #0x10
+a64	add v17.2d, v17.2d, v7.2d
+a64	add v5.2d, v5.2d, v7.2d
+a64	add x9, x9, #0x10
+a64	add v4.2d, v4.2d, v7.2d
+a64	add v2.2d, v2.2d, v7.2d
+a64	add v1.2d, v1.2d, v7.2d
+a64	add v0.2d, v0.2d, v7.2d
+a64	b.ne 108 <fill_bytes+0x68>
+a64	ret
+a64	cmp w2, #0x1
+a64	b.lt 2d4 <copy_bytes+0x1c>
+a64	mov w8, w2
+a64	ldrb w9, [x1], #1
+a64	subs x8, x8, #0x1
+a64	strb w9, [x0], #1
+a64	b.ne 2c4 <copy_bytes+0xc>
+a64	ret
+a64	cmp w2, #0x1
+a64	b.lt 2f4 <copy_words+0x1c>
+a64	mov w8, w2
+a64	ldr w9, [x1], #4
+a64	subs x8, x8, #0x1
+a64	str w9, [x0], #4
+a64	b.ne 2e4 <copy_words+0xc>
+a64	ret
+a64	mov x8, x0
+a64	mov w0, #0xffffffff
+a64	ldrb w9, [x8], #1
+a64	add w0, w0, #0x1
+a64	cbnz w9, 300 <str_len+0x8>
+a64	ret
+a64	ldrb w8, [x0]
+a64	cbz w8, 334 <str_cmp+0x24>
+a64	add x9, x0, #0x1
+a64	ldrb w10, [x1]
+a64	cmp w8, w10
+a64	b.ne 334 <str_cmp+0x24>
+a64	ldrb w8, [x9], #1
+a64	add x1, x1, #0x1
+a64	cbnz w8, 31c <str_cmp+0xc>
+a64	ldrb w9, [x1]
+a64	sub w0, w8, w9
+a64	ret
+a64	and w9, w1, #0xff
+a64	sub x8, x0, #0x1
+a64	ldrb w10, [x8, #1]!
+a64	cbz w10, 358 <str_chr+0x18>
+a64	cmp w10, w9
+a64	b.ne 348 <str_chr+0x8>
+a64	cmp w10, w9
+a64	csel x0, x8, xzr, eq
+a64	ret
+a64	ldr x8, [x1]
+a64	ldr x9, [x0]
+a64	str x8, [x0]
+a64	str x9, [x1]
+a64	ret
+a64	ldr w0, [x0]
+a64	ret
+a64	ldr x0, [x0]
+a64	ret
+a64	sub sp, sp, #0x10
+a64	mov w8, w0
+a64	str w8, [sp, #12]
+a64	ldr w8, [sp, #12]
+a64	lsr w8, w8, #1
+a64	and w0, w8, #0x7
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str x0, [sp, #8]
+a64	str w1, [sp, #4]
+a64	ldrb w10, [sp, #4]
+a64	ldr x9, [sp, #8]
+a64	ldr w8, [x9]
+a64	and w8, w8, #0xfffff00f
+a64	orr w8, w8, w10, lsl #4
+a64	str w8, [x9]
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str s0, [sp, #12]
+a64	ldr s0, [sp, #12]
+a64	str s0, [sp, #8]
+a64	ldr w0, [sp, #8]
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str w0, [sp, #12]
+a64	ldr w8, [sp, #12]
+a64	str w8, [sp, #8]
+a64	ldr s0, [sp, #8]
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str x0, [sp, #8]
+a64	str wzr, [sp, #4]
+a64	b 94 <list_sum+0x10>
+a64	ldr x8, [sp, #8]
+a64	cbz x8, c8 <list_sum+0x44>
+a64	b a0 <list_sum+0x1c>
+a64	ldr x8, [sp, #8]
+a64	ldr w9, [x8, #8]
+a64	ldr w8, [sp, #4]
+a64	add w8, w8, w9
+a64	str w8, [sp, #4]
+a64	b b8 <list_sum+0x34>
+a64	ldr x8, [sp, #8]
+a64	ldr x8, [x8]
+a64	str x8, [sp, #8]
+a64	b 94 <list_sum+0x10>
+a64	ldr w0, [sp, #4]
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x20
+a64	str x0, [sp, #24]
+a64	str xzr, [sp, #16]
+a64	b e4 <list_rev+0x10>
+a64	ldr x8, [sp, #24]
+a64	cbz x8, 11c <list_rev+0x48>
+a64	b f0 <list_rev+0x1c>
+a64	ldr x8, [sp, #24]
+a64	ldr x8, [x8]
+a64	str x8, [sp, #8]
+a64	ldr x8, [sp, #16]
+a64	ldr x9, [sp, #24]
+a64	str x8, [x9]
+a64	ldr x8, [sp, #24]
+a64	str x8, [sp, #16]
+a64	ldr x8, [sp, #8]
+a64	str x8, [sp, #24]
+a64	b e4 <list_rev+0x10>
+a64	ldr x0, [sp, #16]
+a64	add sp, sp, #0x20
+a64	ret
+a64	sub sp, sp, #0x30
+a64	str x0, [sp, #40]
+a64	str w1, [sp, #36]
+a64	ldr x8, [sp, #40]
+a64	str x8, [sp, #8]
+a64	ldr w9, [sp, #36]
+a64	str w9, [sp, #32]
+a64	ldr w9, [sp, #32]
+a64	str w9, [sp, #20]
+a64	ldr w8, [x8]
+a64	str w8, [sp, #24]
+a64	b 158 <atomic_add+0x30>
+a64	ldr w8, [sp, #24]
+a64	ldr x11, [sp, #8]
+a64	ldr w9, [sp, #20]
+a64	add w12, w8, w9
+a64	ldaxr w9, [x11]
+a64	cmp w9, w8
+a64	b.ne 17c <atomic_add+0x54>
+a64	stlxr w10, w12, [x11]
+a64	cbnz w10, 168 <atomic_add+0x40>
+a64	str w9, [sp, #4]
+a64	subs w8, w9, w8
+a64	cset w8, eq
+a64	str w9, [sp, #24]
+a64	tbz w8, #0, 158 <atomic_add+0x30>
+a64	b 194 <atomic_add+0x6c>
+a64	ldr w8, [sp, #4]
+a64	str w8, [sp, #28]
+a64	add sp, sp, #0x30
+a64	ret
+a64	sub sp, sp, #0x30
+a64	str x0, [sp, #40]
+a64	str w1, [sp, #36]
+a64	ldr x8, [sp, #40]
+a64	str x8, [sp, #8]
+a64	ldr w9, [sp, #36]
+a64	str w9, [sp, #32]
+a64	ldr w9, [sp, #32]
+a64	str w9, [sp, #20]
+a64	ldr w8, [x8]
+a64	str w8, [sp, #24]
+a64	b 1d4 <atomic_sub+0x30>
+a64	ldr w8, [sp, #24]
+a64	ldr x11, [sp, #8]
+a64	ldr w9, [sp, #20]
+a64	subs w12, w8, w9
+a64	ldaxr w9, [x11]
+a64	cmp w9, w8
+a64	b.ne 1f8 <atomic_sub+0x54>
+a64	stlxr w10, w12, [x11]
+a64	cbnz w10, 1e4 <atomic_sub+0x40>
+a64	str w9, [sp, #4]
+a64	subs w8, w9, w8
+a64	cset w8, eq
+a64	str w9, [sp, #24]
+a64	tbz w8, #0, 1d4 <atomic_sub+0x30>
+a64	b 210 <atomic_sub+0x6c>
+a64	ldr w8, [sp, #4]
+a64	str w8, [sp, #28]
+a64	add sp, sp, #0x30
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str x0, [sp, #8]
+a64	ldr x8, [sp, #8]
+a64	ldar w8, [x8]
+a64	str w8, [sp, #4]
+a64	ldr w0, [sp, #4]
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x10
+a64	str x0, [sp, #8]
+a64	str w1, [sp, #4]
+a64	ldr x9, [sp, #8]
+a64	ldr w8, [sp, #4]
+a64	str w8, [sp]
+a64	ldr w8, [sp]
+a64	stlr w8, [x9]
+a64	add sp, sp, #0x10
+a64	ret
+a64	sub sp, sp, #0x30
+a64	str x0, [sp, #40]
+a64	str x1, [sp, #32]
+a64	str w2, [sp, #28]
+a64	ldr x11, [sp, #40]
+a64	ldr x8, [sp, #32]
+a64	str x8, [sp]
+a64	ldr w9, [sp, #28]
+a64	str w9, [sp, #24]
+a64	ldr w9, [x8]
+a64	ldr w12, [sp, #24]
+a64	ldaxr w8, [x11]
+a64	cmp w8, w9
+a64	b.ne 2a8 <atomic_cas+0x40>
+a64	stlxr w10, w12, [x11]
+a64	cbnz w10, 294 <atomic_cas+0x2c>
+a64	str w8, [sp, #12]
+a64	subs w10, w8, w9
+a64	cset w10, eq
+a64	str w10, [sp, #16]
+a64	subs w8, w8, w9
+a64	b.eq 2d4 <atomic_cas+0x6c>
+a64	b 2c4 <atomic_cas+0x5c>
+a64	ldr w8, [sp, #12]
+a64	ldr x9, [sp]
+a64	str w8, [x9]
+a64	b 2d4 <atomic_cas+0x6c>
+a64	ldr w8, [sp, #16]
+a64	strb w8, [sp, #23]
+a64	ldrb w8, [sp, #23]
+a64	and w0, w8, #0x1
+a64	add sp, sp, #0x30
+a64	ret
+a64	sub sp, sp, #0x10
+a64	mrs x8, cntvct_el0
+a64	str x8, [sp, #8]
+a64	ldr x0, [sp, #8]
+a64	add sp, sp, #0x10
+a64	ret
+a64	ubfx w0, w0, #1, #3
+a64	ret
+a64	ldr w8, [x0]
+a64	bfi w8, w1, #4, #8
+a64	str w8, [x0]
+a64	ret
+a64	fmov w0, s0
+a64	ret
+a64	fmov s0, w0
+a64	ret
+a64	mov w8, wzr
+a64	cbz x0, 40 <list_sum+0x18>
+a64	ldr w9, [x0, #8]
+a64	ldr x0, [x0]
+a64	add w8, w9, w8
+a64	cbnz x0, 30 <list_sum+0x8>
+a64	mov w0, w8
+a64	ret
+a64	cbz x0, 6c <list_rev+0x24>
+a64	mov x9, xzr
+a64	mov x8, x0
+a64	ldr x0, [x0]
+a64	str x9, [x8]
+a64	mov x9, x8
+a64	cbnz x0, 50 <list_rev+0x8>
+a64	mov x0, x8
+a64	ret
+a64	mov x8, xzr
+a64	mov x0, x8
+a64	ret
+a64	ldaxr w8, [x0]
+a64	add w8, w8, w1
+a64	stlxr w9, w8, [x0]
+a64	cbnz w9, 78 <atomic_add>
+a64	ret
+a64	ldaxr w8, [x0]
+a64	sub w8, w8, w1
+a64	stlxr w9, w8, [x0]
+a64	cbnz w9, 8c <atomic_sub>
+a64	ret
+a64	ldar w0, [x0]
+a64	ret
+a64	stlr w1, [x0]
+a64	ret
+a64	ldr w9, [x1]
+a64	ldaxr w8, [x0]
+a64	cmp w8, w9
+a64	b.ne d4 <atomic_cas+0x24>
+a64	stlxr w10, w2, [x0]
+a64	cbnz w10, b4 <atomic_cas+0x4>
+a64	mov w0, #0x1
+a64	tbz w0, #0, e0 <atomic_cas+0x30>
+a64	b e4 <atomic_cas+0x34>
+a64	mov w0, wzr
+a64	clrex
+a64	tbnz w0, #0, e4 <atomic_cas+0x34>
+a64	str w8, [x1]
+a64	ret
+a64	mrs x0, cntvct_el0
+a64	ret
+a64	ubfx w0, w0, #1, #3
+a64	ret
+a64	ldr w8, [x0]
+a64	bfi w8, w1, #4, #8
+a64	str w8, [x0]
+a64	ret
+a64	fmov w0, s0
+a64	ret
+a64	fmov s0, w0
+a64	ret
+a64	mov w8, wzr
+a64	cbz x0, 40 <list_sum+0x18>
+a64	ldr w9, [x0, #8]
+a64	ldr x0, [x0]
+a64	add w8, w9, w8
+a64	cbnz x0, 30 <list_sum+0x8>
+a64	mov w0, w8
+a64	ret
+a64	cbz x0, 6c <list_rev+0x24>
+a64	mov x9, xzr
+a64	mov x8, x0
+a64	ldr x0, [x0]
+a64	str x9, [x8]
+a64	mov x9, x8
+a64	cbnz x0, 50 <list_rev+0x8>
+a64	mov x0, x8
+a64	ret
+a64	mov x8, xzr
+a64	mov x0, x8
+a64	ret
+a64	ldaxr w8, [x0]
+a64	add w8, w8, w1
+a64	stlxr w9, w8, [x0]
+a64	cbnz w9, 78 <atomic_add>
+a64	ret
+a64	ldaxr w8, [x0]
+a64	sub w8, w8, w1
+a64	stlxr w9, w8, [x0]
+a64	cbnz w9, 8c <atomic_sub>
+a64	ret
+a64	ldar w0, [x0]
+a64	ret
+a64	stlr w1, [x0]
+a64	ret
+a64	ldr w9, [x1]
+a64	ldaxr w8, [x0]
+a64	cmp w8, w9
+a64	b.ne d4 <atomic_cas+0x24>
+a64	stlxr w10, w2, [x0]
+a64	cbnz w10, b4 <atomic_cas+0x4>
+a64	mov w0, #0x1
+a64	tbz w0, #0, e0 <atomic_cas+0x30>
+a64	b e4 <atomic_cas+0x34>
+a64	mov w0, wzr
+a64	clrex
+a64	tbnz w0, #0, e4 <atomic_cas+0x34>
+a64	str w8, [x1]
+a64	ret
+a64	mrs x0, cntvct_el0
+a64	ret
+a64	ubfx w0, w0, #1, #3
+a64	ret
+a64	ldr w8, [x0]
+a64	bfi w8, w1, #4, #8
+a64	str w8, [x0]
+a64	ret
+a64	fmov w0, s0
+a64	ret
+a64	fmov s0, w0
+a64	ret
+a64	mov w8, wzr
+a64	cbz x0, 40 <list_sum+0x18>
+a64	ldr w9, [x0, #8]
+a64	ldr x0, [x0]
+a64	add w8, w9, w8
+a64	cbnz x0, 30 <list_sum+0x8>
+a64	mov w0, w8
+a64	ret
+a64	cbz x0, 6c <list_rev+0x24>
+a64	mov x9, xzr
+a64	mov x8, x0
+a64	ldr x0, [x0]
+a64	str x9, [x8]
+a64	mov x9, x8
+a64	cbnz x0, 50 <list_rev+0x8>
+a64	mov x0, x8
+a64	ret
+a64	mov x8, xzr
+a64	mov x0, x8
+a64	ret
+a64	ldaxr w8, [x0]
+a64	add w8, w8, w1
+a64	stlxr w9, w8, [x0]
+a64	cbnz w9, 78 <atomic_add>
+a64	ret
+a64	ldaxr w8, [x0]
+a64	sub w8, w8, w1
+a64	stlxr w9, w8, [x0]
+a64	cbnz w9, 8c <atomic_sub>
+a64	ret
+a64	ldar w0, [x0]
+a64	ret
+a64	stlr w1, [x0]
+a64	ret
+a64	ldr w9, [x1]
+a64	ldaxr w8, [x0]
+a64	cmp w8, w9
+a64	b.ne d4 <atomic_cas+0x24>
+a64	stlxr w10, w2, [x0]
+a64	cbnz w10, b4 <atomic_cas+0x4>
+a64	mov w0, #0x1
+a64	tbz w0, #0, e0 <atomic_cas+0x30>
+a64	b e4 <atomic_cas+0x34>
+a64	mov w0, wzr
+a64	clrex
+a64	tbnz wzr, #0, e4 <atomic_cas+0x34>
+a64	str w8, [x1]
+a64	ret
+a64	mrs x0, cntvct_el0
+a64	ret
+a64	ubfx w0, w0, #1, #3
+a64	ret
+a64	ldr w8, [x0]
+a64	bfi w8, w1, #4, #8
+a64	str w8, [x0]
+a64	ret
+a64	fmov w0, s0
+a64	ret
+a64	fmov s0, w0
+a64	ret
+a64	mov w8, wzr
+a64	cbz x0, 40 <list_sum+0x18>
+a64	ldr w9, [x0, #8]
+a64	ldr x0, [x0]
+a64	add w8, w9, w8
+a64	cbnz x0, 30 <list_sum+0x8>
+a64	mov w0, w8
+a64	ret
+a64	cbz x0, 68 <list_rev+0x20>
+a64	mov x9, xzr
+a64	mov x8, x0
+a64	ldr x0, [x0]
+a64	str x9, [x8]
+a64	mov x9, x8
+a64	cbnz x0, 50 <list_rev+0x8>
+a64	b 6c <list_rev+0x24>
+a64	mov x8, xzr
+a64	mov x0, x8
+a64	ret
+a64	ldaxr w8, [x0]
+a64	add w8, w8, w1
+a64	stlxr w9, w8, [x0]
+a64	cbnz w9, 74 <atomic_add>
+a64	ret
+a64	ldaxr w8, [x0]
+a64	sub w8, w8, w1
+a64	stlxr w9, w8, [x0]
+a64	cbnz w9, 88 <atomic_sub>
+a64	ret
+a64	ldar w0, [x0]
+a64	ret
+a64	stlr w1, [x0]
+a64	ret
+a64	ldr w9, [x1]
+a64	ldaxr w8, [x0]
+a64	cmp w8, w9
+a64	b.ne d0 <atomic_cas+0x24>
+a64	stlxr w10, w2, [x0]
+a64	cbnz w10, b0 <atomic_cas+0x4>
+a64	mov w0, #0x1
+a64	tbz w0, #0, dc <atomic_cas+0x30>
+a64	b e0 <atomic_cas+0x34>
+a64	mov w0, wzr
+a64	clrex
+a64	tbnz w0, #0, e0 <atomic_cas+0x34>
+a64	str w8, [x1]
+a64	ret
+a64	mrs x0, cntvct_el0
+a64	ret
+a64	sub sp, sp, #0x20
+a64	str x0, [sp, #24]
+a64	str x1, [sp, #16]
+a64	str x2, [sp, #8]
+a64	str w3, [sp, #4]
+a64	str wzr, [sp]
+a64	b 1c <vadd4+0x1c>
+a64	ldr w8, [sp]
+a64	ldr w9, [sp, #4]
+a64	subs w8, w8, w9
+a64	b.ge 6c <vadd4+0x6c>
+a64	b 30 <vadd4+0x30>
+a64	ldr x8, [sp, #16]
+a64	ldrsw x9, [sp]
+a64	ldr w8, [x8, x9, lsl #2]
+a64	ldr x9, [sp, #8]
+a64	ldrsw x10, [sp]
+a64	ldr w9, [x9, x10, lsl #2]
+a64	add w8, w8, w9
+a64	ldr x9, [sp, #24]
+a64	ldrsw x10, [sp]
+a64	str w8, [x9, x10, lsl #2]
+a64	b 5c <vadd4+0x5c>
+a64	ldr w8, [sp]
+a64	add w8, w8, #0x1
+a64	str w8, [sp]
+a64	b 1c <vadd4+0x1c>
+a64	add sp, sp, #0x20
+a64	ret
+a64	sub sp, sp, #0x20
+a64	str x0, [sp, #24]
+a64	str x1, [sp, #16]
+a64	str x2, [sp, #8]
+a64	str w3, [sp, #4]
+a64	str wzr, [sp]
+a64	b 90 <vmul4+0x1c>
+a64	ldr w8, [sp]
+a64	ldr w9, [sp, #4]
+a64	subs w8, w8, w9
+a64	b.ge e0 <vmul4+0x6c>
+a64	b a4 <vmul4+0x30>
+a64	ldr x8, [sp, #16]
+a64	ldrsw x9, [sp]
+a64	ldr s0, [x8, x9, lsl #2]
+a64	ldr x8, [sp, #8]
+a64	ldrsw x9, [sp]
+a64	ldr s1, [x8, x9, lsl #2]
+a64	fmul s0, s0, s1
+a64	ldr x8, [sp, #24]
+a64	ldrsw x9, [sp]
+a64	str s0, [x8, x9, lsl #2]
+a64	b d0 <vmul4+0x5c>
+a64	ldr w8, [sp]
+a64	add w8, w8, #0x1
+a64	str w8, [sp]
+a64	b 90 <vmul4+0x1c>
+a64	add sp, sp, #0x20
+a64	ret
+a64	sub sp, sp, #0x20
+a64	str x0, [sp, #24]
+a64	str x1, [sp, #16]
+a64	str w2, [sp, #12]
+a64	str wzr, [sp, #8]
+a64	str wzr, [sp, #4]
+a64	b 104 <dot4+0x1c>
+a64	ldr w8, [sp, #4]
+a64	ldr w9, [sp, #12]
+a64	subs w8, w8, w9
+a64	b.ge 154 <dot4+0x6c>
+a64	b 118 <dot4+0x30>
+a64	ldr x8, [sp, #24]
+a64	ldrsw x9, [sp, #4]
+a64	ldr w8, [x8, x9, lsl #2]
+a64	ldr x9, [sp, #16]
+a64	ldrsw x10, [sp, #4]
+a64	ldr w9, [x9, x10, lsl #2]
+a64	mul w9, w8, w9
+a64	ldr w8, [sp, #8]
+a64	add w8, w8, w9
+a64	str w8, [sp, #8]
+a64	b 144 <dot4+0x5c>
+a64	ldr w8, [sp, #4]
+a64	add w8, w8, #0x1
+a64	str w8, [sp, #4]
+a64	b 104 <dot4+0x1c>
+a64	ldr w0, [sp, #8]
+a64	add sp, sp, #0x20
+a64	ret
+a64	sub sp, sp, #0x20
+a64	str x0, [sp, #24]
+a64	str x1, [sp, #16]
+a64	str w2, [sp, #12]
+a64	str wzr, [sp, #8]
+a64	b 178 <xor_buf+0x18>
+a64	ldr w8, [sp, #8]
+a64	ldr w9, [sp, #12]
+a64	subs w8, w8, w9
+a64	b.ge 1c4 <xor_buf+0x64>
+a64	b 18c <xor_buf+0x2c>
+a64	ldr x8, [sp, #16]
+a64	ldrsw x9, [sp, #8]
+a64	ldrb w10, [x8, x9]
+a64	ldr x8, [sp, #24]
+a64	ldrsw x9, [sp, #8]
+a64	add x9, x8, x9
+a64	ldrb w8, [x9]
+a64	eor w8, w8, w10
+a64	strb w8, [x9]
+a64	b 1b4 <xor_buf+0x54>
+a64	ldr w8, [sp, #8]
+a64	add w8, w8, #0x1
+a64	str w8, [sp, #8]
+a64	b 178 <xor_buf+0x18>
+a64	add sp, sp, #0x20
+a64	ret
+a64	sub sp, sp, #0x20
+a64	str x0, [sp, #24]
+a64	str x1, [sp, #16]
+a64	str x2, [sp, #8]
+a64	ldr x8, [sp, #16]
+a64	ldr w8, [x8]
+a64	ldr x9, [sp, #8]
+a64	ldr w9, [x9]
+a64	add w8, w8, w9
+a64	ldr x9, [sp, #24]
+a64	str w8, [x9]
+a64	ldr x8, [sp, #16]
+a64	ldr w8, [x8, #4]
+a64	ldr x9, [sp, #8]
+a64	ldr w9, [x9, #4]
+a64	add w8, w8, w9
+a64	ldr x9, [sp, #24]
+a64	str w8, [x9, #4]
+a64	ldr x8, [sp, #16]
+a64	ldr w8, [x8, #8]
+a64	ldr x9, [sp, #8]
+a64	ldr w9, [x9, #8]
+a64	add w8, w8, w9
+a64	ldr x9, [sp, #24]
+a64	str w8, [x9, #8]
+a64	ldr x8, [sp, #16]
+a64	ldr w8, [x8, #12]
+a64	ldr x9, [sp, #8]
+a64	ldr w9, [x9, #12]
+a64	add w8, w8, w9
+a64	ldr x9, [sp, #24]
+a64	str w8, [x9, #12]
+a64	ldr x8, [sp, #16]
+a64	ldr w8, [x8, #16]
+a64	ldr x9, [sp, #8]
+a64	ldr w9, [x9, #16]
+a64	add w8, w8, w9
+a64	ldr x9, [sp, #24]
+a64	str w8, [x9, #16]
+a64	ldr x8, [sp, #16]
+a64	ldr w8, [x8, #20]
+a64	ldr x9, [sp, #8]
+a64	ldr w9, [x9, #20]
+a64	add w8, w8, w9
+a64	ldr x9, [sp, #24]
+a64	str w8, [x9, #20]
+a64	ldr x8, [sp, #16]
+a64	ldr w8, [x8, #24]
+a64	ldr x9, [sp, #8]
+a64	ldr w9, [x9, #24]
+a64	add w8, w8, w9
+a64	ldr x9, [sp, #24]
+a64	str w8, [x9, #24]
+a64	ldr x8, [sp, #16]
+a64	ldr w8, [x8, #28]
+a64	ldr x9, [sp, #8]
+a64	ldr w9, [x9, #28]
+a64	add w8, w8, w9
+a64	ldr x9, [sp, #24]
+a64	str w8, [x9, #28]
+a64	add sp, sp, #0x20
+a64	ret
+a64	sub sp, sp, #0x20
+a64	str x0, [sp, #24]
+a64	str w1, [sp, #20]
+a64	strh w2, [sp, #18]
+a64	str wzr, [sp, #12]
+a64	b 2dc <scale+0x18>
+a64	ldr w8, [sp, #12]
+a64	ldr w9, [sp, #20]
+a64	subs w8, w8, w9
+a64	b.ge 324 <scale+0x60>
+a64	b 2f0 <scale+0x2c>
+a64	ldr x8, [sp, #24]
+a64	ldrsw x9, [sp, #12]
+a64	ldrsh w8, [x8, x9, lsl #1]
+a64	ldrsh w9, [sp, #18]
+a64	mul w8, w8, w9
+a64	ldr x9, [sp, #24]
+a64	ldrsw x10, [sp, #12]
+a64	strh w8, [x9, x10, lsl #1]
+a64	b 314 <scale+0x50>
+a64	ldr w8, [sp, #12]
+a64	add w8, w8, #0x1
+a64	str w8, [sp, #12]
+a64	b 2dc <scale+0x18>
+a64	add sp, sp, #0x20
+a64	ret
+a64	sub sp, sp, #0x30
+a64	str x0, [sp, #40]
+a64	str x1, [sp, #32]
+a64	str w2, [sp, #28]
+a64	str wzr, [sp, #24]
+a64	str wzr, [sp, #20]
+a64	b 348 <sad+0x1c>
+a64	ldr w8, [sp, #20]
+a64	ldr w9, [sp, #28]
+a64	subs w8, w8, w9
+a64	b.ge 3cc <sad+0xa0>
+a64	b 35c <sad+0x30>
+a64	ldr x8, [sp, #40]
+a64	ldrsw x9, [sp, #20]
+a64	ldrb w8, [x8, x9]
+a64	ldr x9, [sp, #32]
+a64	ldrsw x10, [sp, #20]
+a64	ldrb w9, [x9, x10]
+a64	subs w8, w8, w9
+a64	str w8, [sp, #16]
+a64	ldr w8, [sp, #16]
+a64	tbz w8, #31, 39c <sad+0x70>
+a64	b 388 <sad+0x5c>
+a64	ldr w9, [sp, #16]
+a64	mov w8, wzr
+a64	subs w8, w8, w9
+a64	str w8, [sp, #12]
+a64	b 3a8 <sad+0x7c>
+a64	ldr w8, [sp, #16]
+a64	str w8, [sp, #12]
+a64	b 3a8 <sad+0x7c>
+a64	ldr w9, [sp, #12]
+a64	ldr w8, [sp, #24]
+a64	add w8, w8, w9
+a64	str w8, [sp, #24]
+a64	b 3bc <sad+0x90>
+a64	ldr w8, [sp, #20]
+a64	add w8, w8, #0x1
+a64	str w8, [sp, #20]
+a64	b 348 <sad+0x1c>
+a64	ldr w0, [sp, #24]
+a64	add sp, sp, #0x30
+a64	ret
+a64	cmp w3, #0x1
+a64	b.lt 24 <vadd4+0x24>
+a64	mov w8, w3
+a64	ldr w9, [x1], #4
+a64	subs x8, x8, #0x1
+a64	ldr w10, [x2], #4
+a64	add w9, w10, w9
+a64	str w9, [x0], #4
+a64	b.ne c <vadd4+0xc>
+a64	ret
+a64	cmp w3, #0x1
+a64	b.lt 4c <vmul4+0x24>
+a64	mov w8, w3
+a64	ldr s0, [x1], #4
+a64	subs x8, x8, #0x1
+a64	ldr s1, [x2], #4
+a64	fmul s0, s0, s1
+a64	str s0, [x0], #4
+a64	b.ne 34 <vmul4+0xc>
+a64	ret
+a64	cmp w2, #0x1
+a64	b.lt 7c <dot4+0x2c>
+a64	mov x8, x0
+a64	mov w0, wzr
+a64	mov w9, w2
+a64	ldr w10, [x8], #4
+a64	subs x9, x9, #0x1
+a64	ldr w11, [x1], #4
+a64	madd w0, w11, w10, w0
+a64	b.ne 64 <dot4+0x14>
+a64	ret
+a64	mov w0, wzr
+a64	ret
+a64	cmp w2, #0x1
+a64	b.lt a8 <xor_buf+0x24>
+a64	mov w8, w2
+a64	ldrb w9, [x1], #1
+a64	ldrb w10, [x0]
+a64	subs x8, x8, #0x1
+a64	eor w9, w10, w9
+a64	strb w9, [x0], #1
+a64	b.ne 90 <xor_buf+0xc>
+a64	ret
+a64	ldr w8, [x1]
+a64	ldr w9, [x2]
+a64	add w8, w9, w8
+a64	str w8, [x0]
+a64	ldr w8, [x1, #4]
+a64	ldr w9, [x2, #4]
+a64	add w8, w9, w8
+a64	str w8, [x0, #4]
+a64	ldr w8, [x1, #8]
+a64	ldr w9, [x2, #8]
+a64	add w8, w9, w8
+a64	str w8, [x0, #8]
+a64	ldr w8, [x1, #12]
+a64	ldr w9, [x2, #12]
+a64	add w8, w9, w8
+a64	str w8, [x0, #12]
+a64	ldr w8, [x1, #16]
+a64	ldr w9, [x2, #16]
+a64	add w8, w9, w8
+a64	str w8, [x0, #16]
+a64	ldr w8, [x1, #20]
+a64	ldr w9, [x2, #20]
+a64	add w8, w9, w8
+a64	str w8, [x0, #20]
+a64	ldr w8, [x1, #24]
+a64	ldr w9, [x2, #24]
+a64	add w8, w9, w8
+a64	str w8, [x0, #24]
+a64	ldr w8, [x1, #28]
+a64	ldr w9, [x2, #28]
+a64	add w8, w9, w8
+a64	str w8, [x0, #28]
+a64	ret
+a64	cmp w1, #0x1
+a64	b.lt 150 <scale+0x20>
+a64	mov w8, w1
+a64	ldrh w9, [x0]
+a64	subs x8, x8, #0x1
+a64	mul w9, w9, w2
+a64	strh w9, [x0], #2
+a64	b.ne 13c <scale+0xc>
+a64	ret
+a64	cmp w2, #0x1
+a64	b.lt 188 <sad+0x34>
+a64	mov x8, x0
+a64	mov w0, wzr
+a64	mov w9, w2
+a64	ldrb w10, [x8], #1
+a64	ldrb w11, [x1], #1
+a64	subs w10, w10, w11
+a64	cneg w10, w10, mi
+a64	subs x9, x9, #0x1
+a64	add w0, w10, w0
+a64	b.ne 168 <sad+0x14>
+a64	ret
+a64	mov w0, wzr
+a64	ret
+a64	cmp w3, #0x1
+a64	b.lt 8c <vadd4+0x8c>
+a64	cmp w3, #0x7
+a64	mov w8, w3
+a64	b.hi 1c <vadd4+0x1c>
+a64	mov x9, xzr
+a64	b 60 <vadd4+0x60>
+a64	and x9, x8, #0x7ffffff8
+a64	add x10, x1, #0x10
+a64	add x11, x2, #0x10
+a64	add x12, x0, #0x10
+a64	mov x13, x9
+a64	ldp q0, q3, [x11, #-16]
+a64	subs x13, x13, #0x8
+a64	ldp q1, q2, [x10, #-16]
+a64	add x10, x10, #0x20
+a64	add x11, x11, #0x20
+a64	add v0.4s, v0.4s, v1.4s
+a64	add v1.4s, v3.4s, v2.4s
+a64	stp q0, q1, [x12, #-16]
+a64	add x12, x12, #0x20
+a64	b.ne 30 <vadd4+0x30>
+a64	cmp x9, x8
+a64	b.eq 8c <vadd4+0x8c>
+a64	lsl x12, x9, #2
+a64	sub x8, x8, x9
+a64	add x10, x0, x12
+a64	add x11, x2, x12
+a64	add x12, x1, x12
+a64	ldr w9, [x12], #4
+a64	subs x8, x8, #0x1
+a64	ldr w13, [x11], #4
+a64	add w9, w13, w9
+a64	str w9, [x10], #4
+a64	b.ne 74 <vadd4+0x74>
+a64	ret
+a64	cmp w3, #0x1
+a64	b.lt 11c <vmul4+0x8c>
+a64	cmp w3, #0x7
+a64	mov w8, w3
+a64	b.hi ac <vmul4+0x1c>
+a64	mov x9, xzr
+a64	b f0 <vmul4+0x60>
+a64	and x9, x8, #0x7ffffff8
+a64	add x10, x1, #0x10
+a64	add x11, x2, #0x10
+a64	add x12, x0, #0x10
+a64	mov x13, x9
+a64	ldp q0, q3, [x11, #-16]
+a64	subs x13, x13, #0x8
+a64	ldp q1, q2, [x10, #-16]
+a64	add x10, x10, #0x20
+a64	add x11, x11, #0x20
+a64	fmul v0.4s, v1.4s, v0.4s
+a64	fmul v1.4s, v2.4s, v3.4s
+a64	stp q0, q1, [x12, #-16]
+a64	add x12, x12, #0x20
+a64	b.ne c0 <vmul4+0x30>
+a64	cmp x9, x8
+a64	b.eq 11c <vmul4+0x8c>
+a64	lsl x12, x9, #2
+a64	sub x8, x8, x9
+a64	add x10, x0, x12
+a64	add x11, x2, x12
+a64	add x12, x1, x12
+a64	ldr s0, [x12], #4
+a64	subs x8, x8, #0x1
+a64	ldr s1, [x11], #4
+a64	fmul s0, s0, s1
+a64	str s0, [x10], #4
+a64	b.ne 104 <vmul4+0x74>
+a64	ret
+a64	cmp w2, #0x1
+a64	b.lt 140 <dot4+0x20>
+a64	cmp w2, #0x7
+a64	mov w9, w2
+a64	b.hi 14c <dot4+0x2c>
+a64	mov x10, xzr
+a64	mov w8, wzr
+a64	b 198 <dot4+0x78>
+a64	mov w8, wzr
+a64	mov w0, w8
+a64	ret
+a64	movi v0.2d, #0x0
+a64	movi v1.2d, #0x0
+a64	and x10, x9, #0x7ffffff8
+a64	add x8, x0, #0x10
+a64	add x11, x1, #0x10
+a64	mov x12, x10
+a64	ldp q2, q3, [x8, #-16]
+a64	subs x12, x12, #0x8
+a64	ldp q4, q5, [x11, #-16]
+a64	add x8, x8, #0x20
+a64	add x11, x11, #0x20
+a64	mla v0.4s, v4.4s, v2.4s
+a64	mla v1.4s, v5.4s, v3.4s
+a64	b.ne 164 <dot4+0x44>
+a64	add v0.4s, v1.4s, v0.4s
+a64	cmp x10, x9
+a64	addv s0, v0.4s
+a64	fmov w8, s0
+a64	b.eq 1bc <dot4+0x9c>
+a64	lsl x12, x10, #2
+a64	sub x9, x9, x10
+a64	add x11, x1, x12
+a64	add x12, x0, x12
+a64	ldr w10, [x12], #4
+a64	subs x9, x9, #0x1
+a64	ldr w13, [x11], #4
+a64	madd w8, w13, w10, w8
+a64	b.ne 1a8 <dot4+0x88>
+a64	mov w0, w8
+a64	ret
+a64	cmp w2, #0x1
+a64	b.lt 218 <xor_buf+0x54>
+a64	cmp w2, #0x8
+a64	mov w8, w2
+a64	b.cc 1f0 <xor_buf+0x2c>
+a64	add x9, x1, x8
+a64	cmp x9, x0
+a64	b.ls 21c <xor_buf+0x58>
+a64	add x9, x0, x8
+a64	cmp x9, x1
+a64	b.ls 21c <xor_buf+0x58>
+a64	mov x9, xzr
+a64	add x10, x0, x9
+a64	add x11, x1, x9
+a64	sub x8, x8, x9
+a64	ldrb w9, [x11], #1
+a64	ldrb w12, [x10]
+a64	subs x8, x8, #0x1
+a64	eor w9, w12, w9
+a64	strb w9, [x10], #1
+a64	b.ne 200 <xor_buf+0x3c>
+a64	ret
+a64	cmp w2, #0x20
+a64	b.cs 22c <xor_buf+0x68>
+a64	mov x9, xzr
+a64	b 270 <xor_buf+0xac>
+a64	and x9, x8, #0x7fffffe0
+a64	add x10, x1, #0x10
+a64	add x11, x0, #0x10
+a64	mov x12, x9
+a64	ldp q0, q3, [x11, #-16]
+a64	subs x12, x12, #0x20
+a64	ldp q1, q2, [x10, #-16]
+a64	add x10, x10, #0x20
+a64	eor v0.16b, v0.16b, v1.16b
+a64	eor v1.16b, v3.16b, v2.16b
+a64	stp q0, q1, [x11, #-16]
+a64	add x11, x11, #0x20
+a64	b.ne 23c <xor_buf+0x78>
+a64	cmp x9, x8
+a64	b.eq 218 <xor_buf+0x54>
+a64	tst x8, #0x18
+a64	b.eq 1f4 <xor_buf+0x30>
+a64	mov x12, x9
+a64	and x9, x8, #0x7ffffff8
+a64	add x10, x1, x12
+a64	add x11, x0, x12
+a64	sub x12, x12, x9
+a64	ldr d0, [x10], #8
+a64	ldr d1, [x11]
+a64	adds x12, x12, #0x8
+a64	eor v0.8b, v1.8b, v0.8b
+a64	str d0, [x11], #8
+a64	b.ne 284 <xor_buf+0xc0>
+a64	cmp x9, x8
+a64	b.eq 218 <xor_buf+0x54>
+a64	b 1f4 <xor_buf+0x30>
+a64	ldr w8, [x1]
+a64	ldr w9, [x2]
+a64	add w8, w9, w8
+a64	str w8, [x0]
+a64	ldr w8, [x1, #4]
+a64	ldr w9, [x2, #4]
+a64	add w8, w9, w8
+a64	str w8, [x0, #4]
+a64	ldr w8, [x1, #8]
+a64	ldr w9, [x2, #8]
+a64	add w8, w9, w8
+a64	str w8, [x0, #8]
+a64	ldr w8, [x1, #12]
+a64	ldr w9, [x2, #12]
+a64	add w8, w9, w8
+a64	str w8, [x0, #12]
+a64	ldr w8, [x1, #16]
+a64	ldr w9, [x2, #16]
+a64	add w8, w9, w8
+a64	str w8, [x0, #16]
+a64	ldr w8, [x1, #20]
+a64	ldr w9, [x2, #20]
+a64	add w8, w9, w8
+a64	str w8, [x0, #20]
+a64	ldr w8, [x1, #24]
+a64	ldr w9, [x2, #24]
+a64	add w8, w9, w8
+a64	str w8, [x0, #24]
+a64	ldr w8, [x1, #28]
+a64	ldr w9, [x2, #28]
+a64	add w8, w9, w8
+a64	str w8, [x0, #28]
+a64	ret
+a64	cmp w1, #0x1
+a64	b.lt 398 <scale+0x6c>
+a64	cmp w1, #0xf
+a64	mov w8, w1
+a64	b.hi 348 <scale+0x1c>
+a64	mov x9, xzr
+a64	b 37c <scale+0x50>
+a64	dup v0.8h, w2
+a64	and x9, x8, #0x7ffffff0
+a64	add x10, x0, #0x10
+a64	mov x11, x9
+a64	ldp q1, q2, [x10, #-16]
+a64	subs x11, x11, #0x10
+a64	mul v1.8h, v1.8h, v0.8h
+a64	mul v2.8h, v2.8h, v0.8h
+a64	stp q1, q2, [x10, #-16]
+a64	add x10, x10, #0x20
+a64	b.ne 358 <scale+0x2c>
+a64	cmp x9, x8
+a64	b.eq 398 <scale+0x6c>
+a64	add x10, x0, x9, lsl #1
+a64	sub x8, x8, x9
+a64	ldrh w9, [x10]
+a64	subs x8, x8, #0x1
+a64	mul w9, w9, w2
+a64	strh w9, [x10], #2
+a64	b.ne 384 <scale+0x58>
+a64	ret
+a64	cmp w2, #0x1
+a64	b.lt 3bc <sad+0x20>
+a64	cmp w2, #0x8
+a64	mov w9, w2
+a64	b.cs 3c8 <sad+0x2c>
+a64	mov x10, xzr
+a64	mov w8, wzr
+a64	b 4e0 <sad+0x144>
+a64	mov w8, wzr
+a64	mov w0, w8
+a64	ret
+a64	cmp w2, #0x20
+a64	b.cs 3dc <sad+0x40>
+a64	mov w8, wzr
+a64	mov x10, xzr
+a64	b 490 <sad+0xf4>
+a64	movi v0.2d, #0x0
+a64	movi v2.2d, #0x0
+a64	and x10, x9, #0x7fffffe0
+a64	movi v1.2d, #0x0
+a64	movi v3.2d, #0x0
+a64	add x8, x0, #0x10
+a64	movi v4.2d, #0x0
+a64	movi v6.2d, #0x0
+a64	add x11, x1, #0x10
+a64	movi v5.2d, #0x0
+a64	movi v7.2d, #0x0
+a64	mov x12, x10
+a64	ldp q16, q19, [x11, #-16]
+a64	subs x12, x12, #0x20
+a64	ldp q17, q18, [x8, #-16]
+a64	add x8, x8, #0x20
+a64	add x11, x11, #0x20
+a64	uabd v16.16b, v17.16b, v16.16b
+a64	uabd v17.16b, v18.16b, v19.16b
+a64	uxtl2 v18.8h, v16.16b
+a64	uxtl v16.8h, v16.8b
+a64	uxtl2 v19.8h, v17.16b
+a64	uxtl v17.8h, v17.8b
+a64	uaddw2 v3.4s, v3.4s, v18.8h
+a64	uaddw v1.4s, v1.4s, v18.4h
+a64	uaddw2 v2.4s, v2.4s, v16.8h
+a64	uaddw v0.4s, v0.4s, v16.4h
+a64	uaddw2 v7.4s, v7.4s, v19.8h
+a64	uaddw v5.4s, v5.4s, v19.4h
+a64	uaddw2 v6.4s, v6.4s, v17.8h
+a64	uaddw v4.4s, v4.4s, v17.4h
+a64	b.ne 40c <sad+0x70>
+a64	add v2.4s, v6.4s, v2.4s
+a64	add v3.4s, v7.4s, v3.4s
+a64	cmp x10, x9
+a64	add v0.4s, v4.4s, v0.4s
+a64	add v1.4s, v5.4s, v1.4s
+a64	add v0.4s, v0.4s, v1.4s
+a64	add v1.4s, v2.4s, v3.4s
+a64	add v0.4s, v0.4s, v1.4s
+a64	addv s0, v0.4s
+a64	fmov w8, s0
+a64	b.eq 508 <sad+0x16c>
+a64	tst x9, #0x18
+a64	b.eq 4e0 <sad+0x144>
+a64	movi v0.2d, #0x0
+a64	movi v1.2d, #0x0
+a64	mov x12, x10
+a64	and x10, x9, #0x7ffffff8
+a64	add x11, x1, x12
+a64	mov v0.s[0], w8
+a64	add x8, x0, x12
+a64	sub x12, x12, x10
+a64	ldr d2, [x8], #8
+a64	adds x12, x12, #0x8
+a64	ldr d3, [x11], #8
+a64	uabdl v2.8h, v2.8b, v3.8b
+a64	uaddw2 v1.4s, v1.4s, v2.8h
+a64	uaddw v0.4s, v0.4s, v2.4h
+a64	b.ne 4b0 <sad+0x114>
+a64	add v0.4s, v0.4s, v1.4s
+a64	cmp x10, x9
+a64	addv s0, v0.4s
+a64	fmov w8, s0
+a64	b.eq 508 <sad+0x16c>
+a64	add x11, x1, x10
+a64	add x12, x0, x10
+a64	sub x9, x9, x10
+a64	ldrb w10, [x12], #1
+a64	ldrb w13, [x11], #1
+a64	subs w10, w10, w13
+a64	cneg w10, w10, mi
+a64	subs x9, x9, #0x1
+a64	add w8, w10, w8
+a64	b.ne 4ec <sad+0x150>
+a64	mov w0, w8
+a64	ret
+a64	cmp w3, #0x1
+a64	b.lt 8c <vadd4+0x8c>
+a64	cmp w3, #0x7
+a64	mov w8, w3
+a64	b.hi 1c <vadd4+0x1c>
+a64	mov x9, xzr
+a64	b 60 <vadd4+0x60>
+a64	and x9, x8, #0x7ffffff8
+a64	add x10, x1, #0x10
+a64	add x11, x2, #0x10
+a64	add x12, x0, #0x10
+a64	mov x13, x9
+a64	ldp q0, q3, [x11, #-16]
+a64	subs x13, x13, #0x8
+a64	ldp q1, q2, [x10, #-16]
+a64	add x10, x10, #0x20
+a64	add x11, x11, #0x20
+a64	add v0.4s, v0.4s, v1.4s
+a64	add v1.4s, v3.4s, v2.4s
+a64	stp q0, q1, [x12, #-16]
+a64	add x12, x12, #0x20
+a64	b.ne 30 <vadd4+0x30>
+a64	cmp x9, x8
+a64	b.eq 8c <vadd4+0x8c>
+a64	lsl x12, x9, #2
+a64	sub x8, x8, x9
+a64	add x10, x0, x12
+a64	add x11, x2, x12
+a64	add x12, x1, x12
+a64	ldr w9, [x12], #4
+a64	subs x8, x8, #0x1
+a64	ldr w13, [x11], #4
+a64	add w9, w13, w9
+a64	str w9, [x10], #4
+a64	b.ne 74 <vadd4+0x74>
+a64	ret
+a64	cmp w3, #0x1
+a64	b.lt 11c <vmul4+0x8c>
+a64	cmp w3, #0x7
+a64	mov w8, w3
+a64	b.hi ac <vmul4+0x1c>
+a64	mov x9, xzr
+a64	b f0 <vmul4+0x60>
+a64	and x9, x8, #0x7ffffff8
+a64	add x10, x1, #0x10
+a64	add x11, x2, #0x10
+a64	add x12, x0, #0x10
+a64	mov x13, x9
+a64	ldp q0, q3, [x11, #-16]
+a64	subs x13, x13, #0x8
+a64	ldp q1, q2, [x10, #-16]
+a64	add x10, x10, #0x20
+a64	add x11, x11, #0x20
+a64	fmul v0.4s, v1.4s, v0.4s
+a64	fmul v1.4s, v2.4s, v3.4s
+a64	stp q0, q1, [x12, #-16]
+a64	add x12, x12, #0x20
+a64	b.ne c0 <vmul4+0x30>
+a64	cmp x9, x8
+a64	b.eq 11c <vmul4+0x8c>
+a64	lsl x12, x9, #2
+a64	sub x8, x8, x9
+a64	add x10, x0, x12
+a64	add x11, x2, x12
+a64	add x12, x1, x12
+a64	ldr s0, [x12], #4
+a64	subs x8, x8, #0x1
+a64	ldr s1, [x11], #4
+a64	fmul s0, s0, s1
+a64	str s0, [x10], #4
+a64	b.ne 104 <vmul4+0x74>
+a64	ret
+a64	cmp w2, #0x1
+a64	b.lt 140 <dot4+0x20>
+a64	cmp w2, #0x7
+a64	mov w9, w2
+a64	b.hi 14c <dot4+0x2c>
+a64	mov x10, xzr
+a64	mov w8, wzr
+a64	b 198 <dot4+0x78>
+a64	mov w8, wzr
+a64	mov w0, w8
+a64	ret
+a64	movi v0.2d, #0x0
+a64	movi v1.2d, #0x0
+a64	and x10, x9, #0x7ffffff8
+a64	add x8, x0, #0x10
+a64	add x11, x1, #0x10
+a64	mov x12, x10
+a64	ldp q2, q3, [x8, #-16]
+a64	subs x12, x12, #0x8
+a64	ldp q4, q5, [x11, #-16]
+a64	add x8, x8, #0x20
+a64	add x11, x11, #0x20
+a64	mla v0.4s, v4.4s, v2.4s
+a64	mla v1.4s, v5.4s, v3.4s
+a64	b.ne 164 <dot4+0x44>
+a64	add v0.4s, v1.4s, v0.4s
+a64	cmp x10, x9
+a64	addv s0, v0.4s
+a64	fmov w8, s0
+a64	b.eq 1bc <dot4+0x9c>
+a64	lsl x12, x10, #2
+a64	sub x9, x9, x10
+a64	add x11, x1, x12
+a64	add x12, x0, x12
+a64	ldr w10, [x12], #4
+a64	subs x9, x9, #0x1
+a64	ldr w13, [x11], #4
+a64	madd w8, w13, w10, w8
+a64	b.ne 1a8 <dot4+0x88>
+a64	mov w0, w8
+a64	ret
+a64	cmp w2, #0x1
+a64	b.lt 218 <xor_buf+0x54>
+a64	cmp w2, #0x8
+a64	mov w8, w2
+a64	b.cc 1f0 <xor_buf+0x2c>
+a64	add x9, x1, x8
+a64	cmp x9, x0
+a64	b.ls 21c <xor_buf+0x58>
+a64	add x9, x0, x8
+a64	cmp x9, x1
+a64	b.ls 21c <xor_buf+0x58>
+a64	mov x9, xzr
+a64	add x10, x0, x9
+a64	add x11, x1, x9
+a64	sub x8, x8, x9
+a64	ldrb w9, [x11], #1
+a64	ldrb w12, [x10]
+a64	subs x8, x8, #0x1
+a64	eor w9, w12, w9
+a64	strb w9, [x10], #1
+a64	b.ne 200 <xor_buf+0x3c>
+a64	ret
+a64	cmp w2, #0x20
+a64	b.cs 22c <xor_buf+0x68>
+a64	mov x9, xzr
+a64	b 270 <xor_buf+0xac>
+a64	and x9, x8, #0x7fffffe0
+a64	add x10, x1, #0x10
+a64	add x11, x0, #0x10
+a64	mov x12, x9
+a64	ldp q0, q3, [x11, #-16]
+a64	subs x12, x12, #0x20
+a64	ldp q1, q2, [x10, #-16]
+a64	add x10, x10, #0x20
+a64	eor v0.16b, v0.16b, v1.16b
+a64	eor v1.16b, v3.16b, v2.16b
+a64	stp q0, q1, [x11, #-16]
+a64	add x11, x11, #0x20
+a64	b.ne 23c <xor_buf+0x78>
+a64	cmp x9, x8
+a64	b.eq 218 <xor_buf+0x54>
+a64	tst x8, #0x18
+a64	b.eq 1f4 <xor_buf+0x30>
+a64	mov x12, x9
+a64	and x9, x8, #0x7ffffff8
+a64	add x10, x1, x12
+a64	add x11, x0, x12
+a64	sub x12, x12, x9
+a64	ldr d0, [x10], #8
+a64	ldr d1, [x11]
+a64	adds x12, x12, #0x8
+a64	eor v0.8b, v1.8b, v0.8b
+a64	str d0, [x11], #8
+a64	b.ne 284 <xor_buf+0xc0>
+a64	cmp x9, x8
+a64	b.eq 218 <xor_buf+0x54>
+a64	b 1f4 <xor_buf+0x30>
+a64	ldr w8, [x1]
+a64	ldr w9, [x2]
+a64	add w8, w9, w8
+a64	str w8, [x0]
+a64	ldr w8, [x1, #4]
+a64	ldr w9, [x2, #4]
+a64	add w8, w9, w8
+a64	str w8, [x0, #4]
+a64	ldr w8, [x1, #8]
+a64	ldr w9, [x2, #8]
+a64	add w8, w9, w8
+a64	str w8, [x0, #8]
+a64	ldr w8, [x1, #12]
+a64	ldr w9, [x2, #12]
+a64	add w8, w9, w8
+a64	str w8, [x0, #12]
+a64	ldr w8, [x1, #16]
+a64	ldr w9, [x2, #16]
+a64	add w8, w9, w8
+a64	str w8, [x0, #16]
+a64	ldr w8, [x1, #20]
+a64	ldr w9, [x2, #20]
+a64	add w8, w9, w8
+a64	str w8, [x0, #20]
+a64	ldr w8, [x1, #24]
+a64	ldr w9, [x2, #24]
+a64	add w8, w9, w8
+a64	str w8, [x0, #24]
+a64	ldr w8, [x1, #28]
+a64	ldr w9, [x2, #28]
+a64	add w8, w9, w8
+a64	str w8, [x0, #28]
+a64	ret
+a64	cmp w1, #0x1
+a64	b.lt 398 <scale+0x6c>
+a64	cmp w1, #0xf
+a64	mov w8, w1
+a64	b.hi 348 <scale+0x1c>
+a64	mov x9, xzr
+a64	b 37c <scale+0x50>
+a64	dup v0.8h, w2
+a64	and x9, x8, #0x7ffffff0
+a64	add x10, x0, #0x10
+a64	mov x11, x9
+a64	ldp q1, q2, [x10, #-16]
+a64	subs x11, x11, #0x10
+a64	mul v1.8h, v1.8h, v0.8h
+a64	mul v2.8h, v2.8h, v0.8h
+a64	stp q1, q2, [x10, #-16]
+a64	add x10, x10, #0x20
+a64	b.ne 358 <scale+0x2c>
+a64	cmp x9, x8
+a64	b.eq 398 <scale+0x6c>
+a64	add x10, x0, x9, lsl #1
+a64	sub x8, x8, x9
+a64	ldrh w9, [x10]
+a64	subs x8, x8, #0x1
+a64	mul w9, w9, w2
+a64	strh w9, [x10], #2
+a64	b.ne 384 <scale+0x58>
+a64	ret
+a64	cmp w2, #0x1
+a64	b.lt 3bc <sad+0x20>
+a64	cmp w2, #0x8
+a64	mov w9, w2
+a64	b.cs 3c8 <sad+0x2c>
+a64	mov x10, xzr
+a64	mov w8, wzr
+a64	b 4e0 <sad+0x144>
+a64	mov w8, wzr
+a64	mov w0, w8
+a64	ret
+a64	cmp w2, #0x20
+a64	b.cs 3dc <sad+0x40>
+a64	mov w8, wzr
+a64	mov x10, xzr
+a64	b 490 <sad+0xf4>
+a64	movi v0.2d, #0x0
+a64	movi v2.2d, #0x0
+a64	and x10, x9, #0x7fffffe0
+a64	movi v1.2d, #0x0
+a64	movi v3.2d, #0x0
+a64	add x8, x0, #0x10
+a64	movi v4.2d, #0x0
+a64	movi v6.2d, #0x0
+a64	add x11, x1, #0x10
+a64	movi v5.2d, #0x0
+a64	movi v7.2d, #0x0
+a64	mov x12, x10
+a64	ldp q16, q19, [x11, #-16]
+a64	subs x12, x12, #0x20
+a64	ldp q17, q18, [x8, #-16]
+a64	add x8, x8, #0x20
+a64	add x11, x11, #0x20
+a64	uabd v16.16b, v17.16b, v16.16b
+a64	uabd v17.16b, v18.16b, v19.16b
+a64	uxtl2 v18.8h, v16.16b
+a64	uxtl v16.8h, v16.8b
+a64	uxtl2 v19.8h, v17.16b
+a64	uxtl v17.8h, v17.8b
+a64	uaddw2 v3.4s, v3.4s, v18.8h
+a64	uaddw v1.4s, v1.4s, v18.4h
+a64	uaddw2 v2.4s, v2.4s, v16.8h
+a64	uaddw v0.4s, v0.4s, v16.4h
+a64	uaddw2 v7.4s, v7.4s, v19.8h
+a64	uaddw v5.4s, v5.4s, v19.4h
+a64	uaddw2 v6.4s, v6.4s, v17.8h
+a64	uaddw v4.4s, v4.4s, v17.4h
+a64	b.ne 40c <sad+0x70>
+a64	add v2.4s, v6.4s, v2.4s
+a64	add v3.4s, v7.4s, v3.4s
+a64	cmp x10, x9
+a64	add v0.4s, v4.4s, v0.4s
+a64	add v1.4s, v5.4s, v1.4s
+a64	add v0.4s, v0.4s, v1.4s
+a64	add v1.4s, v2.4s, v3.4s
+a64	add v0.4s, v0.4s, v1.4s
+a64	addv s0, v0.4s
+a64	fmov w8, s0
+a64	b.eq 508 <sad+0x16c>
+a64	tst x9, #0x18
+a64	b.eq 4e0 <sad+0x144>
+a64	movi v0.2d, #0x0
+a64	movi v1.2d, #0x0
+a64	mov x12, x10
+a64	and x10, x9, #0x7ffffff8
+a64	add x11, x1, x12
+a64	mov v0.s[0], w8
+a64	add x8, x0, x12
+a64	sub x12, x12, x10
+a64	ldr d2, [x8], #8
+a64	adds x12, x12, #0x8
+a64	ldr d3, [x11], #8
+a64	uabdl v2.8h, v2.8b, v3.8b
+a64	uaddw2 v1.4s, v1.4s, v2.8h
+a64	uaddw v0.4s, v0.4s, v2.4h
+a64	b.ne 4b0 <sad+0x114>
+a64	add v0.4s, v0.4s, v1.4s
+a64	cmp x10, x9
+a64	addv s0, v0.4s
+a64	fmov w8, s0
+a64	b.eq 508 <sad+0x16c>
+a64	add x11, x1, x10
+a64	add x12, x0, x10
+a64	sub x9, x9, x10
+a64	ldrb w10, [x12], #1
+a64	ldrb w13, [x11], #1
+a64	subs w10, w10, w13
+a64	cneg w10, w10, mi
+a64	subs x9, x9, #0x1
+a64	add w8, w10, w8
+a64	b.ne 4ec <sad+0x150>
+a64	mov w0, w8
+a64	ret
+a64	cmp w3, #0x1
+a64	b.lt 24 <vadd4+0x24>
+a64	mov w8, w3
+a64	ldr w9, [x1], #4
+a64	subs x8, x8, #0x1
+a64	ldr w10, [x2], #4
+a64	add w9, w10, w9
+a64	str w9, [x0], #4
+a64	b.ne c <vadd4+0xc>
+a64	ret
+a64	cmp w3, #0x1
+a64	b.lt 4c <vmul4+0x24>
+a64	mov w8, w3
+a64	ldr s0, [x1], #4
+a64	subs x8, x8, #0x1
+a64	ldr s1, [x2], #4
+a64	fmul s0, s0, s1
+a64	str s0, [x0], #4
+a64	b.ne 34 <vmul4+0xc>
+a64	ret
+a64	cmp w2, #0x1
+a64	b.lt 7c <dot4+0x2c>
+a64	mov x8, x0
+a64	mov w0, wzr
+a64	mov w9, w2
+a64	ldr w10, [x8], #4
+a64	subs x9, x9, #0x1
+a64	ldr w11, [x1], #4
+a64	madd w0, w11, w10, w0
+a64	b.ne 64 <dot4+0x14>
+a64	ret
+a64	mov w0, wzr
+a64	ret
+a64	cmp w2, #0x1
+a64	b.lt a8 <xor_buf+0x24>
+a64	mov w8, w2
+a64	ldrb w9, [x1], #1
+a64	ldrb w10, [x0]
+a64	subs x8, x8, #0x1
+a64	eor w9, w10, w9
+a64	strb w9, [x0], #1
+a64	b.ne 90 <xor_buf+0xc>
+a64	ret
+a64	ldr w8, [x1]
+a64	ldr w9, [x2]
+a64	add w8, w9, w8
+a64	str w8, [x0]
+a64	ldr w8, [x1, #4]
+a64	ldr w9, [x2, #4]
+a64	add w8, w9, w8
+a64	str w8, [x0, #4]
+a64	ldr w8, [x1, #8]
+a64	ldr w9, [x2, #8]
+a64	add w8, w9, w8
+a64	str w8, [x0, #8]
+a64	ldr w8, [x1, #12]
+a64	ldr w9, [x2, #12]
+a64	add w8, w9, w8
+a64	str w8, [x0, #12]
+a64	ldr w8, [x1, #16]
+a64	ldr w9, [x2, #16]
+a64	add w8, w9, w8
+a64	str w8, [x0, #16]
+a64	ldr w8, [x1, #20]
+a64	ldr w9, [x2, #20]
+a64	add w8, w9, w8
+a64	str w8, [x0, #20]
+a64	ldr w8, [x1, #24]
+a64	ldr w9, [x2, #24]
+a64	add w8, w9, w8
+a64	str w8, [x0, #24]
+a64	ldr w8, [x1, #28]
+a64	ldr w9, [x2, #28]
+a64	add w8, w9, w8
+a64	str w8, [x0, #28]
+a64	ret
+a64	cmp w1, #0x1
+a64	b.lt 150 <scale+0x20>
+a64	mov w8, w1
+a64	ldrh w9, [x0]
+a64	subs x8, x8, #0x1
+a64	mul w9, w9, w2
+a64	strh w9, [x0], #2
+a64	b.ne 13c <scale+0xc>
+a64	ret
+a64	cmp w2, #0x1
+a64	b.lt 188 <sad+0x34>
+a64	mov x8, x0
+a64	mov w0, wzr
+a64	mov w9, w2
+a64	ldrb w10, [x8], #1
+a64	ldrb w11, [x1], #1
+a64	subs w10, w10, w11
+a64	cneg w10, w10, mi
+a64	subs x9, x9, #0x1
+a64	add w0, w10, w0
+a64	b.ne 168 <sad+0x14>
+a64	ret
+a64	mov w0, wzr
+a64	ret
+a32	sub sp, sp, #12
+a32	str r0, [sp, #8]
+a32	str r1, [sp, #4]
+a32	str r2, [sp]
+a32	ldr r0, [sp, #8]
+a32	ldr r1, [sp, #4]
+a32	add r0, r0, r1
+a32	ldr r1, [sp]
+a32	add r0, r0, r1
+a32	add sp, sp, #12
+a32	bx lr
+a32	sub sp, sp, #12
+a32	str r0, [sp, #8]
+a32	str r1, [sp, #4]
+a32	str r2, [sp]
+a32	ldr r0, [sp, #8]
+a32	ldr r1, [sp, #4]
+a32	sub r0, r0, r1
+a32	ldr r1, [sp]
+a32	sub r0, r0, r1
+a32	add sp, sp, #12
+a32	bx lr
+a32	sub sp, sp, #12
+a32	str r0, [sp, #8]
+a32	str r1, [sp, #4]
+a32	str r2, [sp]
+a32	ldr r0, [sp, #8]
+a32	ldr r1, [sp, #4]
+a32	mul r0, r0, r1
+a32	ldr r1, [sp]
+a32	mul r0, r0, r1
+a32	add sp, sp, #12
+a32	bx lr
+a32	sub sp, sp, #8
+a32	str r0, [sp, #4]
+a32	str r1, [sp]
+a32	ldr r0, [sp, #4]
+a32	ldr r1, [sp]
+a32	add sp, sp, #8
+a32	b 0 <__aeabi_uidiv>
+a32	push {fp, lr}
+a32	mov fp, sp
+a32	sub sp, sp, #8
+a32	str r0, [sp, #4]
+a32	str r1, [sp]
+a32	ldr r0, [sp, #4]
+a32	ldr r1, [sp]
+a32	bl 0 <__aeabi_uidivmod>
+a32	mov r0, r1
+a32	mov sp, fp
+a32	pop {fp, pc}
+a32	sub sp, sp, #8
+a32	str r0, [sp, #4]
+a32	str r1, [sp]
+a32	ldr r0, [sp, #4]
+a32	ldr r1, [sp]
+a32	add sp, sp, #8
+a32	b 0 <__aeabi_idiv>
+a32	push {fp, lr}
+a32	mov fp, sp
+a32	sub sp, sp, #8
+a32	str r0, [sp, #4]
+a32	str r1, [sp]
+a32	ldr r0, [sp, #4]
+a32	ldr r1, [sp]
+a32	bl 0 <__aeabi_idivmod>
+a32	mov r0, r1
+a32	mov sp, fp
+a32	pop {fp, pc}
+a32	push {fp, lr}
+a32	mov fp, sp
+a32	sub sp, sp, #16
+a32	str r1, [sp, #12]
+a32	str r0, [sp, #8]
+a32	str r3, [sp, #4]
+a32	str r2, [sp]
+a32	ldr r0, [sp, #8]
+a32	ldr r1, [sp, #12]
+a32	ldr r2, [sp]
+a32	ldr r3, [sp, #4]
+a32	bl 0 <__aeabi_uldivmod>
+a32	mov sp, fp
+a32	pop {fp, pc}
+a32	sub sp, sp, #8
+a32	str r0, [sp, #4]
+a32	str r1, [sp]
+a32	ldr r0, [sp, #4]
+a32	ldr r1, [sp]
+a32	lsl r0, r0, r1
+a32	add sp, sp, #8
+a32	bx lr
+a32	sub sp, sp, #8
+a32	str r0, [sp, #4]
+a32	str r1, [sp]
+a32	ldr r0, [sp, #4]
+a32	ldr r1, [sp]
+a32	lsr r0, r0, r1
+a32	add sp, sp, #8
+a32	bx lr
+a32	sub sp, sp, #8
+a32	str r0, [sp, #4]
+a32	str r1, [sp]
+a32	ldr r0, [sp, #4]
+a32	ldr r1, [sp]
+a32	asr r0, r0, r1
+a32	add sp, sp, #8
+a32	bx lr
+a32	sub sp, sp, #8
+a32	str r0, [sp, #4]
+a32	str r1, [sp]
+a32	ldr r0, [sp, #4]
+a32	ldr r1, [sp]
+a32	rsb r1, r1, #32
+a32	ror r0, r0, r1
+a32	add sp, sp, #8
+a32	bx lr
+a32	sub sp, sp, #8
+a32	str r0, [sp, #4]
+a32	str r1, [sp]
+a32	ldr r0, [sp, #4]
+a32	ldr r1, [sp]
+a32	ror r0, r0, r1
+a32	add sp, sp, #8
+a32	bx lr
+a32	sub sp, sp, #8
+a32	str r0, [sp, #4]
+a32	str r1, [sp]
+a32	ldr r0, [sp, #4]
+a32	ldr r2, [sp]
+a32	mov r1, #1
+a32	orr r0, r0, r1, lsl r2
+a32	add sp, sp, #8
+a32	bx lr
+a32	sub sp, sp, #8
+a32	str r0, [sp, #4]
+a32	str r1, [sp]
+a32	ldr r0, [sp, #4]
+a32	ldr r2, [sp]
+a32	mov r1, #1
+a32	bic r0, r0, r1, lsl r2
+a32	add sp, sp, #8
+a32	bx lr
+a32	sub sp, sp, #8
+a32	str r0, [sp, #4]
+a32	str r1, [sp]
+a32	ldr r1, [sp, #4]
+a32	ldr r2, [sp]
+a32	mov r0, #1
+a32	and r0, r0, r1, lsr r2
+a32	add sp, sp, #8
+a32	bx lr
+a32	sub sp, sp, #8
+a32	str r0, [sp, #4]
+a32	ldr r0, [sp, #4]
+a32	cmn r0, #1
+a32	bgt 284 <abs_i+0x28>
+a32	b 274 <abs_i+0x18>
+a32	ldr r0, [sp, #4]
+a32	rsb r0, r0, #0
+a32	str r0, [sp]
+a32	b 290 <abs_i+0x34>
+a32	ldr r0, [sp, #4]
+a32	str r0, [sp]
+a32	b 290 <abs_i+0x34>
+a32	ldr r0, [sp]
+a32	add sp, sp, #8
+a32	bx lr
+a32	sub sp, sp, #12
+a32	str r0, [sp, #8]
+a32	str r1, [sp, #4]
+a32	ldr r0, [sp, #8]
+a32	ldr r1, [sp, #4]
+a32	cmp r0, r1
+a32	bge 2c8 <min_i+0x2c>
+a32	b 2bc <min_i+0x20>
+a32	ldr r0, [sp, #8]
+a32	str r0, [sp]
+a32	b 2d4 <min_i+0x38>
+a32	ldr r0, [sp, #4]
+a32	str r0, [sp]
+a32	b 2d4 <min_i+0x38>
+a32	ldr r0, [sp]
+a32	add sp, sp, #12
+a32	bx lr
+a32	sub sp, sp, #12
+a32	str r0, [sp, #8]
+a32	str r1, [sp, #4]
+a32	ldr r0, [sp, #8]
+a32	ldr r1, [sp, #4]
+a32	cmp r0, r1
+a32	ble 30c <max_i+0x2c>
+a32	b 300 <max_i+0x20>
+a32	ldr r0, [sp, #8]
+a32	str r0, [sp]
+a32	b 318 <max_i+0x38>
+a32	ldr r0, [sp, #4]
+a32	str r0, [sp]
+a32	b 318 <max_i+0x38>
+a32	ldr r0, [sp]
+a32	add sp, sp, #12
+a32	bx lr
+a32	sub sp, sp, #12
+a32	str r0, [sp, #8]
+a32	str r1, [sp, #4]
+a32	ldr r0, [sp, #8]
+a32	ldr r1, [sp, #4]
+a32	cmp r0, r1
+a32	bcs 350 <umin+0x2c>
+a32	b 344 <umin+0x20>
+a32	ldr r0, [sp, #8]
+a32	str r0, [sp]
+a32	b 35c <umin+0x38>
+a32	ldr r0, [sp, #4]
+a32	str r0, [sp]
+a32	b 35c <umin+0x38>
+a32	ldr r0, [sp]
+a32	add sp, sp, #12
+a32	bx lr
+a32	sub sp, sp, #8
+a32	str r0, [sp, #4]
+a32	mov r0, #0
+a32	str r0, [sp]
+a32	b 37c <popcount+0x14>
+a32	ldr r0, [sp, #4]
+a32	cmp r0, #0
+a32	beq 3b0 <popcount+0x48>
+a32	b 38c <popcount+0x24>
+a32	ldr r0, [sp, #4]
+a32	and r1, r0, #1
+a32	ldr r0, [sp]
+a32	add r0, r0, r1
+a32	str r0, [sp]
+a32	ldr r0, [sp, #4]
+a32	lsr r0, r0, #1
+a32	str r0, [sp, #4]
+a32	b 37c <popcount+0x14>
+a32	ldr r0, [sp]
+a32	add sp, sp, #8
+a32	bx lr
+a32	sub sp, sp, #12
+a32	str r0, [sp, #4]
+a32	mov r0, #0
+a32	str r0, [sp]
+a32	ldr r0, [sp, #4]
+a32	cmp r0, #0
+a32	bne 3e8 <clz+0x2c>
+a32	b 3dc <clz+0x20>
+a32	mov r0, #32
+a32	str r0, [sp, #8]
+a32	b 424 <clz+0x68>
+a32	b 3ec <clz+0x30>
+a32	ldrb r0, [sp, #7]
+a32	tst r0, #128
+a32	bne 418 <clz+0x5c>
+a32	b 3fc <clz+0x40>
+a32	ldr r0, [sp, #4]
+a32	lsl r0, r0, #1
+a32	str r0, [sp, #4]
+a32	ldr r0, [sp]
+a32	add r0, r0, #1
+a32	str r0, [sp]
+a32	b 3ec <clz+0x30>
+a32	ldr r0, [sp]
+a32	str r0, [sp, #8]
+a32	b 424 <clz+0x68>
+a32	ldr r0, [sp, #8]
+a32	add sp, sp, #12
+a32	bx lr
+a32	sub sp, sp, #4
+a32	str r0, [sp]
+a32	ldr r1, [sp]
+a32	lsl r0, r1, #24
+a32	and r2, r1, #65280
+a32	orr r0, r0, r2, lsl #8
+a32	mov r2, #65280
+a32	and r2, r2, r1, lsr #8
+a32	orr r0, r0, r2
+a32	orr r0, r0, r1, lsr #24
+a32	add sp, sp, #4
+a32	bx lr
+a32	sub sp, sp, #12
+a32	str r0, [sp, #8]
+a32	str r1, [sp, #4]
+a32	ldr r0, [sp, #8]
+a32	ldr r1, [sp, #4]
+a32	cmp r0, r1
+a32	bge 48c <cmp3+0x2c>
+a32	b 480 <cmp3+0x20>
+a32	mvn r0, #0
+a32	str r0, [sp]
+a32	b 4a8 <cmp3+0x48>
+a32	ldr r1, [sp, #8]
+a32	ldr r2, [sp, #4]
+a32	mov r0, #0
+a32	cmp r1, r2
+a32	movwgt r0, #1
+a32	str r0, [sp]
+a32	b 4a8 <cmp3+0x48>
+a32	ldr r0, [sp]
+a32	add sp, sp, #12
+a32	bx lr
+a32	push {fp, lr}
+a32	mov fp, sp
+a32	sub sp, sp, #16
+a32	str r1, [sp, #12]
+a32	str r0, [sp, #8]
+a32	str r3, [sp, #4]
+a32	str r2, [sp]
+a32	ldr r3, [sp, #8]
+a32	ldr r1, [sp, #12]
+a32	ldr r2, [sp]
+a32	ldr ip, [sp, #4]
+a32	umull r0, lr, r3, r2
+a32	mla r3, r3, ip, lr
+a32	mla r1, r1, r2, r3
+a32	mov sp, fp
+a32	pop {fp, pc}
+a32	sub sp, sp, #12
+a32	str r0, [sp, #8]
+a32	str r1, [sp, #4]
+a32	str r2, [sp]
+a32	ldr r1, [sp, #8]
+a32	ldr r2, [sp, #4]
+a32	ldr r0, [sp]
+a32	sub r0, r0, r2
+a32	add ip, r0, #1
+a32	mov r3, #1
+a32	mvn r0, #0
+a32	add r0, r0, r3, lsl ip
+a32	and r0, r0, r1, lsr r2
+a32	add sp, sp, #12
+a32	bx lr
+a32	add r0, r1, r0
+a32	add r0, r0, r2
+a32	bx lr
+a32	add r1, r1, r2
+a32	sub r0, r0, r1
+a32	bx lr
+a32	mul r0, r1, r0
+a32	mul r0, r0, r2
+a32	bx lr
+a32	b 0 <__aeabi_uidiv>
+a32	push {fp, lr}
+a32	mov fp, sp
+a32	bl 0 <__aeabi_uidivmod>
+a32	mov r0, r1
+a32	pop {fp, pc}
+a32	b 0 <__aeabi_idiv>
+a32	push {fp, lr}
+a32	mov fp, sp
+a32	bl 0 <__aeabi_idivmod>
+a32	mov r0, r1
+a32	pop {fp, pc}
+a32	push {fp, lr}
+a32	mov fp, sp
+a32	bl 0 <__aeabi_uldivmod>
+a32	pop {fp, pc}
+a32	lsl r0, r0, r1
+a32	bx lr
+a32	lsr r0, r0, r1
+a32	bx lr
+a32	asr r0, r0, r1
+a32	bx lr
+a32	rsb r1, r1, #32
+a32	ror r0, r0, r1
+a32	bx lr
+a32	ror r0, r0, r1
+a32	bx lr
+a32	mov r2, #1
+a32	orr r0, r0, r2, lsl r1
+a32	bx lr
+a32	mov r2, #1
+a32	bic r0, r0, r2, lsl r1
+a32	bx lr
+a32	mov r2, #1
+a32	and r0, r2, r0, lsr r1
+a32	bx lr
+a32	cmp r0, #0
+a32	rsbmi r0, r0, #0
+a32	bx lr
+a32	cmp r0, r1
+a32	movge r0, r1
+a32	bx lr
+a32	cmp r0, r1
+a32	movle r0, r1
+a32	bx lr
+a32	cmp r0, r1
+a32	movcs r0, r1
+a32	bx lr
+a32	cmp r0, #0
+a32	moveq r0, #0
+a32	bxeq lr
+a32	mov r1, r0
+a32	mov r0, #0
+a32	and r2, r1, #1
+a32	add r0, r0, r2
+a32	lsrs r1, r1, #1
+a32	bne f8 <popcount+0x14>
+a32	bx lr
+a32	cmp r0, #0
+a32	moveq r0, #32
+a32	bxeq lr
+a32	movmi r0, #0
+a32	bxmi lr
+a32	mov r1, r0
+a32	mov r0, #0
+a32	add r0, r0, #1
+a32	lsl r1, r1, #1
+a32	cmn r1, #1
+a32	bgt 128 <clz+0x1c>
+a32	bx lr
+a32	rev r0, r0
+a32	bx lr
+a32	mov r2, #0
+a32	cmp r0, r1
+a32	movwgt r2, #1
+a32	mvnlt r2, #0
+a32	mov r0, r2
+a32	bx lr
+a32	push {fp, lr}
+a32	mov fp, sp
+a32	umull ip, lr, r2, r0
+a32	mla r1, r2, r1, lr
+a32	mla r1, r3, r0, r1
+a32	mov r0, ip
+a32	pop {fp, pc}
+a32	lsr r0, r0, r1
+a32	sub r1, r2, r1
+a32	add r1, r1, #1
+a32	mvn r2, #0
+a32	bic r0, r0, r2, lsl r1
+a32	bx lr
+a32	add r0, r1, r0
+a32	add r0, r0, r2
+a32	bx lr
+a32	add r1, r1, r2
+a32	sub r0, r0, r1
+a32	bx lr
+a32	mul r0, r1, r0
+a32	mul r0, r0, r2
+a32	bx lr
+a32	b 0 <__aeabi_uidiv>
+a32	push {fp, lr}
+a32	mov fp, sp
+a32	bl 0 <__aeabi_uidivmod>
+a32	mov r0, r1
+a32	pop {fp, pc}
+a32	b 0 <__aeabi_idiv>
+a32	push {fp, lr}
+a32	mov fp, sp
+a32	bl 0 <__aeabi_idivmod>
+a32	mov r0, r1
+a32	pop {fp, pc}
+a32	push {fp, lr}
+a32	mov fp, sp
+a32	bl 0 <__aeabi_uldivmod>
+a32	pop {fp, pc}
+a32	lsl r0, r0, r1
+a32	bx lr
+a32	lsr r0, r0, r1
+a32	bx lr
+a32	asr r0, r0, r1
+a32	bx lr
+a32	rsb r1, r1, #32
+a32	ror r0, r0, r1
+a32	bx lr
+a32	ror r0, r0, r1
+a32	bx lr
+a32	mov r2, #1
+a32	orr r0, r0, r2, lsl r1
+a32	bx lr
+a32	mov r2, #1
+a32	bic r0, r0, r2, lsl r1
+a32	bx lr
+a32	mov r2, #1
+a32	and r0, r2, r0, lsr r1
+a32	bx lr
+a32	cmp r0, #0
+a32	rsbmi r0, r0, #0
+a32	bx lr
+a32	cmp r0, r1
+a32	movge r0, r1
+a32	bx lr
+a32	cmp r0, r1
+a32	movle r0, r1
+a32	bx lr
+a32	cmp r0, r1
+a32	movcs r0, r1
+a32	bx lr
+a32	cmp r0, #0
+a32	moveq r0, #0
+a32	bxeq lr
+a32	mov r1, r0
+a32	mov r0, #0
+a32	and r2, r1, #1
+a32	lsrs r1, r1, #1
+a32	add r0, r0, r2
+a32	bne f8 <popcount+0x14>
+a32	bx lr
+a32	cmp r0, #0
+a32	moveq r0, #32
+a32	bxeq lr
+a32	movmi r0, #0
+a32	bxmi lr
+a32	mov r1, r0
+a32	mov r0, #0
+a32	add r0, r0, #1
+a32	lsl r1, r1, #1
+a32	cmn r1, #1
+a32	bgt 128 <clz+0x1c>
+a32	bx lr
+a32	rev r0, r0
+a32	bx lr
+a32	mov r2, #0
+a32	cmp r0, r1
+a32	movwgt r2, #1
+a32	mvnlt r2, #0
+a32	mov r0, r2
+a32	bx lr
+a32	push {fp, lr}
+a32	mov fp, sp
+a32	umull ip, lr, r2, r0
+a32	mla r1, r2, r1, lr
+a32	mla r1, r3, r0, r1
+a32	mov r0, ip
+a32	pop {fp, pc}
+a32	lsr r0, r0, r1
+a32	sub r1, r2, r1
+a32	add r1, r1, #1
+a32	mvn r2, #0
+a32	bic r0, r0, r2, lsl r1
+a32	bx lr
+a32	add r0, r1, r0
+a32	add r0, r0, r2
+a32	bx lr
+a32	add r1, r1, r2
+a32	sub r0, r0, r1
+a32	bx lr
+a32	mul r0, r1, r0
+a32	mul r0, r0, r2
+a32	bx lr
+a32	b 0 <__aeabi_uidiv>
+a32	push {fp, lr}
+a32	mov fp, sp
+a32	bl 0 <__aeabi_uidivmod>
+a32	mov r0, r1
+a32	pop {fp, pc}
+a32	b 0 <__aeabi_idiv>
+a32	push {fp, lr}
+a32	mov fp, sp
+a32	bl 0 <__aeabi_idivmod>
+a32	mov r0, r1
+a32	pop {fp, pc}
+a32	push {fp, lr}
+a32	mov fp, sp
+a32	bl 0 <__aeabi_uldivmod>
+a32	pop {fp, pc}
+a32	lsl r0, r0, r1
+a32	bx lr
+a32	lsr r0, r0, r1
+a32	bx lr
+a32	asr r0, r0, r1
+a32	bx lr
+a32	rsb r1, r1, #32
+a32	ror r0, r0, r1
+a32	bx lr
+a32	ror r0, r0, r1
+a32	bx lr
+a32	mov r2, #1
+a32	orr r0, r0, r2, lsl r1
+a32	bx lr
+a32	mov r2, #1
+a32	bic r0, r0, r2, lsl r1
+a32	bx lr
+a32	mov r2, #1
+a32	and r0, r2, r0, lsr r1
+a32	bx lr
+a32	cmp r0, #0
+a32	rsbmi r0, r0, #0
+a32	bx lr
+a32	cmp r0, r1
+a32	movge r0, r1
+a32	bx lr
+a32	cmp r0, r1
+a32	movle r0, r1
+a32	bx lr
+a32	cmp r0, r1
+a32	movcs r0, r1
+a32	bx lr
+a32	cmp r0, #0
+a32	moveq r0, #0
+a32	bxeq lr
+a32	mov r1, r0
+a32	mov r0, #0
+a32	and r2, r1, #1
+a32	lsrs r1, r1, #1
+a32	add r0, r0, r2
+a32	bne f8 <popcount+0x14>
+a32	bx lr
+a32	cmp r0, #0
+a32	moveq r0, #32
+a32	bxeq lr
+a32	movmi r0, #0
+a32	bxmi lr
+a32	mov r1, r0
+a32	mov r0, #0
+a32	add r0, r0, #1
+a32	lsl r1, r1, #1
+a32	cmn r1, #1
+a32	bgt 128 <clz+0x1c>
+a32	bx lr
+a32	rev r0, r0
+a32	bx lr
+a32	mov r2, #0
+a32	cmp r0, r1
+a32	movwgt r2, #1
+a32	mvnlt r2, #0
+a32	mov r0, r2
+a32	bx lr
+a32	push {fp, lr}
+a32	mov fp, sp
+a32	umull ip, lr, r2, r0
+a32	mla r1, r2, r1, lr
+a32	mla r1, r3, r0, r1
+a32	mov r0, ip
+a32	pop {fp, pc}
+a32	lsr r0, r0, r1
+a32	sub r1, r2, r1
+a32	add r1, r1, #1
+a32	mvn r2, #0
+a32	bic r0, r0, r2, lsl r1
+a32	bx lr
+a32	add r0, r1, r0
+a32	add r0, r0, r2
+a32	bx lr
+a32	add r1, r1, r2
+a32	sub r0, r0, r1
+a32	bx lr
+a32	mul r0, r1, r0
+a32	mul r0, r0, r2
+a32	bx lr
+a32	b 0 <__aeabi_uidiv>
+a32	push {fp, lr}
+a32	mov fp, sp
+a32	bl 0 <__aeabi_uidivmod>
+a32	mov r0, r1
+a32	pop {fp, pc}
+a32	b 0 <__aeabi_idiv>
+a32	push {fp, lr}
+a32	mov fp, sp
+a32	bl 0 <__aeabi_idivmod>
+a32	mov r0, r1
+a32	pop {fp, pc}
+a32	push {fp, lr}
+a32	mov fp, sp
+a32	bl 0 <__aeabi_uldivmod>
+a32	pop {fp, pc}
+a32	lsl r0, r0, r1
+a32	bx lr
+a32	lsr r0, r0, r1
+a32	bx lr
+a32	asr r0, r0, r1
+a32	bx lr
+a32	rsb r1, r1, #32
+a32	ror r0, r0, r1
+a32	bx lr
+a32	ror r0, r0, r1
+a32	bx lr
+a32	mov r2, #1
+a32	orr r0, r0, r2, lsl r1
+a32	bx lr
+a32	mov r2, #1
+a32	bic r0, r0, r2, lsl r1
+a32	bx lr
+a32	mov r2, #1
+a32	and r0, r2, r0, lsr r1
+a32	bx lr
+a32	cmp r0, #0
+a32	rsbmi r0, r0, #0
+a32	bx lr
+a32	cmp r0, r1
+a32	movge r0, r1
+a32	bx lr
+a32	cmp r0, r1
+a32	movle r0, r1
+a32	bx lr
+a32	cmp r0, r1
+a32	movcs r0, r1
+a32	bx lr
+a32	cmp r0, #0
+a32	moveq r0, #0
+a32	bxeq lr
+a32	mov r1, r0
+a32	mov r0, #0
+a32	and r2, r1, #1
+a32	lsrs r1, r1, #1
+a32	add r0, r0, r2
+a32	bne f8 <popcount+0x14>
+a32	bx lr
+a32	cmp r0, #0
+a32	moveq r0, #32
+a32	bxeq lr
+a32	movmi r0, #0
+a32	bxmi lr
+a32	mov r1, r0
+a32	mov r0, #0
+a32	add r0, r0, #1
+a32	lsl r1, r1, #1
+a32	cmn r1, #1
+a32	bgt 128 <clz+0x1c>
+a32	bx lr
+a32	rev r0, r0
+a32	bx lr
+a32	mov r2, #0
+a32	cmp r0, r1
+a32	movwgt r2, #1
+a32	mvnlt r2, #0
+a32	mov r0, r2
+a32	bx lr
+a32	push {fp, lr}
+a32	mov fp, sp
+a32	umull ip, lr, r2, r0
+a32	mla r1, r2, r1, lr
+a32	mla r1, r3, r0, r1
+a32	mov r0, ip
+a32	pop {fp, pc}
+a32	lsr r0, r0, r1
+a32	sub r1, r2, r1
+a32	add r1, r1, #1
+a32	mvn r2, #0
+a32	bic r0, r0, r2, lsl r1
+a32	bx lr
+a32	sub sp, sp, #8
+a32	str r0, [sp, #4]
+a32	mov r0, #0
+a32	str r0, [sp]
+a32	b 14 <count_down+0x14>
+a32	ldr r0, [sp, #4]
+a32	cmp r0, #1
+a32	blt 40 <count_down+0x40>
+a32	b 24 <count_down+0x24>
+a32	ldr r0, [sp]
+a32	add r0, r0, #1
+a32	str r0, [sp]
+a32	ldr r0, [sp, #4]
+a32	sub r0, r0, #1
+a32	str r0, [sp, #4]
+a32	b 14 <count_down+0x14>
+a32	ldr r0, [sp]
+a32	add sp, sp, #8
+a32	bx lr
+a32	sub sp, sp, #12
+a32	str r0, [sp, #8]
+a32	mov r0, #0
+a32	str r0, [sp, #4]
+a32	str r0, [sp]
+a32	b 64 <count_up+0x18>
+a32	ldr r0, [sp]
+a32	ldr r1, [sp, #8]
+a32	cmp r0, r1
+a32	bge 9c <count_up+0x50>
+a32	b 78 <count_up+0x2c>
+a32	ldr r1, [sp]
+a32	ldr r0, [sp, #4]
+a32	add r0, r0, r1
+a32	str r0, [sp, #4]
+a32	b 8c <count_up+0x40>
+a32	ldr r0, [sp]
+a32	add r0, r0, #1
+a32	str r0, [sp]
+a32	b 64 <count_up+0x18>
+a32	ldr r0, [sp, #4]
+a32	add sp, sp, #12
+a32	bx lr
+a32	sub sp, sp, #8
+a32	str r0, [sp, #4]
+a32	mov r0, #0
+a32	str r0, [sp]
+a32	b bc <do_while+0x14>
+a32	ldr r1, [sp, #4]
+a32	ldr r0, [sp]
+a32	add r0, r0, r1
+a32	str r0, [sp]
+a32	ldr r0, [sp, #4]
+a32	sub r0, r0, #1
+a32	str r0, [sp, #4]
+a32	b dc <do_while+0x34>
+a32	ldr r0, [sp, #4]
+a32	cmp r0, #0
+a32	bne bc <do_while+0x14>
+a32	b ec <do_while+0x44>
+a32	ldr r0, [sp]
+a32	add sp, sp, #8
+a32	bx lr
+a32	sub sp, sp, #12
+a32	str r0, [sp, #4]
+a32	ldr r0, [sp, #4]
+a32	str r0, [sp]
+a32	cmp r0, #4
+a32	bhi 170 <dense_switch+0x78>
+a32	ldr r1, [sp]
+a32	add r0, pc, #4
+a32	ldr r0, [r0, r1, lsl #2]
+a32	mov pc, r0
+a32	mov r0, #10
+a32	str r0, [sp, #8]
+a32	b 17c <dense_switch+0x84>
+a32	mov r0, #20
+a32	str r0, [sp, #8]
+a32	b 17c <dense_switch+0x84>
+a32	mov r0, #30
+a32	str r0, [sp, #8]
+a32	b 17c <dense_switch+0x84>
+a32	mov r0, #40
+a32	str r0, [sp, #8]
+a32	b 17c <dense_switch+0x84>
+a32	mov r0, #50
+a32	str r0, [sp, #8]
+a32	b 17c <dense_switch+0x84>
+a32	mvn r0, #0
+a32	str r0, [sp, #8]
+a32	b 17c <dense_switch+0x84>
+a32	ldr r0, [sp, #8]
+a32	add sp, sp, #12
+a32	bx lr
+a32	sub sp, sp, #12
+a32	str r0, [sp, #4]
+a32	ldr r0, [sp, #4]
+a32	str r0, [sp]
+a32	cmp r0, #1
+a32	beq 1d4 <sparse_switch+0x4c>
+a32	b 1a4 <sparse_switch+0x1c>
+a32	ldr r0, [sp]
+a32	cmp r0, #10
+a32	beq 1e0 <sparse_switch+0x58>
+a32	b 1b4 <sparse_switch+0x2c>
+a32	ldr r0, [sp]
+a32	cmp r0, #100
+a32	beq 1ec <sparse_switch+0x64>
+a32	b 1c4 <sparse_switch+0x3c>
+a32	ldr r0, [sp]
+a32	cmp r0, #1000
+a32	beq 1f8 <sparse_switch+0x70>
+a32	b 204 <sparse_switch+0x7c>
+a32	mov r0, #2
+a32	str r0, [sp, #8]
+a32	b 210 <sparse_switch+0x88>
+a32	mov r0, #20
+a32	str r0, [sp, #8]
+a32	b 210 <sparse_switch+0x88>
+a32	mov r0, #200
+a32	str r0, [sp, #8]
+a32	b 210 <sparse_switch+0x88>
+a32	mov r0, #2000
+a32	str r0, [sp, #8]
+a32	b 210 <sparse_switch+0x88>
+a32	mov r0, #0
+a32	str r0, [sp, #8]
+a32	b 210 <sparse_switch+0x88>
+a32	ldr r0, [sp, #8]
+a32	add sp, sp, #12
+a32	bx lr
+a32	push {fp, lr}
+a32	mov fp, sp
+a32	sub sp, sp, #16
+a32	str r0, [fp, #-4]
+a32	ldr r0, [fp, #-4]
+a32	cmp r0, #1
+a32	bgt 248 <fib+0x2c>
+a32	b 23c <fib+0x20>
+a32	ldr r0, [fp, #-4]
+a32	str r0, [sp, #8]
+a32	b 278 <fib+0x5c>
+a32	ldr r0, [fp, #-4]
+a32	sub r0, r0, #1
+a32	bl 21c <fib>
+a32	str r0, [sp, #4]
+a32	ldr r0, [fp, #-4]
+a32	sub r0, r0, #2
+a32	bl 21c <fib>
+a32	mov r1, r0
+a32	ldr r0, [sp, #4]
+a32	add r0, r0, r1
+a32	str r0, [sp, #8]
+a32	b 278 <fib+0x5c>
+a32	ldr r0, [sp, #8]
+a32	mov sp, fp
+a32	pop {fp, pc}
+a32	push {fp, lr}
+a32	mov fp, sp
+a32	sub sp, sp, #16
+a32	str r0, [sp, #8]
+a32	str r1, [sp, #4]
+a32	ldr r0, [sp, #8]
+a32	cmp r0, #0
+a32	bne 2b8 <ack+0x34>
+a32	b 2a8 <ack+0x24>
+a32	ldr r0, [sp, #4]
+a32	add r0, r0, #1
+a32	str r0, [fp, #-4]
+a32	b 30c <ack+0x88>
+a32	ldr r0, [sp, #4]
+a32	cmp r0, #0
+a32	bne 2e0 <ack+0x5c>
+a32	b 2c8 <ack+0x44>
+a32	ldr r0, [sp, #8]
+a32	sub r0, r0, #1
+a32	mov r1, #1
+a32	bl 284 <ack>
+a32	str r0, [fp, #-4]
+a32	b 30c <ack+0x88>
+a32	ldr r0, [sp, #8]
+a32	sub r1, r0, #1
+a32	str r1, [sp]
+a32	ldr r1, [sp, #4]
+a32	sub r1, r1, #1
+a32	bl 284 <ack>
+a32	mov r1, r0
+a32	ldr r0, [sp]
+a32	bl 284 <ack>
+a32	str r0, [fp, #-4]
+a32	b 30c <ack+0x88>
+a32	ldr r0, [fp, #-4]
+a32	mov sp, fp
+a32	pop {fp, pc}
+a32	push {fp, lr}
+a32	mov fp, sp
+a32	sub sp, sp, #16
+a32	str r0, [fp, #-4]
+a32	str r1, [sp, #8]
+a32	str r2, [sp, #4]
+a32	ldr r2, [fp, #-4]
+a32	ldr r0, [sp, #8]
+a32	ldr r1, [sp, #4]
+a32	blx r2
+a32	mov sp, fp
+a32	pop {fp, pc}
+a32	sub sp, sp, #16
+a32	str r0, [sp, #8]
+a32	str r1, [sp, #4]
+a32	str r2, [sp]
+a32	ldr r0, [sp, #8]
+a32	ldr r1, [sp, #4]
+a32	cmp r0, r1
+a32	ble 38c <branchy+0x44>
+a32	b 36c <branchy+0x24>
+a32	ldr r0, [sp, #4]
+a32	ldr r1, [sp]
+a32	cmp r0, r1
+a32	ble 38c <branchy+0x44>
+a32	b 380 <branchy+0x38>
+a32	mov r0, #1
+a32	str r0, [sp, #12]
+a32	b 3e8 <branchy+0xa0>
+a32	ldr r0, [sp, #8]
+a32	ldr r1, [sp, #4]
+a32	cmp r0, r1
+a32	beq 3b4 <branchy+0x6c>
+a32	b 3a0 <branchy+0x58>
+a32	ldr r0, [sp, #4]
+a32	ldr r1, [sp]
+a32	cmp r0, r1
+a32	bne 3c0 <branchy+0x78>
+a32	b 3b4 <branchy+0x6c>
+a32	mov r0, #2
+a32	str r0, [sp, #12]
+a32	b 3e8 <branchy+0xa0>
+a32	ldr r0, [sp, #8]
+a32	cmp r0, #0
+a32	bne 3dc <branchy+0x94>
+a32	b 3d0 <branchy+0x88>
+a32	mov r0, #3
+a32	str r0, [sp, #12]
+a32	b 3e8 <branchy+0xa0>
+a32	mov r0, #4
+a32	str r0, [sp, #12]
+a32	b 3e8 <branchy+0xa0>
+a32	ldr r0, [sp, #12]
+a32	add sp, sp, #16
+a32	bx lr
+a32	sub sp, sp, #16
+a32	str r0, [sp, #12]
+a32	ldr r0, [sp, #12]
+a32	cmn r0, #1
+a32	bgt 418 <ternary_chain+0x24>
+a32	b 40c <ternary_chain+0x18>
+a32	mvn r0, #0
+a32	str r0, [sp, #8]
+a32	b 480 <ternary_chain+0x8c>
+a32	ldr r0, [sp, #12]
+a32	cmp r0, #0
+a32	bne 434 <ternary_chain+0x40>
+a32	b 428 <ternary_chain+0x34>
+a32	mov r0, #0
+a32	str r0, [sp, #4]
+a32	b 474 <ternary_chain+0x80>
+a32	ldr r0, [sp, #12]
+a32	cmp r0, #9
+a32	bgt 450 <ternary_chain+0x5c>
+a32	b 444 <ternary_chain+0x50>
+a32	mov r0, #1
+a32	str r0, [sp]
+a32	b 468 <ternary_chain+0x74>
+a32	ldr r1, [sp, #12]
+a32	mov r0, #3
+a32	cmp r1, #100
+a32	movwlt r0, #2
+a32	str r0, [sp]
+a32	b 468 <ternary_chain+0x74>
+a32	ldr r0, [sp]
+a32	str r0, [sp, #4]
+a32	b 474 <ternary_chain+0x80>
+a32	ldr r0, [sp, #4]
+a32	str r0, [sp, #8]
+a32	b 480 <ternary_chain+0x8c>
+a32	ldr r0, [sp, #8]
+a32	add sp, sp, #16
+a32	bx lr
+a32	sub sp, sp, #12
+a32	str r0, [sp, #8]
+a32	mov r0, #0
+a32	str r0, [sp, #4]
+a32	str r0, [sp]
+a32	b 4a4 <loop_break+0x18>
+a32	ldr r0, [sp]
+a32	ldr r1, [sp, #8]
+a32	cmp r0, r1
+a32	blt 4bc <loop_break+0x30>
+a32	b 4b8 <loop_break+0x2c>
+a32	b 4f4 <loop_break+0x68>
+a32	ldrb r0, [sp]
+a32	tst r0, #1
+a32	beq 4d0 <loop_break+0x44>
+a32	b 4cc <loop_break+0x40>
+a32	b 4e4 <loop_break+0x58>
+a32	ldr r1, [sp]
+a32	ldr r0, [sp, #4]
+a32	add r0, r0, r1
+a32	str r0, [sp, #4]
+a32	b 4e4 <loop_break+0x58>
+a32	ldr r0, [sp]
+a32	add r0, r0, #1
+a32	str r0, [sp]
+a32	b 4a4 <loop_break+0x18>
+a32	ldr r0, [sp, #4]
+a32	add sp, sp, #12
+a32	bx lr
+a32	sub sp, sp, #8
+a32	str r0, [sp, #4]
+a32	mov r0, #0
+a32	str r0, [sp]
+a32	ldr r0, [sp, #4]
+a32	cmn r0, #1
+a32	bgt 524 <goto_cleanup+0x24>
+a32	b 520 <goto_cleanup+0x20>
+a32	b 534 <goto_cleanup+0x34>
+a32	ldr r0, [sp, #4]
+a32	lsl r0, r0, #1
+a32	str r0, [sp]
+a32	b 534 <goto_cleanup+0x34>
+a32	ldr r0, [sp]
+a32	add sp, sp, #8
+a32	bx lr
+a32	sub sp, sp, #4
+a32	str r0, [sp]
+a32	ldr r0, [sp]
+a32	movw r2, #43690
+a32	movt r2, #10922
+a32	movw r1, #43691
+a32	movt r1, #43690
+a32	mla r0, r0, r1, r2
+a32	movw r1, #21844
+a32	movt r1, #21845
+a32	cmp r0, r1
+a32	bhi 578 <fb+0x38>
+a32	b 574 <fb+0x34>
+a32	b 5e0 <fb+0xa0>
+a32	ldr r0, [sp]
+a32	movw r2, #39321
+a32	movt r2, #6553
+a32	movw r1, #52429
+a32	movt r1, #52428
+a32	mla r0, r0, r1, r2
+a32	movw r1, #13106
+a32	movt r1, #13107
+a32	cmp r0, r1
+a32	bhi 5a8 <fb+0x68>
+a32	b 5a4 <fb+0x64>
+a32	b 5dc <fb+0x9c>
+a32	ldr r0, [sp]
+a32	movw r2, #9362
+a32	movt r2, #4681
+a32	movw r1, #28087
+a32	movt r1, #46811
+a32	mla r0, r0, r1, r2
+a32	movw r1, #18724
+a32	movt r1, #9362
+a32	cmp r0, r1
+a32	bhi 5d8 <fb+0x98>
+a32	b 5d4 <fb+0x94>
+a32	b 5d8 <fb+0x98>
+a32	b 5dc <fb+0x9c>
+a32	b 5e0 <fb+0xa0>
+a32	add sp, sp, #4
+a32	bx lr
+a32	sub sp, sp, #16
+a32	str r0, [sp, #12]
+a32	str r1, [sp, #8]
+a32	str r2, [sp, #4]
+a32	ldr r0, [sp, #12]
+a32	cmp r0, #0
+a32	beq 614 <sel+0x2c>
+a32	b 608 <sel+0x20>
+a32	ldr r0, [sp, #8]
+a32	str r0, [sp]
+a32	b 620 <sel+0x38>
+a32	ldr r0, [sp, #4]
+a32	str r0, [sp]
+a32	b 620 <sel+0x38>
+a32	ldr r0, [sp]
+a32	add sp, sp, #16
+a32	bx lr
+a32	bic r0, r0, r0, asr #31
+a32	bx lr
+a32	cmp r0, #1
+a32	movlt r0, #0
+a32	bxlt lr
+a32	sub r1, r0, #2
+a32	sub r0, r0, #1
+a32	umull r1, r2, r0, r1
+a32	and r2, r2, #1
+a32	lsrs r2, r2, #1
+a32	rrx r1, r1
+a32	add r0, r0, r1
+a32	bx lr
+a32	sub r1, r0, #2
+a32	sub r2, r0, #1
+a32	umull r1, r3, r2, r1
+a32	mla r0, r2, r2, r0
+a32	and r2, r3, #1
+a32	lsrs r2, r2, #1
+a32	rrx r1, r1
+a32	sub r0, r0, r1
+a32	bx lr
+a32	add r2, r0, r0, lsl #2
+a32	mov r3, #10
+a32	mvn r1, #0
+a32	cmp r0, #5
+a32	addcc r1, r3, r2, lsl #1
+a32	mov r0, r1
+a32	bx lr
+a32	cmp r0, #99
+a32	bgt 9c <sparse_switch+0x28>
+a32	cmp r0, #1
+a32	moveq r0, #2
+a32	bxeq lr
+a32	cmp r0, #10
+a32	moveq r0, #20
+a32	bxeq lr
+a32	mov r0, #0
+a32	bx lr
+a32	cmp r0, #100
+a32	moveq r0, #200
+a32	bxeq lr
+a32	cmp r0, #1000
+a32	moveq r0, #2000
+a32	bxeq lr
+a32	b 94 <sparse_switch+0x20>
+a32	push {r4, r5, fp, lr}
+a32	add fp, sp, #8
+a32	mov r4, r0
+a32	mov r5, #0
+a32	cmp r4, #2
+a32	blt e8 <fib+0x30>
+a32	sub r0, r4, #1
+a32	bl b8 <fib>
+a32	add r5, r5, r0
+a32	sub r4, r4, #2
+a32	cmp r4, #2
+a32	bge d0 <fib+0x18>
+a32	add r0, r4, r5
+a32	pop {r4, r5, fp, pc}
+a32	push {r4, sl, fp, lr}
+a32	add fp, sp, #8
+a32	mov r4, r0
+a32	cmp r4, #0
+a32	bne 118 <ack+0x28>
+a32	b 13c <ack+0x4c>
+a32	mov r1, #1
+a32	sub r4, r4, #1
+a32	cmp r4, #0
+a32	beq 13c <ack+0x4c>
+a32	cmp r1, #0
+a32	beq 108 <ack+0x18>
+a32	sub r1, r1, #1
+a32	mov r0, r4
+a32	bl f0 <ack>
+a32	mov r1, r0
+a32	sub r4, r4, #1
+a32	cmp r4, #0
+a32	bne 118 <ack+0x28>
+a32	add r0, r1, #1
+a32	pop {r4, sl, fp, pc}
+a32	mov r3, r0
+a32	mov r0, r1
+a32	mov r1, r2
+a32	bx r3
+a32	mov r3, r0
+a32	cmp r0, r1
+a32	movgt r0, #1
+a32	cmpgt r1, r2
+a32	bxgt lr
+a32	mov r0, #2
+a32	cmp r3, r1
+a32	cmpne r1, r2
+a32	bne 17c <branchy+0x28>
+a32	bx lr
+a32	mov r0, #4
+a32	cmp r3, #0
+a32	movweq r0, #3
+a32	bx lr
+a32	cmp r0, #0
+a32	mvnmi r0, #0
+a32	bxmi lr
+a32	moveq r0, #0
+a32	bxeq lr
+a32	mov r1, r0
+a32	mov r0, #1
+a32	cmp r1, #10
+a32	bxlt lr
+a32	mov r0, #3
+a32	cmp r1, #100
+a32	movwlt r0, #2
+a32	bx lr
+a32	cmp r0, #1
+a32	blt 1ec <loop_break+0x2c>
+a32	mov r2, #0
+a32	mov r1, #0
+a32	tst r2, #1
+a32	addeq r1, r1, r2
+a32	add r2, r2, #1
+a32	cmp r0, r2
+a32	bne 1d0 <loop_break+0x10>
+a32	mov r0, r1
+a32	bx lr
+a32	mov r1, #0
+a32	mov r0, r1
+a32	bx lr
+a32	lsl r1, r0, #1
+a32	cmp r0, #0
+a32	movwmi r1, #0
+a32	mov r0, r1
+a32	bx lr
+a32	bx lr
+a32	cmp r0, #0
+a32	moveq r1, r2
+a32	mov r0, r1
+a32	bx lr
+a32	bic r0, r0, r0, asr #31
+a32	bx lr
+a32	cmp r0, #1
+a32	movlt r0, #0
+a32	bxlt lr
+a32	sub r1, r0, #2
+a32	sub r0, r0, #1
+a32	umull r1, r2, r0, r1
+a32	and r2, r2, #1
+a32	lsrs r2, r2, #1
+a32	rrx r1, r1
+a32	add r0, r0, r1
+a32	bx lr
+a32	sub r1, r0, #2
+a32	sub r2, r0, #1
+a32	umull r1, r3, r2, r1
+a32	mla r0, r2, r2, r0
+a32	and r2, r3, #1
+a32	lsrs r2, r2, #1
+a32	rrx r1, r1
+a32	sub r0, r0, r1
+a32	bx lr
+a32	add r2, r0, r0, lsl #2
+a32	mvn r1, #0
+a32	cmp r0, #5
+a32	mov r3, #10
+a32	addcc r1, r3, r2, lsl #1
+a32	mov r0, r1
+a32	bx lr
+a32	cmp r0, #99
+a32	bgt 9c <sparse_switch+0x28>
+a32	cmp r0, #1
+a32	moveq r0, #2
+a32	bxeq lr
+a32	cmp r0, #10
+a32	moveq r0, #20
+a32	bxeq lr
+a32	mov r0, #0
+a32	bx lr
+a32	cmp r0, #100
+a32	moveq r0, #200
+a32	bxeq lr
+a32	cmp r0, #1000
+a32	moveq r0, #2000
+a32	bxeq lr
+a32	b 94 <sparse_switch+0x20>
+a32	push {r4, r5, fp, lr}
+a32	add fp, sp, #8
+a32	mov r4, r0
+a32	mov r5, #0
+a32	cmp r0, #2
+a32	bge d8 <fib+0x20>
+a32	add r0, r4, r5
+a32	pop {r4, r5, fp, pc}
+a32	sub r0, r4, #1
+a32	bl b8 <fib>
+a32	add r5, r0, r5
+a32	sub r0, r4, #2
+a32	cmp r4, #3
+a32	mov r4, r0
+a32	bhi d8 <fib+0x20>
+a32	add r0, r0, r5
+a32	pop {r4, r5, fp, pc}
+a32	cmp r0, #0
+a32	beq 144 <ack+0x48>
+a32	push {r4, sl, fp, lr}
+a32	add fp, sp, #8
+a32	mov r4, r0
+a32	b 120 <ack+0x24>
+a32	mov r1, #1
+a32	subs r4, r4, #1
+a32	beq 140 <ack+0x44>
+a32	cmp r1, #0
+a32	beq 114 <ack+0x18>
+a32	sub r1, r1, #1
+a32	mov r0, r4
+a32	bl fc <ack>
+a32	mov r1, r0
+a32	subs r4, r4, #1
+a32	bne 120 <ack+0x24>
+a32	pop {r4, sl, fp, lr}
+a32	add r0, r1, #1
+a32	bx lr
+a32	mov r3, r0
+a32	mov r0, r1
+a32	mov r1, r2
+a32	bx r3
+a32	cmp r0, r1
+a32	mov r3, r0
+a32	movgt r0, #1
+a32	cmpgt r1, r2
+a32	bxgt lr
+a32	cmp r3, r1
+a32	mov r0, #2
+a32	cmpne r1, r2
+a32	bne 184 <branchy+0x28>
+a32	bx lr
+a32	mov r0, #4
+a32	cmp r3, #0
+a32	movweq r0, #3
+a32	bx lr
+a32	cmp r0, #0
+a32	mvnmi r0, #0
+a32	bxmi lr
+a32	moveq r0, #0
+a32	bxeq lr
+a32	mov r1, r0
+a32	mov r0, #1
+a32	cmp r1, #10
+a32	bxcc lr
+a32	mov r0, #3
+a32	cmp r1, #100
+a32	movwcc r0, #2
+a32	bx lr
+a32	nop {0}
+a32	nop {0}
+a32	cmp r0, #1
+a32	blt 250 <loop_break+0x80>
+a32	mov r2, #0
+a32	cmp r0, #3
+a32	mov r1, #0
+a32	bls 234 <loop_break+0x64>
+a32	add r1, pc, #112
+a32	vmov.i32 q8, #0
+a32	bic r2, r0, #-2147483645
+a32	vmov.i32 q10, #1
+a32	vmov.i32 q11, #4
+a32	vld1.64 {d18-d19}, [r1 :128]
+a32	mov r1, r2
+a32	vtst.32 q12, q9, q10
+a32	subs r1, r1, #4
+a32	vbic q12, q9, q12
+a32	vadd.i32 q9, q9, q11
+a32	vadd.i32 q8, q12, q8
+a32	bne 204 <loop_break+0x34>
+a32	vadd.i32 d16, d16, d17
+a32	cmp r2, r0
+a32	vmov.32 r1, d16[1]
+a32	vmov.32 r3, d16[0]
+a32	add r1, r3, r1
+a32	beq 248 <loop_break+0x78>
+a32	tst r2, #1
+a32	addeq r1, r1, r2
+a32	add r2, r2, #1
+a32	cmp r0, r2
+a32	bne 234 <loop_break+0x64>
+a32	mov r0, r1
+a32	bx lr
+a32	mov r1, #0
+a32	mov r0, r1
+a32	bx lr
+a32	nop {0}
+a32	lsl r1, r0, #1
+a32	cmp r0, #0
+a32	movwmi r1, #0
+a32	mov r0, r1
+a32	bx lr
+a32	bx lr
+a32	cmp r0, #0
+a32	moveq r1, r2
+a32	mov r0, r1
+a32	bx lr
+a32	bic r0, r0, r0, asr #31
+a32	bx lr
+a32	cmp r0, #1
+a32	movlt r0, #0
+a32	bxlt lr
+a32	sub r1, r0, #2
+a32	sub r0, r0, #1
+a32	umull r1, r2, r0, r1
+a32	and r2, r2, #1
+a32	lsrs r2, r2, #1
+a32	rrx r1, r1
+a32	add r0, r0, r1
+a32	bx lr
+a32	sub r1, r0, #2
+a32	sub r2, r0, #1
+a32	umull r1, r3, r2, r1
+a32	mla r0, r2, r2, r0
+a32	and r2, r3, #1
+a32	lsrs r2, r2, #1
+a32	rrx r1, r1
+a32	sub r0, r0, r1
+a32	bx lr
+a32	add r2, r0, r0, lsl #2
+a32	mvn r1, #0
+a32	cmp r0, #5
+a32	mov r3, #10
+a32	addcc r1, r3, r2, lsl #1
+a32	mov r0, r1
+a32	bx lr
+a32	cmp r0, #99
+a32	bgt 9c <sparse_switch+0x28>
+a32	cmp r0, #1
+a32	moveq r0, #2
+a32	bxeq lr
+a32	cmp r0, #10
+a32	moveq r0, #20
+a32	bxeq lr
+a32	mov r0, #0
+a32	bx lr
+a32	cmp r0, #100
+a32	moveq r0, #200
+a32	bxeq lr
+a32	cmp r0, #1000
+a32	moveq r0, #2000
+a32	bxeq lr
+a32	b 94 <sparse_switch+0x20>
+a32	push {r4, r5, fp, lr}
+a32	add fp, sp, #8
+a32	mov r4, r0
+a32	mov r5, #0
+a32	cmp r0, #2
+a32	bge d8 <fib+0x20>
+a32	add r0, r4, r5
+a32	pop {r4, r5, fp, pc}
+a32	sub r0, r4, #1
+a32	bl b8 <fib>
+a32	add r5, r0, r5
+a32	sub r0, r4, #2
+a32	cmp r4, #3
+a32	mov r4, r0
+a32	bhi d8 <fib+0x20>
+a32	add r0, r0, r5
+a32	pop {r4, r5, fp, pc}
+a32	cmp r0, #0
+a32	beq 144 <ack+0x48>
+a32	push {r4, sl, fp, lr}
+a32	add fp, sp, #8
+a32	mov r4, r0
+a32	b 120 <ack+0x24>
+a32	mov r1, #1
+a32	subs r4, r4, #1
+a32	beq 140 <ack+0x44>
+a32	cmp r1, #0
+a32	beq 114 <ack+0x18>
+a32	sub r1, r1, #1
+a32	mov r0, r4
+a32	bl fc <ack>
+a32	mov r1, r0
+a32	subs r4, r4, #1
+a32	bne 120 <ack+0x24>
+a32	pop {r4, sl, fp, lr}
+a32	add r0, r1, #1
+a32	bx lr
+a32	mov r3, r0
+a32	mov r0, r1
+a32	mov r1, r2
+a32	bx r3
+a32	cmp r0, r1
+a32	mov r3, r0
+a32	movgt r0, #1
+a32	cmpgt r1, r2
+a32	bxgt lr
+a32	cmp r3, r1
+a32	mov r0, #2
+a32	cmpne r1, r2
+a32	bne 184 <branchy+0x28>
+a32	bx lr
+a32	mov r0, #4
+a32	cmp r3, #0
+a32	movweq r0, #3
+a32	bx lr
+a32	cmp r0, #0
+a32	mvnmi r0, #0
+a32	bxmi lr
+a32	moveq r0, #0
+a32	bxeq lr
+a32	mov r1, r0
+a32	mov r0, #1
+a32	cmp r1, #10
+a32	bxcc lr
+a32	mov r0, #3
+a32	cmp r1, #100
+a32	movwcc r0, #2
+a32	bx lr
+a32	nop {0}
+a32	nop {0}
+a32	cmp r0, #1
+a32	blt 250 <loop_break+0x80>
+a32	mov r2, #0
+a32	cmp r0, #3
+a32	mov r1, #0
+a32	bls 234 <loop_break+0x64>
+a32	add r1, pc, #112
+a32	vmov.i32 q8, #0
+a32	bic r2, r0, #-2147483645
+a32	vmov.i32 q10, #1
+a32	vmov.i32 q11, #4
+a32	vld1.64 {d18-d19}, [r1 :128]
+a32	mov r1, r2
+a32	vtst.32 q12, q9, q10
+a32	subs r1, r1, #4
+a32	vbic q12, q9, q12
+a32	vadd.i32 q9, q9, q11
+a32	vadd.i32 q8, q12, q8
+a32	bne 204 <loop_break+0x34>
+a32	vadd.i32 d16, d16, d17
+a32	cmp r2, r0
+a32	vmov.32 r1, d16[1]
+a32	vmov.32 r3, d16[0]
+a32	add r1, r3, r1
+a32	beq 248 <loop_break+0x78>
+a32	tst r2, #1
+a32	addeq r1, r1, r2
+a32	add r2, r2, #1
+a32	cmp r0, r2
+a32	bne 234 <loop_break+0x64>
+a32	mov r0, r1
+a32	bx lr
+a32	mov r1, #0
+a32	mov r0, r1
+a32	bx lr
+a32	nop {0}
+a32	lsl r1, r0, #1
+a32	cmp r0, #0
+a32	movwmi r1, #0
+a32	mov r0, r1
+a32	bx lr
+a32	bx lr
+a32	cmp r0, #0
+a32	moveq r1, r2
+a32	mov r0, r1
+a32	bx lr
+a32	bic r0, r0, r0, asr #31
+a32	bx lr
+a32	cmp r0, #1
+a32	movlt r0, #0
+a32	bxlt lr
+a32	sub r1, r0, #2
+a32	sub r0, r0, #1
+a32	umull r1, r2, r0, r1
+a32	and r2, r2, #1
+a32	lsrs r2, r2, #1
+a32	rrx r1, r1
+a32	add r0, r0, r1
+a32	bx lr
+a32	sub r1, r0, #2
+a32	sub r2, r0, #1
+a32	umull r1, r3, r2, r1
+a32	mla r0, r2, r2, r0
+a32	and r2, r3, #1
+a32	lsrs r2, r2, #1
+a32	rrx r1, r1
+a32	sub r0, r0, r1
+a32	bx lr
+a32	add r2, r0, r0, lsl #2
+a32	mvn r1, #0
+a32	cmp r0, #5
+a32	mov r3, #10
+a32	addcc r1, r3, r2, lsl #1
+a32	mov r0, r1
+a32	bx lr
+a32	cmp r0, #99
+a32	bgt 9c <sparse_switch+0x28>
+a32	cmp r0, #1
+a32	moveq r0, #2
+a32	bxeq lr
+a32	cmp r0, #10
+a32	moveq r0, #20
+a32	bxeq lr
+a32	mov r0, #0
+a32	bx lr
+a32	cmp r0, #100
+a32	moveq r0, #200
+a32	bxeq lr
+a32	cmp r0, #1000
+a32	moveq r0, #2000
+a32	bxeq lr
+a32	b 94 <sparse_switch+0x20>
+a32	push {r4, r5, fp, lr}
+a32	add fp, sp, #8
+a32	mov r4, r0
+a32	mov r5, #0
+a32	cmp r0, #2
+a32	bge d8 <fib+0x20>
+a32	mov r0, r4
+a32	b f4 <fib+0x3c>
+a32	sub r0, r4, #1
+a32	bl b8 <fib>
+a32	add r5, r0, r5
+a32	sub r0, r4, #2
+a32	cmp r4, #3
+a32	mov r4, r0
+a32	bhi d8 <fib+0x20>
+a32	add r0, r0, r5
+a32	pop {r4, r5, fp, pc}
+a32	cmp r0, #0
+a32	beq 13c <ack+0x40>
+a32	push {r4, sl, fp, lr}
+a32	add fp, sp, #8
+a32	mov r4, r0
+a32	cmp r1, #0
+a32	beq 12c <ack+0x30>
+a32	sub r1, r1, #1
+a32	mov r0, r4
+a32	bl fc <ack>
+a32	mov r1, r0
+a32	b 130 <ack+0x34>
+a32	mov r1, #1
+a32	subs r4, r4, #1
+a32	bne 110 <ack+0x14>
+a32	pop {r4, sl, fp, lr}
+a32	add r0, r1, #1
+a32	bx lr
+a32	mov r3, r0
+a32	mov r0, r1
+a32	mov r1, r2
+a32	bx r3
+a32	cmp r0, r1
+a32	mov r3, r0
+a32	movgt r0, #1
+a32	cmpgt r1, r2
+a32	bxgt lr
+a32	cmp r3, r1
+a32	mov r0, #2
+a32	cmpne r1, r2
+a32	bne 17c <branchy+0x28>
+a32	bx lr
+a32	mov r0, #4
+a32	cmp r3, #0
+a32	movweq r0, #3
+a32	bx lr
+a32	cmp r0, #0
+a32	mvnmi r0, #0
+a32	bxmi lr
+a32	moveq r0, #0
+a32	bxeq lr
+a32	mov r1, r0
+a32	mov r0, #1
+a32	cmp r1, #10
+a32	bxcc lr
+a32	mov r0, #3
+a32	cmp r1, #100
+a32	movwcc r0, #2
+a32	bx lr
+a32	cmp r0, #1
+a32	movlt r0, #0
+a32	bxlt lr
+a32	add r1, pc, #92
+a32	vmov.i32 q9, #0
+a32	vld1.64 {d20-d21}, [r1]
+a32	sub r1, r0, #1
+a32	add r0, r0, #3
+a32	vmov.i32 q11, #1
+a32	vmov.i32 q12, #4
+a32	vdup.32 q8, r1
+a32	bic r0, r0, #3
+a32	vorr q13, q9, q9
+a32	subs r0, r0, #4
+a32	vtst.32 q9, q10, q11
+a32	vorr q14, q10, q10
+a32	vbic q9, q10, q9
+a32	vadd.i32 q10, q10, q12
+a32	vadd.i32 q9, q9, q13
+a32	bne 1f0 <loop_break+0x30>
+a32	vcgt.u32 q8, q14, q8
+a32	vbsl q8, q13, q9
+a32	vadd.i32 d16, d16, d17
+a32	vmov.32 r0, d16[1]
+a32	vmov.32 r1, d16[0]
+a32	add r0, r1, r0
+a32	bx lr
+a32	nop {0}
+a32	lsl r1, r0, #1
+a32	cmp r0, #0
+a32	movwmi r1, #0
+a32	mov r0, r1
+a32	bx lr
+a32	bx lr
+a32	cmp r0, #0
+a32	moveq r1, r2
+a32	mov r0, r1
+a32	bx lr
+a32	sub sp, sp, #8
+a32	vmov s0, r1
+a32	vmov s0, r0
+a32	str r0, [sp, #4]
+a32	str r1, [sp]
+a32	vldr s0, [sp, #4]
+a32	vldr s2, [sp]
+a32	vadd.f32 s0, s0, s2
+a32	vmov r0, s0
+a32	add sp, sp, #8
+a32	bx lr
+a32	sub sp, sp, #8
+a32	vmov s0, r1
+a32	vmov s0, r0
+a32	str r0, [sp, #4]
+a32	str r1, [sp]
+a32	vldr s0, [sp, #4]
+a32	vldr s2, [sp]
+a32	vmul.f32 s0, s0, s2
+a32	vmov r0, s0
+a32	add sp, sp, #8
+a32	bx lr
+a32	sub sp, sp, #8
+a32	vmov s0, r1
+a32	vmov s0, r0
+a32	str r0, [sp, #4]
+a32	str r1, [sp]
+a32	vldr s0, [sp, #4]
+a32	vldr s2, [sp]
+a32	vdiv.f32 s0, s0, s2
+a32	vmov r0, s0
+a32	add sp, sp, #8
+a32	bx lr
+a32	sub sp, sp, #4
+a32	vmov s0, r0
+a32	str r0, [sp]
+a32	ldr r0, [sp]
+a32	eor r0, r0, #-2147483648
+a32	add sp, sp, #4
+a32	bx lr
+a32	sub sp, sp, #16
+a32	vmov d16, r2, r3
+a32	vmov d17, r0, r1
+a32	vstr d17, [sp, #8]
+a32	vstr d16, [sp]
+a32	vldr d16, [sp, #8]
+a32	vldr d17, [sp]
+a32	vadd.f64 d16, d16, d17
+a32	vmov r0, r1, d16
+a32	add sp, sp, #16
+a32	bx lr
+a32	sub sp, sp, #16
+a32	vmov d16, r2, r3
+a32	vmov d17, r0, r1
+a32	vstr d17, [sp, #8]
+a32	vstr d16, [sp]
+a32	vldr d16, [sp, #8]
+a32	vldr d17, [sp]
+a32	vmul.f64 d16, d16, d17
+a32	vmov r0, r1, d16
+a32	add sp, sp, #16
+a32	bx lr
+a32	sub sp, sp, #12
+a32	vmov s0, r2
+a32	vmov s0, r1
+a32	vmov s0, r0
+a32	str r0, [sp, #8]
+a32	str r1, [sp, #4]
+a32	str r2, [sp]
+a32	vldr s2, [sp, #8]
+a32	vldr s4, [sp, #4]
+a32	vldr s0, [sp]
+a32	vmla.f32 s0, s2, s4
+a32	vmov r0, s0
+a32	add sp, sp, #12
+a32	bx lr
+a32	sub sp, sp, #12
+a32	vmov s0, r1
+a32	vmov s0, r0
+a32	str r0, [sp, #8]
+a32	str r1, [sp, #4]
+a32	vldr s0, [sp, #8]
+a32	vldr s2, [sp, #4]
+a32	vcmp.f32 s0, s2
+a32	vmrs APSR_nzcv, fpscr
+a32	bpl 168 <fcmp+0x38>
+a32	b 15c <fcmp+0x2c>
+a32	mvn r0, #0
+a32	str r0, [sp]
+a32	b 188 <fcmp+0x58>
+a32	vldr s0, [sp, #8]
+a32	vldr s2, [sp, #4]
+a32	mov r0, #0
+a32	vcmp.f32 s0, s2
+a32	vmrs APSR_nzcv, fpscr
+a32	movwgt r0, #1
+a32	str r0, [sp]
+a32	b 188 <fcmp+0x58>
+a32	ldr r0, [sp]
+a32	add sp, sp, #12
+a32	bx lr
+a32	sub sp, sp, #8
+a32	vmov s0, r0
+a32	str r0, [sp, #4]
+a32	vldr s0, [sp, #4]
+a32	vcmp.f32 s0, #0.0
+a32	vmrs APSR_nzcv, fpscr
+a32	bpl 1c4 <fabs_f+0x30>
+a32	b 1b4 <fabs_f+0x20>
+a32	vldr s0, [sp, #4]
+a32	vneg.f32 s0, s0
+a32	vstr s0, [sp]
+a32	b 1d0 <fabs_f+0x3c>
+a32	vldr s0, [sp, #4]
+a32	vstr s0, [sp]
+a32	b 1d0 <fabs_f+0x3c>
+a32	vldr s0, [sp]
+a32	vmov r0, s0
+a32	add sp, sp, #8
+a32	bx lr
+a32	sub sp, sp, #4
+a32	str r0, [sp]
+a32	vldr s0, [sp]
+a32	vcvt.f64.s32 d16, s0
+a32	vmov r0, r1, d16
+a32	add sp, sp, #4
+a32	bx lr
+a32	sub sp, sp, #8
+a32	vmov d16, r0, r1
+a32	vstr d16, [sp]
+a32	vldr d16, [sp]
+a32	vcvt.s32.f64 s0, d16
+a32	vmov r0, s0
+a32	add sp, sp, #8
+a32	bx lr
+a32	sub sp, sp, #4
+a32	str r0, [sp]
+a32	vldr s0, [sp]
+a32	vcvt.f32.s32 s0, s0
+a32	vmov r0, s0
+a32	add sp, sp, #4
+a32	bx lr
+a32	sub sp, sp, #8
+a32	vmov d16, r0, r1
+a32	vstr d16, [sp]
+a32	vldr d18, [sp]
+a32	vmov.f64 d16, #8
+a32	vmul.f64 d17, d18, d16
+a32	vadd.f64 d16, d18, d18
+a32	vmla.f64 d16, d17, d18
+a32	vmov.f64 d17, #112
+a32	vadd.f64 d16, d16, d17
+a32	vmov r0, r1, d16
+a32	add sp, sp, #8
+a32	bx lr
+a32	sub sp, sp, #12
+a32	vmov s0, r0
+a32	str r0, [sp, #8]
+a32	vldr s0, [sp, #8]
+a32	vmov.f32 s2, #96
+a32	vmul.f32 s0, s0, s2
+a32	vstr s0, [sp, #4]
+a32	mov r0, #0
+a32	str r0, [sp]
+a32	b 294 <newton_sqrt+0x28>
+a32	ldr r0, [sp]
+a32	cmp r0, #4
+a32	bgt 2d4 <newton_sqrt+0x68>
+a32	b 2a4 <newton_sqrt+0x38>
+a32	vldr s0, [sp, #4]
+a32	vldr s2, [sp, #8]
+a32	vdiv.f32 s2, s2, s0
+a32	vadd.f32 s0, s0, s2
+a32	vmov.f32 s2, #96
+a32	vmul.f32 s0, s0, s2
+a32	vstr s0, [sp, #4]
+a32	b 2c4 <newton_sqrt+0x58>
+a32	ldr r0, [sp]
+a32	add r0, r0, #1
+a32	str r0, [sp]
+a32	b 294 <newton_sqrt+0x28>
+a32	ldr r0, [sp, #4]
+a32	add sp, sp, #12
+a32	bx lr
+a32	sub sp, sp, #24
+a32	str r0, [sp, #20]
+a32	str r1, [sp, #16]
+a32	mov r0, #0
+a32	str r0, [sp, #12]
+a32	str r0, [sp, #8]
+a32	str r0, [sp, #4]
+a32	b 300 <sum_d+0x20>
+a32	ldr r0, [sp, #4]
+a32	ldr r1, [sp, #16]
+a32	cmp r0, r1
+a32	bge 344 <sum_d+0x64>
+a32	b 314 <sum_d+0x34>
+a32	ldr r0, [sp, #20]
+a32	ldr r1, [sp, #4]
+a32	add r0, r0, r1, lsl #3
+a32	vldr d17, [r0]
+a32	vldr d16, [sp, #8]
+a32	vadd.f64 d16, d16, d17
+a32	vstr d16, [sp, #8]
+a32	b 334 <sum_d+0x54>
+a32	ldr r0, [sp, #4]
+a32	add r0, r0, #1
+a32	str r0, [sp, #4]
+a32	b 300 <sum_d+0x20>
+a32	ldr r0, [sp, #8]
+a32	ldr r1, [sp, #12]
+a32	add sp, sp, #24
+a32	bx lr
+a32	sub sp, sp, #16
+a32	vmov s0, r2
+a32	vmov s0, r1
+a32	vmov s0, r0
+a32	str r0, [sp, #8]
+a32	str r1, [sp, #4]
+a32	str r2, [sp]
+a32	vldr s0, [sp, #8]
+a32	vldr s2, [sp, #4]
+a32	vcmp.f32 s0, s2
+a32	vmrs APSR_nzcv, fpscr
+a32	bpl 394 <clampf+0x40>
+a32	b 388 <clampf+0x34>
+a32	ldr r0, [sp, #4]
+a32	str r0, [sp, #12]
+a32	b 3c4 <clampf+0x70>
+a32	vldr s0, [sp, #8]
+a32	vldr s2, [sp]
+a32	vcmp.f32 s0, s2
+a32	vmrs APSR_nzcv, fpscr
+a32	ble 3b8 <clampf+0x64>
+a32	b 3ac <clampf+0x58>
+a32	ldr r0, [sp]
+a32	str r0, [sp, #12]
+a32	b 3c4 <clampf+0x70>
+a32	ldr r0, [sp, #8]
+a32	str r0, [sp, #12]
+a32	b 3c4 <clampf+0x70>
+a32	ldr r0, [sp, #12]
+a32	add sp, sp, #16
+a32	bx lr
+a32	vmov s0, r1
+a32	vmov s2, r0
+a32	vadd.f32 s0, s2, s0
+a32	vmov r0, s0
+a32	bx lr
+a32	vmov s0, r1
+a32	vmov s2, r0
+a32	vmul.f32 s0, s2, s0
+a32	vmov r0, s0
+a32	bx lr
+a32	vmov s0, r1
+a32	vmov s2, r0
+a32	vdiv.f32 s0, s2, s0
+a32	vmov r0, s0
+a32	bx lr
+a32	eor r0, r0, #-2147483648
+a32	bx lr
+a32	vmov d16, r2, r3
+a32	vmov d17, r0, r1
+a32	vadd.f64 d16, d17, d16
+a32	vmov r0, r1, d16
+a32	bx lr
+a32	vmov d16, r2, r3
+a32	vmov d17, r0, r1
+a32	vmul.f64 d16, d17, d16
+a32	vmov r0, r1, d16
+a32	bx lr
+a32	vmov s0, r1
+a32	vmov s2, r0
+a32	vmov s4, r2
+a32	vmla.f32 s4, s2, s0
+a32	vmov r0, s4
+a32	bx lr
+a32	vmov s0, r1
+a32	vmov s2, r0
+a32	mov r0, #0
+a32	vcmp.f32 s2, s0
+a32	vmrs APSR_nzcv, fpscr
+a32	movwgt r0, #1
+a32	mvnmi r0, #0
+a32	bx lr
+a32	vmov s0, r0
+a32	vneg.f32 s2, s0
+a32	vcmp.f32 s0, #0.0
+a32	vmrs APSR_nzcv, fpscr
+a32	vmovmi.f32 s0, s2
+a32	vmov r0, s0
+a32	bx lr
+a32	vmov s0, r0
+a32	vcvt.f64.s32 d16, s0
+a32	vmov r0, r1, d16
+a32	bx lr
+a32	vmov d16, r0, r1
+a32	vcvt.s32.f64 s0, d16
+a32	vmov r0, s0
+a32	bx lr
+a32	vmov s0, r0
+a32	vcvt.f32.s32 s0, s0
+a32	vmov r0, s0
+a32	bx lr
+a32	vmov.f64 d16, #8
+a32	vmov d17, r0, r1
+a32	vmul.f64 d16, d17, d16
+a32	vadd.f64 d18, d17, d17
+a32	vmla.f64 d18, d16, d17
+a32	vmov.f64 d16, #112
+a32	vadd.f64 d16, d18, d16
+a32	vmov r0, r1, d16
+a32	bx lr
+a32	vmov.f32 s0, #96
+a32	vmov s2, r0
+a32	vmul.f32 s4, s2, s0
+a32	mov r0, #5
+a32	vdiv.f32 s6, s2, s4
+a32	vadd.f32 s4, s4, s6
+a32	vmul.f32 s4, s4, s0
+a32	subs r0, r0, #1
+a32	bne 124 <newton_sqrt+0x10>
+a32	vmov r0, s4
+a32	bx lr
+a32	vmov.i32 d16, #0
+a32	cmp r1, #1
+a32	blt 15c <sum_d+0x1c>
+a32	vldmia r0!, {d17}
+a32	vadd.f64 d16, d16, d17
+a32	subs r1, r1, #1
+a32	bne 14c <sum_d+0xc>
+a32	vmov r0, r1, d16
+a32	bx lr
+a32	vmov s0, r2
+a32	vmov s2, r0
+a32	vcmp.f32 s2, s0
+a32	vmrs APSR_nzcv, fpscr
+a32	vmov s4, r1
+a32	vcmp.f32 s2, s4
+a32	vmovgt.f32 s2, s0
+a32	vmrs APSR_nzcv, fpscr
+a32	vmovmi.f32 s2, s4
+a32	vmov r0, s2
+a32	bx lr
+a32	vmov s0, r1
+a32	vmov s2, r0
+a32	vadd.f32 s0, s2, s0
+a32	vmov r0, s0
+a32	bx lr
+a32	vmov s0, r1
+a32	vmov s2, r0
+a32	vmul.f32 s0, s2, s0
+a32	vmov r0, s0
+a32	bx lr
+a32	vmov s0, r1
+a32	vmov s2, r0
+a32	vdiv.f32 s0, s2, s0
+a32	vmov r0, s0
+a32	bx lr
+a32	eor r0, r0, #-2147483648
+a32	bx lr
+a32	vmov d16, r2, r3
+a32	vmov d17, r0, r1
+a32	vadd.f64 d16, d17, d16
+a32	vmov r0, r1, d16
+a32	bx lr
+a32	vmov d16, r2, r3
+a32	vmov d17, r0, r1
+a32	vmul.f64 d16, d17, d16
+a32	vmov r0, r1, d16
+a32	bx lr
+a32	vmov s0, r1
+a32	vmov s2, r0
+a32	vmov s4, r2
+a32	vmla.f32 s4, s2, s0
+a32	vmov r0, s4
+a32	bx lr
+a32	vmov s2, r0
+a32	mov r0, #0
+a32	vmov s0, r1
+a32	vcmp.f32 s2, s0
+a32	vmrs APSR_nzcv, fpscr
+a32	movwgt r0, #1
+a32	mvnmi r0, #0
+a32	bx lr
+a32	vmov s0, r0
+a32	vcmp.f32 s0, #0.0
+a32	vmrs APSR_nzcv, fpscr
+a32	vneg.f32 s2, s0
+a32	vmovmi.f32 s0, s2
+a32	vmov r0, s0
+a32	bx lr
+a32	vmov s0, r0
+a32	vcvt.f64.s32 d16, s0
+a32	vmov r0, r1, d16
+a32	bx lr
+a32	vmov d16, r0, r1
+a32	vcvt.s32.f64 s0, d16
+a32	vmov r0, s0
+a32	bx lr
+a32	vmov s0, r0
+a32	vcvt.f32.s32 s0, s0
+a32	vmov r0, s0
+a32	bx lr
+a32	vmov.f64 d16, #8
+a32	vmov d17, r0, r1
+a32	vmul.f64 d16, d17, d16
+a32	vadd.f64 d18, d17, d17
+a32	vmla.f64 d18, d16, d17
+a32	vmov.f64 d16, #112
+a32	vadd.f64 d16, d18, d16
+a32	vmov r0, r1, d16
+a32	bx lr
+a32	vmov.f32 s0, #96
+a32	vmov s2, r0
+a32	vmul.f32 s4, s2, s0
+a32	vdiv.f32 s6, s2, s4
+a32	vadd.f32 s4, s4, s6
+a32	vmul.f32 s4, s4, s0
+a32	vdiv.f32 s6, s2, s4
+a32	vadd.f32 s4, s4, s6
+a32	vmul.f32 s4, s4, s0
+a32	vdiv.f32 s6, s2, s4
+a32	vadd.f32 s4, s4, s6
+a32	vmul.f32 s4, s4, s0
+a32	vdiv.f32 s6, s2, s4
+a32	vadd.f32 s4, s4, s6
+a32	vmul.f32 s4, s4, s0
+a32	vdiv.f32 s2, s2, s4
+a32	vadd.f32 s2, s4, s2
+a32	vmul.f32 s0, s2, s0
+a32	vmov r0, s0
+a32	bx lr
+a32	vmov.i32 d16, #0
+a32	cmp r1, #1
+a32	blt 180 <sum_d+0x1c>
+a32	vldmia r0!, {d17}
+a32	subs r1, r1, #1
+a32	vadd.f64 d16, d16, d17
+a32	bne 170 <sum_d+0xc>
+a32	vmov r0, r1, d16
+a32	bx lr
+a32	vmov s0, r2
+a32	vmov s2, r0
+a32	vmov s4, r1
+a32	vcmp.f32 s2, s0
+a32	vmrs APSR_nzcv, fpscr
+a32	vcmp.f32 s2, s4
+a32	vmovgt.f32 s2, s0
+a32	vmrs APSR_nzcv, fpscr
+a32	vmovmi.f32 s2, s4
+a32	vmov r0, s2
+a32	bx lr
+a32	vmov s0, r1
+a32	vmov s2, r0
+a32	vadd.f32 s0, s2, s0
+a32	vmov r0, s0
+a32	bx lr
+a32	vmov s0, r1
+a32	vmov s2, r0
+a32	vmul.f32 s0, s2, s0
+a32	vmov r0, s0
+a32	bx lr
+a32	vmov s0, r1
+a32	vmov s2, r0
+a32	vdiv.f32 s0, s2, s0
+a32	vmov r0, s0
+a32	bx lr
+a32	eor r0, r0, #-2147483648
+a32	bx lr
+a32	vmov d16, r2, r3
+a32	vmov d17, r0, r1
+a32	vadd.f64 d16, d17, d16
+a32	vmov r0, r1, d16
+a32	bx lr
+a32	vmov d16, r2, r3
+a32	vmov d17, r0, r1
+a32	vmul.f64 d16, d17, d16
+a32	vmov r0, r1, d16
+a32	bx lr
+a32	vmov s0, r1
+a32	vmov s2, r0
+a32	vmov s4, r2
+a32	vmla.f32 s4, s2, s0
+a32	vmov r0, s4
+a32	bx lr
+a32	vmov s2, r0
+a32	mov r0, #0
+a32	vmov s0, r1
+a32	vcmp.f32 s2, s0
+a32	vmrs APSR_nzcv, fpscr
+a32	movwgt r0, #1
+a32	mvnmi r0, #0
+a32	bx lr
+a32	vmov s0, r0
+a32	vcmp.f32 s0, #0.0
+a32	vmrs APSR_nzcv, fpscr
+a32	vneg.f32 s2, s0
+a32	vmovmi.f32 s0, s2
+a32	vmov r0, s0
+a32	bx lr
+a32	vmov s0, r0
+a32	vcvt.f64.s32 d16, s0
+a32	vmov r0, r1, d16
+a32	bx lr
+a32	vmov d16, r0, r1
+a32	vcvt.s32.f64 s0, d16
+a32	vmov r0, s0
+a32	bx lr
+a32	vmov s0, r0
+a32	vcvt.f32.s32 s0, s0
+a32	vmov r0, s0
+a32	bx lr
+a32	vmov.f64 d16, #8
+a32	vmov d17, r0, r1
+a32	vmul.f64 d16, d17, d16
+a32	vadd.f64 d18, d17, d17
+a32	vmla.f64 d18, d16, d17
+a32	vmov.f64 d16, #112
+a32	vadd.f64 d16, d18, d16
+a32	vmov r0, r1, d16
+a32	bx lr
+a32	vmov.f32 s0, #96
+a32	vmov s2, r0
+a32	vmul.f32 s4, s2, s0
+a32	vdiv.f32 s6, s2, s4
+a32	vadd.f32 s4, s4, s6
+a32	vmul.f32 s4, s4, s0
+a32	vdiv.f32 s6, s2, s4
+a32	vadd.f32 s4, s4, s6
+a32	vmul.f32 s4, s4, s0
+a32	vdiv.f32 s6, s2, s4
+a32	vadd.f32 s4, s4, s6
+a32	vmul.f32 s4, s4, s0
+a32	vdiv.f32 s6, s2, s4
+a32	vadd.f32 s4, s4, s6
+a32	vmul.f32 s4, s4, s0
+a32	vdiv.f32 s2, s2, s4
+a32	vadd.f32 s2, s4, s2
+a32	vmul.f32 s0, s2, s0
+a32	vmov r0, s0
+a32	bx lr
+a32	vmov.i32 d16, #0
+a32	cmp r1, #1
+a32	blt 180 <sum_d+0x1c>
+a32	vldmia r0!, {d17}
+a32	subs r1, r1, #1
+a32	vadd.f64 d16, d16, d17
+a32	bne 170 <sum_d+0xc>
+a32	vmov r0, r1, d16
+a32	bx lr
+a32	vmov s0, r2
+a32	vmov s2, r0
+a32	vmov s4, r1
+a32	vcmp.f32 s2, s0
+a32	vmrs APSR_nzcv, fpscr
+a32	vcmp.f32 s2, s4
+a32	vmovgt.f32 s2, s0
+a32	vmrs APSR_nzcv, fpscr
+a32	vmovmi.f32 s2, s4
+a32	vmov r0, s2
+a32	bx lr
+a32	vmov s0, r1
+a32	vmov s2, r0
+a32	vadd.f32 s0, s2, s0
+a32	vmov r0, s0
+a32	bx lr
+a32	vmov s0, r1
+a32	vmov s2, r0
+a32	vmul.f32 s0, s2, s0
+a32	vmov r0, s0
+a32	bx lr
+a32	vmov s0, r1
+a32	vmov s2, r0
+a32	vdiv.f32 s0, s2, s0
+a32	vmov r0, s0
+a32	bx lr
+a32	eor r0, r0, #-2147483648
+a32	bx lr
+a32	vmov d16, r2, r3
+a32	vmov d17, r0, r1
+a32	vadd.f64 d16, d17, d16
+a32	vmov r0, r1, d16
+a32	bx lr
+a32	vmov d16, r2, r3
+a32	vmov d17, r0, r1
+a32	vmul.f64 d16, d17, d16
+a32	vmov r0, r1, d16
+a32	bx lr
+a32	vmov s0, r1
+a32	vmov s2, r0
+a32	vmov s4, r2
+a32	vmla.f32 s4, s2, s0
+a32	vmov r0, s4
+a32	bx lr
+a32	vmov s2, r0
+a32	mov r0, #0
+a32	vmov s0, r1
+a32	vcmp.f32 s2, s0
+a32	vmrs APSR_nzcv, fpscr
+a32	movwgt r0, #1
+a32	mvnmi r0, #0
+a32	bx lr
+a32	vmov s0, r0
+a32	vcmp.f32 s0, #0.0
+a32	vmrs APSR_nzcv, fpscr
+a32	vneg.f32 s2, s0
+a32	vmovmi.f32 s0, s2
+a32	vmov r0, s0
+a32	bx lr
+a32	vmov s0, r0
+a32	vcvt.f64.s32 d16, s0
+a32	vmov r0, r1, d16
+a32	bx lr
+a32	vmov d16, r0, r1
+a32	vcvt.s32.f64 s0, d16
+a32	vmov r0, s0
+a32	bx lr
+a32	vmov s0, r0
+a32	vcvt.f32.s32 s0, s0
+a32	vmov r0, s0
+a32	bx lr
+a32	vmov.f64 d16, #8
+a32	vmov d17, r0, r1
+a32	vmul.f64 d16, d17, d16
+a32	vadd.f64 d18, d17, d17
+a32	vmla.f64 d18, d16, d17
+a32	vmov.f64 d16, #112
+a32	vadd.f64 d16, d18, d16
+a32	vmov r0, r1, d16
+a32	bx lr
+a32	vmov.f32 s0, #96
+a32	vmov s2, r0
+a32	mov r0, #5
+a32	vmul.f32 s4, s2, s0
+a32	vdiv.f32 s6, s2, s4
+a32	subs r0, r0, #1
+a32	vadd.f32 s4, s4, s6
+a32	vmul.f32 s4, s4, s0
+a32	bne 124 <newton_sqrt+0x10>
+a32	vmov r0, s4
+a32	bx lr
+a32	vmov.i32 d16, #0
+a32	cmp r1, #1
+a32	blt 15c <sum_d+0x1c>
+a32	vldmia r0!, {d17}
+a32	subs r1, r1, #1
+a32	vadd.f64 d16, d16, d17
+a32	bne 14c <sum_d+0xc>
+a32	vmov r0, r1, d16
+a32	bx lr
+a32	vmov s0, r2
+a32	vmov s2, r0
+a32	vmov s4, r1
+a32	vcmp.f32 s2, s0
+a32	vmrs APSR_nzcv, fpscr
+a32	vcmp.f32 s2, s4
+a32	vmovgt.f32 s2, s0
+a32	vmrs APSR_nzcv, fpscr
+a32	vmovmi.f32 s2, s4
+a32	vmov r0, s2
+a32	bx lr
+a32	sub sp, sp, #4
+a32	str r0, [sp]
+a32	ldr r0, [sp]
+a32	ldr r0, [r0]
+a32	add sp, sp, #4
+a32	bx lr
+a32	sub sp, sp, #4
+a32	str r0, [sp]
+a32	ldr r0, [sp]
+a32	ldr r0, [r0]
+a32	add sp, sp, #4
+a32	bx lr
+a32	sub sp, sp, #4
+a32	str r0, [sp]
+a32	ldr r0, [sp]
+a32	ldrb r0, [r0]
+a32	add sp, sp, #4
+a32	bx lr
+a32	sub sp, sp, #4
+a32	str r0, [sp]
+a32	ldr r0, [sp]
+a32	ldrh r0, [r0]
+a32	add sp, sp, #4
+a32	bx lr
+a32	sub sp, sp, #8
+a32	str r0, [sp, #4]
+a32	str r1, [sp]
+a32	ldr r0, [sp]
+a32	ldr r1, [sp, #4]
+a32	str r0, [r1]
+a32	add sp, sp, #8
+a32	bx lr
+a32	sub sp, sp, #8
+a32	str r0, [sp, #4]
+a32	strb r1, [sp, #3]
+a32	ldrb r0, [sp, #3]
+a32	ldr r1, [sp, #4]
+a32	strb r0, [r1]
+a32	add sp, sp, #8
+a32	bx lr
+a32	sub sp, sp, #8
+a32	str r0, [sp, #4]
+a32	strh r1, [sp, #2]
+a32	ldrh r0, [sp, #2]
+a32	ldr r1, [sp, #4]
+a32	strh r0, [r1]
+a32	add sp, sp, #8
+a32	bx lr
+a32	sub sp, sp, #8
+a32	str r0, [sp, #4]
+a32	str r1, [sp]
+a32	ldr r0, [sp, #4]
+a32	ldr r1, [sp]
+a32	ldr r0, [r0, r1, lsl #2]
+a32	add sp, sp, #8
+a32	bx lr
+a32	sub sp, sp, #8
+a32	str r0, [sp, #4]
+a32	str r1, [sp]
+a32	ldr r0, [sp, #4]
+a32	ldr r1, [sp]
+a32	add r0, r0, r1, lsl #2
+a32	ldr r0, [r0, #16]
+a32	add sp, sp, #8
+a32	bx lr
+a32	sub sp, sp, #12
+a32	str r0, [sp, #8]
+a32	str r1, [sp, #4]
+a32	str r2, [sp]
+a32	ldr r0, [sp]
+a32	ldr r1, [sp, #8]
+a32	ldr r2, [sp, #4]
+a32	add r1, r1, r2, lsl #2
+a32	str r0, [r1, #8]
+a32	add sp, sp, #12
+a32	bx lr
+a32	sub sp, sp, #12
+a32	str r1, [sp]
+a32	mov r1, r0
+a32	ldr r0, [sp]
+a32	str r0, [sp, #8]
+a32	str r2, [sp, #4]
+a32	ldr r0, [sp, #8]
+a32	str r0, [r1]
+a32	ldr r0, [sp, #4]
+a32	str r0, [r1, #4]
+a32	add sp, sp, #12
+a32	bx lr
+a32	push {fp, lr}
+a32	mov fp, sp
+a32	sub sp, sp, #16
+a32	ldr ip, [fp, #8]
+a32	str ip, [sp, #12]
+a32	str r3, [sp, #8]
+a32	str r2, [sp, #4]
+a32	str r1, [sp]
+a32	mov r1, sp
+a32	vld1.32 {d16-d17}, [r1]
+a32	vst1.32 {d16-d17}, [r0]
+a32	mov sp, fp
+a32	pop {fp, pc}
+a32	sub sp, sp, #16
+a32	str r0, [sp, #12]
+a32	str r1, [sp, #8]
+a32	mov r0, #0
+a32	str r0, [sp, #4]
+a32	str r0, [sp]
+a32	b 1b0 <sum_array+0x1c>
+a32	ldr r0, [sp]
+a32	ldr r1, [sp, #8]
+a32	cmp r0, r1
+a32	bge 1f0 <sum_array+0x5c>
+a32	b 1c4 <sum_array+0x30>
+a32	ldr r0, [sp, #12]
+a32	ldr r1, [sp]
+a32	ldr r1, [r0, r1, lsl #2]
+a32	ldr r0, [sp, #4]
+a32	add r0, r0, r1
+a32	str r0, [sp, #4]
+a32	b 1e0 <sum_array+0x4c>
+a32	ldr r0, [sp]
+a32	add r0, r0, #1
+a32	str r0, [sp]
+a32	b 1b0 <sum_array+0x1c>
+a32	ldr r0, [sp, #4]
+a32	add sp, sp, #16
+a32	bx lr
+a32	sub sp, sp, #16
+a32	str r0, [sp, #12]
+a32	str r1, [sp, #8]
+a32	strb r2, [sp, #7]
+a32	mov r0, #0
+a32	str r0, [sp]
+a32	b 218 <fill_bytes+0x1c>
+a32	ldr r0, [sp]
+a32	ldr r1, [sp, #8]
+a32	cmp r0, r1
+a32	bge 250 <fill_bytes+0x54>
+a32	b 22c <fill_bytes+0x30>
+a32	ldrb r0, [sp, #7]
+a32	ldr r1, [sp, #12]
+a32	ldr r2, [sp]
+a32	strb r0, [r1, r2]
+a32	b 240 <fill_bytes+0x44>
+a32	ldr r0, [sp]
+a32	add r0, r0, #1
+a32	str r0, [sp]
+a32	b 218 <fill_bytes+0x1c>
+a32	add sp, sp, #16
+a32	bx lr
+a32	sub sp, sp, #16
+a32	str r0, [sp, #12]
+a32	str r1, [sp, #8]
+a32	str r2, [sp, #4]
+a32	mov r0, #0
+a32	str r0, [sp]
+a32	b 274 <copy_bytes+0x1c>
+a32	ldr r0, [sp]
+a32	ldr r1, [sp, #4]
+a32	cmp r0, r1
+a32	bge 2b0 <copy_bytes+0x58>
+a32	b 288 <copy_bytes+0x30>
+a32	ldr r0, [sp, #8]
+a32	ldr r2, [sp]
+a32	ldrb r0, [r0, r2]
+a32	ldr r1, [sp, #12]
+a32	strb r0, [r1, r2]
+a32	b 2a0 <copy_bytes+0x48>
+a32	ldr r0, [sp]
+a32	add r0, r0, #1
+a32	str r0, [sp]
+a32	b 274 <copy_bytes+0x1c>
+a32	add sp, sp, #16
+a32	bx lr
+a32	sub sp, sp, #16
+a32	str r0, [sp, #12]
+a32	str r1, [sp, #8]
+a32	str r2, [sp, #4]
+a32	mov r0, #0
+a32	str r0, [sp]
+a32	b 2d4 <copy_words+0x1c>
+a32	ldr r0, [sp]
+a32	ldr r1, [sp, #4]
+a32	cmp r0, r1
+a32	bge 310 <copy_words+0x58>
+a32	b 2e8 <copy_words+0x30>
+a32	ldr r0, [sp, #8]
+a32	ldr r2, [sp]
+a32	ldr r0, [r0, r2, lsl #2]
+a32	ldr r1, [sp, #12]
+a32	str r0, [r1, r2, lsl #2]
+a32	b 300 <copy_words+0x48>
+a32	ldr r0, [sp]
+a32	add r0, r0, #1
+a32	str r0, [sp]
+a32	b 2d4 <copy_words+0x1c>
+a32	add sp, sp, #16
+a32	bx lr
+a32	sub sp, sp, #8
+a32	str r0, [sp, #4]
+a32	ldr r0, [sp, #4]
+a32	str r0, [sp]
+a32	b 32c <str_len+0x14>
+a32	ldr r0, [sp]
+a32	ldrb r0, [r0]
+a32	cmp r0, #0
+a32	beq 350 <str_len+0x38>
+a32	b 340 <str_len+0x28>
+a32	ldr r0, [sp]
+a32	add r0, r0, #1
+a32	str r0, [sp]
+a32	b 32c <str_len+0x14>
+a32	ldr r0, [sp]
+a32	ldr r1, [sp, #4]
+a32	sub r0, r0, r1
+a32	add sp, sp, #8
+a32	bx lr
+a32	sub sp, sp, #12
+a32	str r0, [sp, #8]
+a32	str r1, [sp, #4]
+a32	b 374 <str_cmp+0x10>
+a32	ldr r0, [sp, #8]
+a32	ldrb r1, [r0]
+a32	mov r0, #0
+a32	cmp r1, #0
+a32	str r0, [sp]
+a32	beq 3b4 <str_cmp+0x50>
+a32	b 390 <str_cmp+0x2c>
+a32	ldr r0, [sp, #8]
+a32	ldrb r0, [r0]
+a32	ldr r1, [sp, #4]
+a32	ldrb r1, [r1]
+a32	sub r0, r0, r1
+a32	clz r0, r0
+a32	lsr r0, r0, #5
+a32	str r0, [sp]
+a32	b 3b4 <str_cmp+0x50>
+a32	ldr r0, [sp]
+a32	tst r0, #1
+a32	beq 3e0 <str_cmp+0x7c>
+a32	b 3c4 <str_cmp+0x60>
+a32	ldr r0, [sp, #8]
+a32	add r0, r0, #1
+a32	str r0, [sp, #8]
+a32	ldr r0, [sp, #4]
+a32	add r0, r0, #1
+a32	str r0, [sp, #4]
+a32	b 374 <str_cmp+0x10>
+a32	ldr r0, [sp, #8]
+a32	ldrb r0, [r0]
+a32	ldr r1, [sp, #4]
+a32	ldrb r1, [r1]
+a32	sub r0, r0, r1
+a32	add sp, sp, #12
+a32	bx lr
+a32	sub sp, sp, #16
+a32	str r0, [sp, #12]
+a32	str r1, [sp, #8]
+a32	b 40c <str_chr+0x10>
+a32	ldr r0, [sp, #12]
+a32	ldrb r1, [r0]
+a32	mov r0, #0
+a32	cmp r1, #0
+a32	str r0, [sp, #4]
+a32	beq 444 <str_chr+0x48>
+a32	b 428 <str_chr+0x2c>
+a32	ldr r0, [sp, #12]
+a32	ldrb r0, [r0]
+a32	ldrb r1, [sp, #8]
+a32	subs r0, r0, r1
+a32	movwne r0, #1
+a32	str r0, [sp, #4]
+a32	b 444 <str_chr+0x48>
+a32	ldr r0, [sp, #4]
+a32	tst r0, #1
+a32	beq 464 <str_chr+0x68>
+a32	b 454 <str_chr+0x58>
+a32	ldr r0, [sp, #12]
+a32	add r0, r0, #1
+a32	str r0, [sp, #12]
+a32	b 40c <str_chr+0x10>
+a32	ldr r0, [sp, #12]
+a32	ldrb r0, [r0]
+a32	ldrb r1, [sp, #8]
+a32	cmp r0, r1
+a32	bne 488 <str_chr+0x8c>
+a32	b 47c <str_chr+0x80>
+a32	ldr r0, [sp, #12]
+a32	str r0, [sp]
+a32	b 494 <str_chr+0x98>
+a32	mov r0, #0
+a32	str r0, [sp]
+a32	b 494 <str_chr+0x98>
+a32	ldr r0, [sp]
+a32	add sp, sp, #16
+a32	bx lr
+a32	sub sp, sp, #12
+a32	str r0, [sp, #8]
+a32	str r1, [sp, #4]
+a32	ldr r0, [sp, #8]
+a32	ldr r0, [r0]
+a32	str r0, [sp]
+a32	ldr r0, [sp, #4]
+a32	ldr r0, [r0]
+a32	ldr r1, [sp, #8]
+a32	str r0, [r1]
+a32	ldr r0, [sp]
+a32	ldr r1, [sp, #4]
+a32	str r0, [r1]
+a32	add sp, sp, #12
+a32	bx lr
+a32	sub sp, sp, #4
+a32	str r0, [sp]
+a32	ldr r0, [sp]
+a32	add r1, r0, #4
+a32	str r1, [sp]
+a32	ldr r0, [r0]
+a32	add sp, sp, #4
+a32	bx lr
+a32	sub sp, sp, #4
+a32	str r0, [sp]
+a32	ldr r1, [sp]
+a32	ldr r0, [r1]
+a32	ldr r1, [r1, #4]
+a32	add sp, sp, #4
+a32	bx lr
+a32	ldr r0, [r0]
+a32	bx lr
+a32	ldr r0, [r0]
+a32	bx lr
+a32	ldrb r0, [r0]
+a32	bx lr
+a32	ldrh r0, [r0]
+a32	bx lr
+a32	str r1, [r0]
+a32	bx lr
+a32	strb r1, [r0]
+a32	bx lr
+a32	strh r1, [r0]
+a32	bx lr
+a32	ldr r0, [r0, r1, lsl #2]
+a32	bx lr
+a32	add r0, r0, r1, lsl #2
+a32	ldr r0, [r0, #16]
+a32	bx lr
+a32	add r0, r0, r1, lsl #2
+a32	str r2, [r0, #8]
+a32	bx lr
+a32	mov r3, r2
+a32	mov r2, r1
+a32	strd r2, [r0]
+a32	bx lr
+a32	ldr ip, [sp]
+a32	stm r0, {r1, r2, r3, ip}
+a32	bx lr
+a32	cmp r1, #1
+a32	blt 98 <sum_array+0x24>
+a32	mov r2, r0
+a32	mov r0, #0
+a32	ldr r3, [r2], #4
+a32	add r0, r3, r0
+a32	subs r1, r1, #1
+a32	bne 84 <sum_array+0x10>
+a32	bx lr
+a32	mov r0, #0
+a32	bx lr
+a32	cmp r1, #1
+a32	bxlt lr
+a32	strb r2, [r0], #1
+a32	subs r1, r1, #1
+a32	bne a8 <fill_bytes+0x8>
+a32	bx lr
+a32	cmp r2, #1
+a32	bxlt lr
+a32	ldrb r3, [r1], #1
+a32	strb r3, [r0], #1
+a32	subs r2, r2, #1
+a32	bne c0 <copy_bytes+0x8>
+a32	bx lr
+a32	cmp r2, #1
+a32	bxlt lr
+a32	ldr r3, [r1], #4
+a32	str r3, [r0], #4
+a32	subs r2, r2, #1
+a32	bne dc <copy_words+0x8>
+a32	bx lr
+a32	mov r1, #0
+a32	ldrb r2, [r0, r1]
+a32	add r1, r1, #1
+a32	cmp r2, #0
+a32	bne f4 <str_len+0x4>
+a32	sub r0, r1, #1
+a32	bx lr
+a32	ldrb r2, [r0]
+a32	cmp r2, #0
+a32	beq 138 <str_cmp+0x2c>
+a32	add r0, r0, #1
+a32	ldrb r3, [r1]
+a32	cmp r2, r3
+a32	bne 138 <str_cmp+0x2c>
+a32	ldrb r2, [r0], #1
+a32	add r1, r1, #1
+a32	cmp r2, #0
+a32	bne 11c <str_cmp+0x10>
+a32	ldrb r0, [r1]
+a32	sub r0, r2, r0
+a32	bx lr
+a32	sub r0, r0, #1
+a32	uxtb r1, r1
+a32	ldrb r2, [r0, #1]!
+a32	cmp r2, #0
+a32	cmpne r2, r1
+a32	bne 14c <str_chr+0x8>
+a32	cmp r2, r1
+a32	movne r0, #0
+a32	bx lr
+a32	ldr r2, [r0]
+a32	ldr r3, [r1]
+a32	str r3, [r0]
+a32	str r2, [r1]
+a32	bx lr
+a32	ldr r0, [r0]
+a32	bx lr
+a32	ldrd r0, [r0]
+a32	bx lr
+a32	ldr r0, [r0]
+a32	bx lr
+a32	ldr r0, [r0]
+a32	bx lr
+a32	ldrb r0, [r0]
+a32	bx lr
+a32	ldrh r0, [r0]
+a32	bx lr
+a32	str r1, [r0]
+a32	bx lr
+a32	strb r1, [r0]
+a32	bx lr
+a32	strh r1, [r0]
+a32	bx lr
+a32	ldr r0, [r0, r1, lsl #2]
+a32	bx lr
+a32	add r0, r0, r1, lsl #2
+a32	ldr r0, [r0, #16]
+a32	bx lr
+a32	add r0, r0, r1, lsl #2
+a32	str r2, [r0, #8]
+a32	bx lr
+a32	mov r3, r2
+a32	mov r2, r1
+a32	strd r2, [r0]
+a32	bx lr
+a32	ldr ip, [sp]
+a32	stm r0, {r1, r2, r3, ip}
+a32	bx lr
+a32	cmp r1, #1
+a32	blt e4 <sum_array+0x70>
+a32	mov ip, #0
+a32	cmp r1, #3
+a32	mov r2, #0
+a32	bls c4 <sum_array+0x50>
+a32	bic ip, r1, #-2147483645
+a32	vmov.i32 q8, #0
+a32	mov r3, r0
+a32	mov r2, ip
+a32	vld1.32 {d18-d19}, [r3]!
+a32	subs r2, r2, #4
+a32	vadd.i32 q8, q9, q8
+a32	bne 9c <sum_array+0x28>
+a32	vadd.i32 d16, d16, d17
+a32	cmp ip, r1
+a32	vmov.32 r2, d16[1]
+a32	vmov.32 r3, d16[0]
+a32	add r2, r3, r2
+a32	beq dc <sum_array+0x68>
+a32	add r0, r0, ip, lsl #2
+a32	sub r1, r1, ip
+a32	ldr r3, [r0], #4
+a32	subs r1, r1, #1
+a32	add r2, r3, r2
+a32	bne cc <sum_array+0x58>
+a32	mov r0, r2
+a32	bx lr
+a32	mov r2, #0
+a32	mov r0, r2
+a32	bx lr
+a32	cmp r1, #1
+a32	bxlt lr
+a32	push {fp, lr}
+a32	mov fp, sp
+a32	mov ip, #0
+a32	cmp r1, #15
+a32	bls 130 <fill_bytes+0x40>
+a32	bic ip, r1, #-2147483633
+a32	vdup.8 q8, r2
+a32	mov r3, r0
+a32	mov lr, ip
+a32	vst1.8 {d16-d17}, [r3]!
+a32	subs lr, lr, #16
+a32	bne 11c <fill_bytes+0x2c>
+a32	cmp ip, r1
+a32	beq 144 <fill_bytes+0x54>
+a32	add r0, r0, ip
+a32	sub r1, r1, ip
+a32	strb r2, [r0], #1
+a32	subs r1, r1, #1
+a32	bne 138 <fill_bytes+0x48>
+a32	pop {fp, lr}
+a32	bx lr
+a32	cmp r2, #1
+a32	bxlt lr
+a32	push {r4, sl, fp, lr}
+a32	add fp, sp, #8
+a32	cmp r2, #16
+a32	mov ip, #0
+a32	subcs r3, r0, r1
+a32	cmpcs r3, #15
+a32	bls 198 <copy_bytes+0x4c>
+a32	bic ip, r2, #-2147483633
+a32	mov r3, r0
+a32	mov r4, r1
+a32	mov lr, ip
+a32	vld1.8 {d16-d17}, [r4]!
+a32	subs lr, lr, #16
+a32	vst1.8 {d16-d17}, [r3]!
+a32	bne 180 <copy_bytes+0x34>
+a32	cmp ip, r2
+a32	beq 1b4 <copy_bytes+0x68>
+a32	add r1, r1, ip
+a32	add r0, r0, ip
+a32	sub r2, r2, ip
+a32	ldrb r3, [r1], #1
+a32	subs r2, r2, #1
+a32	strb r3, [r0], #1
+a32	bne 1a4 <copy_bytes+0x58>
+a32	pop {r4, sl, fp, lr}
+a32	bx lr
+a32	cmp r2, #1
+a32	bxlt lr
+a32	push {r4, sl, fp, lr}
+a32	add fp, sp, #8
+a32	cmp r2, #4
+a32	mov ip, #0
+a32	subcs r3, r0, r1
+a32	cmpcs r3, #15
+a32	bls 208 <copy_words+0x4c>
+a32	bic ip, r2, #-2147483645
+a32	mov r3, r0
+a32	mov r4, r1
+a32	mov lr, ip
+a32	vld1.32 {d16-d17}, [r4]!
+a32	subs lr, lr, #4
+a32	vst1.32 {d16-d17}, [r3]!
+a32	bne 1f0 <copy_words+0x34>
+a32	cmp ip, r2
+a32	beq 224 <copy_words+0x68>
+a32	add r1, r1, ip, lsl #2
+a32	add r0, r0, ip, lsl #2
+a32	sub r2, r2, ip
+a32	ldr r3, [r1], #4
+a32	subs r2, r2, #1
+a32	str r3, [r0], #4
+a32	bne 214 <copy_words+0x58>
+a32	pop {r4, sl, fp, lr}
+a32	bx lr
+a32	mov r1, #0
+a32	ldrb r2, [r0, r1]
+a32	add r1, r1, #1
+a32	cmp r2, #0
+a32	bne 230 <str_len+0x4>
+a32	sub r0, r1, #1
+a32	bx lr
+a32	ldrb r3, [r0]
+a32	mov ip, #0
+a32	cmp r3, #0
+a32	beq 280 <str_cmp+0x38>
+a32	add r0, r0, #1
+a32	ldrb r2, [r1]
+a32	cmp r3, r2
+a32	bne 27c <str_cmp+0x34>
+a32	ldrb r3, [r0], #1
+a32	add r1, r1, #1
+a32	cmp r3, #0
+a32	bne 25c <str_cmp+0x14>
+a32	b 280 <str_cmp+0x38>
+a32	mov ip, r3
+a32	ldrb r0, [r1]
+a32	sub r0, ip, r0
+a32	bx lr
+a32	sub r0, r0, #1
+a32	uxtb r1, r1
+a32	ldrb r2, [r0, #1]!
+a32	cmp r2, #0
+a32	cmpne r2, r1
+a32	bne 294 <str_chr+0x8>
+a32	cmp r2, r1
+a32	movne r0, #0
+a32	bx lr
+a32	ldr r2, [r0]
+a32	ldr r3, [r1]
+a32	str r3, [r0]
+a32	str r2, [r1]
+a32	bx lr
+a32	ldr r0, [r0]
+a32	bx lr
+a32	ldrd r0, [r0]
+a32	bx lr
+a32	ldr r0, [r0]
+a32	bx lr
+a32	ldr r0, [r0]
+a32	bx lr
+a32	ldrb r0, [r0]
+a32	bx lr
+a32	ldrh r0, [r0]
+a32	bx lr
+a32	str r1, [r0]
+a32	bx lr
+a32	strb r1, [r0]
+a32	bx lr
+a32	strh r1, [r0]
+a32	bx lr
+a32	ldr r0, [r0, r1, lsl #2]
+a32	bx lr
+a32	add r0, r0, r1, lsl #2
+a32	ldr r0, [r0, #16]
+a32	bx lr
+a32	add r0, r0, r1, lsl #2
+a32	str r2, [r0, #8]
+a32	bx lr
+a32	mov r3, r2
+a32	mov r2, r1
+a32	strd r2, [r0]
+a32	bx lr
+a32	ldr ip, [sp]
+a32	stm r0, {r1, r2, r3, ip}
+a32	bx lr
+a32	cmp r1, #1
+a32	blt e4 <sum_array+0x70>
+a32	mov ip, #0
+a32	cmp r1, #3
+a32	mov r2, #0
+a32	bls c4 <sum_array+0x50>
+a32	bic ip, r1, #-2147483645
+a32	vmov.i32 q8, #0
+a32	mov r3, r0
+a32	mov r2, ip
+a32	vld1.32 {d18-d19}, [r3]!
+a32	subs r2, r2, #4
+a32	vadd.i32 q8, q9, q8
+a32	bne 9c <sum_array+0x28>
+a32	vadd.i32 d16, d16, d17
+a32	cmp ip, r1
+a32	vmov.32 r2, d16[1]
+a32	vmov.32 r3, d16[0]
+a32	add r2, r3, r2
+a32	beq dc <sum_array+0x68>
+a32	add r0, r0, ip, lsl #2
+a32	sub r1, r1, ip
+a32	ldr r3, [r0], #4
+a32	subs r1, r1, #1
+a32	add r2, r3, r2
+a32	bne cc <sum_array+0x58>
+a32	mov r0, r2
+a32	bx lr
+a32	mov r2, #0
+a32	mov r0, r2
+a32	bx lr
+a32	cmp r1, #1
+a32	bxlt lr
+a32	push {fp, lr}
+a32	mov fp, sp
+a32	mov ip, #0
+a32	cmp r1, #15
+a32	bls 130 <fill_bytes+0x40>
+a32	bic ip, r1, #-2147483633
+a32	vdup.8 q8, r2
+a32	mov r3, r0
+a32	mov lr, ip
+a32	vst1.8 {d16-d17}, [r3]!
+a32	subs lr, lr, #16
+a32	bne 11c <fill_bytes+0x2c>
+a32	cmp ip, r1
+a32	beq 144 <fill_bytes+0x54>
+a32	add r0, r0, ip
+a32	sub r1, r1, ip
+a32	strb r2, [r0], #1
+a32	subs r1, r1, #1
+a32	bne 138 <fill_bytes+0x48>
+a32	pop {fp, lr}
+a32	bx lr
+a32	cmp r2, #1
+a32	bxlt lr
+a32	push {r4, sl, fp, lr}
+a32	add fp, sp, #8
+a32	cmp r2, #16
+a32	mov ip, #0
+a32	subcs r3, r0, r1
+a32	cmpcs r3, #15
+a32	bls 198 <copy_bytes+0x4c>
+a32	bic ip, r2, #-2147483633
+a32	mov r3, r0
+a32	mov r4, r1
+a32	mov lr, ip
+a32	vld1.8 {d16-d17}, [r4]!
+a32	subs lr, lr, #16
+a32	vst1.8 {d16-d17}, [r3]!
+a32	bne 180 <copy_bytes+0x34>
+a32	cmp ip, r2
+a32	beq 1b4 <copy_bytes+0x68>
+a32	add r1, r1, ip
+a32	add r0, r0, ip
+a32	sub r2, r2, ip
+a32	ldrb r3, [r1], #1
+a32	subs r2, r2, #1
+a32	strb r3, [r0], #1
+a32	bne 1a4 <copy_bytes+0x58>
+a32	pop {r4, sl, fp, lr}
+a32	bx lr
+a32	cmp r2, #1
+a32	bxlt lr
+a32	push {r4, sl, fp, lr}
+a32	add fp, sp, #8
+a32	cmp r2, #4
+a32	mov ip, #0
+a32	subcs r3, r0, r1
+a32	cmpcs r3, #15
+a32	bls 208 <copy_words+0x4c>
+a32	bic ip, r2, #-2147483645
+a32	mov r3, r0
+a32	mov r4, r1
+a32	mov lr, ip
+a32	vld1.32 {d16-d17}, [r4]!
+a32	subs lr, lr, #4
+a32	vst1.32 {d16-d17}, [r3]!
+a32	bne 1f0 <copy_words+0x34>
+a32	cmp ip, r2
+a32	beq 224 <copy_words+0x68>
+a32	add r1, r1, ip, lsl #2
+a32	add r0, r0, ip, lsl #2
+a32	sub r2, r2, ip
+a32	ldr r3, [r1], #4
+a32	subs r2, r2, #1
+a32	str r3, [r0], #4
+a32	bne 214 <copy_words+0x58>
+a32	pop {r4, sl, fp, lr}
+a32	bx lr
+a32	mov r1, #0
+a32	ldrb r2, [r0, r1]
+a32	add r1, r1, #1
+a32	cmp r2, #0
+a32	bne 230 <str_len+0x4>
+a32	sub r0, r1, #1
+a32	bx lr
+a32	ldrb r3, [r0]
+a32	mov ip, #0
+a32	cmp r3, #0
+a32	beq 278 <str_cmp+0x30>
+a32	add r0, r0, #1
+a32	ldrb r2, [r1]
+a32	cmp r3, r2
+a32	bne 284 <str_cmp+0x3c>
+a32	ldrb r3, [r0], #1
+a32	add r1, r1, #1
+a32	cmp r3, #0
+a32	bne 25c <str_cmp+0x14>
+a32	ldrb r0, [r1]
+a32	sub r0, ip, r0
+a32	bx lr
+a32	mov ip, r3
+a32	ldrb r0, [r1]
+a32	sub r0, ip, r0
+a32	bx lr
+a32	sub r0, r0, #1
+a32	uxtb r1, r1
+a32	ldrb r2, [r0, #1]!
+a32	cmp r2, #0
+a32	cmpne r2, r1
+a32	bne 29c <str_chr+0x8>
+a32	cmp r2, r1
+a32	movne r0, #0
+a32	bx lr
+a32	ldr r2, [r0]
+a32	ldr r3, [r1]
+a32	str r3, [r0]
+a32	str r2, [r1]
+a32	bx lr
+a32	ldr r0, [r0]
+a32	bx lr
+a32	ldrd r0, [r0]
+a32	bx lr
+a32	ldr r0, [r0]
+a32	bx lr
+a32	ldr r0, [r0]
+a32	bx lr
+a32	ldrb r0, [r0]
+a32	bx lr
+a32	ldrh r0, [r0]
+a32	bx lr
+a32	str r1, [r0]
+a32	bx lr
+a32	strb r1, [r0]
+a32	bx lr
+a32	strh r1, [r0]
+a32	bx lr
+a32	ldr r0, [r0, r1, lsl #2]
+a32	bx lr
+a32	add r0, r0, r1, lsl #2
+a32	ldr r0, [r0, #16]
+a32	bx lr
+a32	add r0, r0, r1, lsl #2
+a32	str r2, [r0, #8]
+a32	bx lr
+a32	mov r3, r2
+a32	mov r2, r1
+a32	strd r2, [r0]
+a32	bx lr
+a32	ldr ip, [sp]
+a32	stm r0, {r1, r2, r3, ip}
+a32	bx lr
+a32	cmp r1, #1
+a32	blt 98 <sum_array+0x24>
+a32	mov r2, r0
+a32	mov r0, #0
+a32	ldr r3, [r2], #4
+a32	subs r1, r1, #1
+a32	add r0, r3, r0
+a32	bne 84 <sum_array+0x10>
+a32	bx lr
+a32	mov r0, #0
+a32	bx lr
+a32	cmp r1, #1
+a32	bxlt lr
+a32	add r3, pc, #432
+a32	vmov.i32 q13, #16
+a32	vld1.64 {d16-d17}, [r3]
+a32	add r3, pc, #436
+a32	vld1.64 {d18-d19}, [r3]
+a32	add r3, pc, #444
+a32	vld1.64 {d20-d21}, [r3]
+a32	add r3, pc, #452
+a32	vld1.64 {d22-d23}, [r3]
+a32	add r3, r1, #15
+a32	sub r1, r1, #1
+a32	bic ip, r3, #15
+a32	vdup.32 q12, r1
+a32	mov r1, #0
+a32	vcge.u32 q14, q12, q11
+a32	vadd.i32 q11, q11, q13
+a32	vmovn.i32 d28, q14
+a32	vmovn.i16 d30, q14
+a32	vmov.u8 r3, d30[0]
+a32	vmovn.i16 d30, q14
+a32	tst r3, #1
+a32	vmov.u8 r3, d30[1]
+a32	strbne r2, [r0, r1]
+a32	vmovn.i16 d30, q14
+a32	vmovn.i16 d28, q14
+a32	tst r3, #1
+a32	addne r3, r0, r1
+a32	strbne r2, [r3, #1]
+a32	vmov.u8 r3, d30[2]
+a32	tst r3, #1
+a32	addne r3, r0, r1
+a32	strbne r2, [r3, #2]
+a32	vmov.u8 r3, d28[3]
+a32	vcge.u32 q14, q12, q10
+a32	vadd.i32 q10, q10, q13
+a32	vmovn.i32 d29, q14
+a32	vmovn.i16 d30, q14
+a32	tst r3, #1
+a32	addne r3, r0, r1
+a32	strbne r2, [r3, #3]
+a32	vmov.u8 r3, d30[4]
+a32	vmovn.i16 d30, q14
+a32	tst r3, #1
+a32	addne r3, r0, r1
+a32	strbne r2, [r3, #4]
+a32	vmov.u8 r3, d30[5]
+a32	vmovn.i16 d30, q14
+a32	vmovn.i16 d28, q14
+a32	tst r3, #1
+a32	addne r3, r0, r1
+a32	strbne r2, [r3, #5]
+a32	vmov.u8 r3, d30[6]
+a32	tst r3, #1
+a32	addne r3, r0, r1
+a32	strbne r2, [r3, #6]
+a32	vmov.u8 r3, d28[7]
+a32	vcge.u32 q14, q12, q9
+a32	vadd.i32 q9, q9, q13
+a32	vmovn.i32 d28, q14
+a32	vmovn.i16 d30, q14
+a32	tst r3, #1
+a32	addne r3, r0, r1
+a32	strbne r2, [r3, #7]
+a32	vmov.u8 r3, d30[0]
+a32	vmovn.i16 d30, q14
+a32	tst r3, #1
+a32	addne r3, r0, r1
+a32	strbne r2, [r3, #8]
+a32	vmov.u8 r3, d30[1]
+a32	vmovn.i16 d30, q14
+a32	vmovn.i16 d28, q14
+a32	tst r3, #1
+a32	addne r3, r0, r1
+a32	strbne r2, [r3, #9]
+a32	vmov.u8 r3, d30[2]
+a32	tst r3, #1
+a32	addne r3, r0, r1
+a32	strbne r2, [r3, #10]
+a32	vmov.u8 r3, d28[3]
+a32	vcge.u32 q14, q12, q8
+a32	vadd.i32 q8, q8, q13
+a32	vmovn.i32 d29, q14
+a32	vmovn.i16 d30, q14
+a32	tst r3, #1
+a32	addne r3, r0, r1
+a32	strbne r2, [r3, #11]
+a32	vmov.u8 r3, d30[4]
+a32	vmovn.i16 d30, q14
+a32	tst r3, #1
+a32	addne r3, r0, r1
+a32	strbne r2, [r3, #12]
+a32	vmov.u8 r3, d30[5]
+a32	vmovn.i16 d30, q14
+a32	vmovn.i16 d28, q14
+a32	tst r3, #1
+a32	addne r3, r0, r1
+a32	strbne r2, [r3, #13]
+a32	vmov.u8 r3, d30[6]
+a32	tst r3, #1
+a32	addne r3, r0, r1
+a32	strbne r2, [r3, #14]
+a32	vmov.u8 r3, d28[7]
+a32	tst r3, #1
+a32	addne r3, r0, r1
+a32	add r1, r1, #16
+a32	strbne r2, [r3, #15]
+a32	cmp ip, r1
+a32	bne e0 <fill_bytes+0x40>
+a32	bx lr
+a32	nop {0}
+a32	cmp r2, #1
+a32	bxlt lr
+a32	ldrb r3, [r1], #1
+a32	subs r2, r2, #1
+a32	strb r3, [r0], #1
+a32	bne 2a8 <copy_bytes+0x8>
+a32	bx lr
+a32	cmp r2, #1
+a32	bxlt lr
+a32	ldr r3, [r1], #4
+a32	subs r2, r2, #1
+a32	str r3, [r0], #4
+a32	bne 2c4 <copy_words+0x8>
+a32	bx lr
+a32	mov r1, #0
+a32	ldrb r2, [r0, r1]
+a32	add r1, r1, #1
+a32	cmp r2, #0
+a32	bne 2dc <str_len+0x4>
+a32	sub r0, r1, #1
+a32	bx lr
+a32	ldrb r3, [r0]
+a32	mov ip, #0
+a32	cmp r3, #0
+a32	beq 32c <str_cmp+0x38>
+a32	add r0, r0, #1
+a32	ldrb r2, [r1]
+a32	cmp r3, r2
+a32	bne 328 <str_cmp+0x34>
+a32	ldrb r3, [r0], #1
+a32	add r1, r1, #1
+a32	cmp r3, #0
+a32	bne 308 <str_cmp+0x14>
+a32	b 32c <str_cmp+0x38>
+a32	mov ip, r3
+a32	ldrb r0, [r1]
+a32	sub r0, ip, r0
+a32	bx lr
+a32	sub r0, r0, #1
+a32	uxtb r1, r1
+a32	ldrb r2, [r0, #1]!
+a32	cmp r2, #0
+a32	cmpne r2, r1
+a32	bne 340 <str_chr+0x8>
+a32	cmp r2, r1
+a32	movne r0, #0
+a32	bx lr
+a32	ldr r2, [r0]
+a32	ldr r3, [r1]
+a32	str r3, [r0]
+a32	str r2, [r1]
+a32	bx lr
+a32	ldr r0, [r0]
+a32	bx lr
+a32	ldrd r0, [r0]
+a32	bx lr
+a32	sub sp, sp, #4
+a32	str r0, [sp]
+a32	ldr r0, [sp]
+a32	ubfx r0, r0, #1, #3
+a32	add sp, sp, #4
+a32	bx lr
+a32	sub sp, sp, #8
+a32	str r0, [sp, #4]
+a32	str r1, [sp]
+a32	ldrb r2, [sp]
+a32	ldr r1, [sp, #4]
+a32	ldr r0, [r1]
+a32	bic r0, r0, #4080
+a32	orr r0, r0, r2, lsl #4
+a32	str r0, [r1]
+a32	add sp, sp, #8
+a32	bx lr
+a32	sub sp, sp, #8
+a32	vmov s0, r0
+a32	str r0, [sp, #4]
+a32	ldr r0, [sp, #4]
+a32	str r0, [sp]
+a32	ldr r0, [sp]
+a32	add sp, sp, #8
+a32	bx lr
+a32	sub sp, sp, #8
+a32	str r0, [sp, #4]
+a32	ldr r0, [sp, #4]
+a32	str r0, [sp]
+a32	ldr r0, [sp]
+a32	add sp, sp, #8
+a32	bx lr
+a32	sub sp, sp, #8
+a32	str r0, [sp, #4]
+a32	mov r0, #0
+a32	str r0, [sp]
+a32	b 94 <list_sum+0x14>
+a32	ldr r0, [sp, #4]
+a32	cmp r0, #0
+a32	beq cc <list_sum+0x4c>
+a32	b a4 <list_sum+0x24>
+a32	ldr r0, [sp, #4]
+a32	ldr r1, [r0, #4]
+a32	ldr r0, [sp]
+a32	add r0, r0, r1
+a32	str r0, [sp]
+a32	b bc <list_sum+0x3c>
+a32	ldr r0, [sp, #4]
+a32	ldr r0, [r0]
+a32	str r0, [sp, #4]
+a32	b 94 <list_sum+0x14>
+a32	ldr r0, [sp]
+a32	add sp, sp, #8
+a32	bx lr
+a32	sub sp, sp, #12
+a32	str r0, [sp, #8]
+a32	mov r0, #0
+a32	str r0, [sp, #4]
+a32	b ec <list_rev+0x14>
+a32	ldr r0, [sp, #8]
+a32	cmp r0, #0
+a32	beq 128 <list_rev+0x50>
+a32	b fc <list_rev+0x24>
+a32	ldr r0, [sp, #8]
+a32	ldr r0, [r0]
+a32	str r0, [sp]
+a32	ldr r0, [sp, #4]
+a32	ldr r1, [sp, #8]
+a32	str r0, [r1]
+a32	ldr r0, [sp, #8]
+a32	str r0, [sp, #4]
+a32	ldr r0, [sp]
+a32	str r0, [sp, #8]
+a32	b ec <list_rev+0x14>
+a32	ldr r0, [sp, #4]
+a32	add sp, sp, #12
+a32	bx lr
+a32	sub sp, sp, #32
+a32	str r0, [sp, #28]
+a32	str r1, [sp, #24]
+a32	ldr r0, [sp, #28]
+a32	str r0, [sp, #4]
+a32	ldr r1, [sp, #24]
+a32	str r1, [sp, #20]
+a32	ldr r1, [sp, #20]
+a32	str r1, [sp, #8]
+a32	dmb ish
+a32	ldr r0, [r0]
+a32	str r0, [sp, #12]
+a32	b 168 <atomic_add+0x34>
+a32	ldr r1, [sp, #12]
+a32	ldr r3, [sp, #4]
+a32	ldr r0, [sp, #8]
+a32	add ip, r1, r0
+a32	ldrex r0, [r3]
+a32	cmp r0, r1
+a32	bne 190 <atomic_add+0x5c>
+a32	strex r2, ip, [r3]
+a32	cmp r2, #0
+a32	bne 178 <atomic_add+0x44>
+a32	str r0, [sp]
+a32	sub r1, r0, r1
+a32	clz r1, r1
+a32	lsr r1, r1, #5
+a32	cmp r1, #1
+a32	str r0, [sp, #12]
+a32	bne 168 <atomic_add+0x34>
+a32	b 1b0 <atomic_add+0x7c>
+a32	ldr r0, [sp]
+a32	dmb ish
+a32	str r0, [sp, #16]
+a32	add sp, sp, #32
+a32	bx lr
+a32	sub sp, sp, #32
+a32	str r0, [sp, #28]
+a32	str r1, [sp, #24]
+a32	ldr r0, [sp, #28]
+a32	str r0, [sp, #4]
+a32	ldr r1, [sp, #24]
+a32	str r1, [sp, #20]
+a32	ldr r1, [sp, #20]
+a32	str r1, [sp, #8]
+a32	dmb ish
+a32	ldr r0, [r0]
+a32	str r0, [sp, #12]
+a32	b 1f8 <atomic_sub+0x34>
+a32	ldr r1, [sp, #12]
+a32	ldr r3, [sp, #4]
+a32	ldr r0, [sp, #8]
+a32	sub ip, r1, r0
+a32	ldrex r0, [r3]
+a32	cmp r0, r1
+a32	bne 220 <atomic_sub+0x5c>
+a32	strex r2, ip, [r3]
+a32	cmp r2, #0
+a32	bne 208 <atomic_sub+0x44>
+a32	str r0, [sp]
+a32	sub r1, r0, r1
+a32	clz r1, r1
+a32	lsr r1, r1, #5
+a32	cmp r1, #1
+a32	str r0, [sp, #12]
+a32	bne 1f8 <atomic_sub+0x34>
+a32	b 240 <atomic_sub+0x7c>
+a32	ldr r0, [sp]
+a32	dmb ish
+a32	str r0, [sp, #16]
+a32	add sp, sp, #32
+a32	bx lr
+a32	sub sp, sp, #8
+a32	str r0, [sp, #4]
+a32	ldr r0, [sp, #4]
+a32	ldr r0, [r0]
+a32	dmb ish
+a32	str r0, [sp]
+a32	ldr r0, [sp]
+a32	add sp, sp, #8
+a32	bx lr
+a32	sub sp, sp, #12
+a32	str r0, [sp, #8]
+a32	str r1, [sp, #4]
+a32	ldr r1, [sp, #8]
+a32	ldr r0, [sp, #4]
+a32	str r0, [sp]
+a32	ldr r0, [sp]
+a32	dmb ish
+a32	str r0, [r1]
+a32	add sp, sp, #12
+a32	bx lr
+a32	sub sp, sp, #32
+a32	str r0, [sp, #28]
+a32	str r1, [sp, #24]
+a32	str r2, [sp, #20]
+a32	ldr r3, [sp, #28]
+a32	ldr r0, [sp, #24]
+a32	str r0, [sp]
+a32	ldr r1, [sp, #20]
+a32	str r1, [sp, #16]
+a32	ldr r1, [r0]
+a32	ldr ip, [sp, #16]
+a32	dmb ish
+a32	ldrex r0, [r3]
+a32	cmp r0, r1
+a32	bne 2ec <atomic_cas+0x48>
+a32	strex r2, ip, [r3]
+a32	cmp r2, #0
+a32	bne 2d4 <atomic_cas+0x30>
+a32	str r0, [sp, #4]
+a32	sub r0, r0, r1
+a32	clz r0, r0
+a32	lsr r0, r0, #5
+a32	str r0, [sp, #8]
+a32	dmb ish
+a32	cmp r0, #0
+a32	bne 320 <atomic_cas+0x7c>
+a32	b 310 <atomic_cas+0x6c>
+a32	ldr r0, [sp, #4]
+a32	ldr r1, [sp]
+a32	str r0, [r1]
+a32	b 320 <atomic_cas+0x7c>
+a32	ldr r0, [sp, #8]
+a32	and r0, r0, #1
+a32	strb r0, [sp, #15]
+a32	ldrb r0, [sp, #15]
+a32	and r0, r0, #1
+a32	add sp, sp, #32
+a32	bx lr
+a32	ubfx r0, r0, #1, #3
+a32	bx lr
+a32	ldr r2, [r0]
+a32	bfi r2, r1, #4, #8
+a32	str r2, [r0]
+a32	bx lr
+a32	bx lr
+a32	bx lr
+a32	cmp r0, #0
+a32	beq 44 <list_sum+0x24>
+a32	mov r2, r0
+a32	mov r0, #0
+a32	ldrd r2, [r2]
+a32	add r0, r3, r0
+a32	cmp r2, #0
+a32	bne 30 <list_sum+0x10>
+a32	bx lr
+a32	mov r0, #0
+a32	bx lr
+a32	cmp r0, #0
+a32	beq 78 <list_rev+0x2c>
+a32	mov r2, #0
+a32	mov r1, r0
+a32	ldr r0, [r0]
+a32	str r2, [r1]
+a32	cmp r0, #0
+a32	mov r2, r1
+a32	bne 58 <list_rev+0xc>
+a32	mov r0, r1
+a32	bx lr
+a32	mov r1, #0
+a32	mov r0, r1
+a32	bx lr
+a32	dmb ish
+a32	ldrex r2, [r0]
+a32	add r2, r2, r1
+a32	strex r3, r2, [r0]
+a32	cmp r3, #0
+a32	bne 88 <atomic_add+0x4>
+a32	dmb ish
+a32	bx lr
+a32	dmb ish
+a32	ldrex r2, [r0]
+a32	sub r2, r2, r1
+a32	strex r3, r2, [r0]
+a32	cmp r3, #0
+a32	bne a8 <atomic_sub+0x4>
+a32	dmb ish
+a32	bx lr
+a32	ldr r0, [r0]
+a32	dmb ish
+a32	bx lr
+a32	dmb ish
+a32	str r1, [r0]
+a32	bx lr
+a32	push {fp, lr}
+a32	mov fp, sp
+a32	ldr ip, [r1]
+a32	ldrex r14, [r0]
+a32	cmp lr, ip
+a32	bne 110 <atomic_cas+0x34>
+a32	dmb ish
+a32	strex r3, r2, [r0]
+a32	cmp r3, #0
+a32	beq 11c <atomic_cas+0x40>
+a32	ldrex r14, [r0]
+a32	cmp lr, ip
+a32	beq f8 <atomic_cas+0x1c>
+a32	clrex
+a32	mov r0, #0
+a32	b 120 <atomic_cas+0x44>
+a32	mov r0, #1
+a32	dmb ish
+a32	cmp r0, #0
+a32	streq lr, [r1]
+a32	pop {fp, pc}
+a32	ubfx r0, r0, #1, #3
+a32	bx lr
+a32	ldr r2, [r0]
+a32	bfi r2, r1, #4, #8
+a32	str r2, [r0]
+a32	bx lr
+a32	bx lr
+a32	bx lr
+a32	cmp r0, #0
+a32	beq 44 <list_sum+0x24>
+a32	mov r2, r0
+a32	mov r0, #0
+a32	ldrd r2, [r2]
+a32	add r0, r3, r0
+a32	cmp r2, #0
+a32	bne 30 <list_sum+0x10>
+a32	bx lr
+a32	mov r0, #0
+a32	bx lr
+a32	cmp r0, #0
+a32	beq 78 <list_rev+0x2c>
+a32	mov r2, #0
+a32	mov r1, r0
+a32	ldr r0, [r0]
+a32	str r2, [r1]
+a32	mov r2, r1
+a32	cmp r0, #0
+a32	bne 58 <list_rev+0xc>
+a32	mov r0, r1
+a32	bx lr
+a32	mov r1, #0
+a32	mov r0, r1
+a32	bx lr
+a32	dmb ish
+a32	ldrex r2, [r0]
+a32	add r2, r2, r1
+a32	strex r3, r2, [r0]
+a32	cmp r3, #0
+a32	bne 88 <atomic_add+0x4>
+a32	dmb ish
+a32	bx lr
+a32	dmb ish
+a32	ldrex r2, [r0]
+a32	sub r2, r2, r1
+a32	strex r3, r2, [r0]
+a32	cmp r3, #0
+a32	bne a8 <atomic_sub+0x4>
+a32	dmb ish
+a32	bx lr
+a32	ldr r0, [r0]
+a32	dmb ish
+a32	bx lr
+a32	dmb ish
+a32	str r1, [r0]
+a32	bx lr
+a32	push {fp, lr}
+a32	mov fp, sp
+a32	ldr ip, [r1]
+a32	ldrex r14, [r0]
+a32	cmp lr, ip
+a32	bne 110 <atomic_cas+0x34>
+a32	dmb ish
+a32	strex r3, r2, [r0]
+a32	cmp r3, #0
+a32	beq 11c <atomic_cas+0x40>
+a32	ldrex r14, [r0]
+a32	cmp lr, ip
+a32	beq f8 <atomic_cas+0x1c>
+a32	mov r0, #0
+a32	clrex
+a32	b 120 <atomic_cas+0x44>
+a32	mov r0, #1
+a32	cmp r0, #0
+a32	dmb ish
+a32	streq lr, [r1]
+a32	pop {fp, pc}
+a32	ubfx r0, r0, #1, #3
+a32	bx lr
+a32	ldr r2, [r0]
+a32	bfi r2, r1, #4, #8
+a32	str r2, [r0]
+a32	bx lr
+a32	bx lr
+a32	bx lr
+a32	cmp r0, #0
+a32	beq 44 <list_sum+0x24>
+a32	mov r2, r0
+a32	mov r0, #0
+a32	ldrd r2, [r2]
+a32	add r0, r3, r0
+a32	cmp r2, #0
+a32	bne 30 <list_sum+0x10>
+a32	bx lr
+a32	mov r0, #0
+a32	bx lr
+a32	cmp r0, #0
+a32	beq 78 <list_rev+0x2c>
+a32	mov r2, #0
+a32	mov r1, r0
+a32	ldr r0, [r0]
+a32	str r2, [r1]
+a32	mov r2, r1
+a32	cmp r0, #0
+a32	bne 58 <list_rev+0xc>
+a32	mov r0, r1
+a32	bx lr
+a32	mov r1, #0
+a32	mov r0, r1
+a32	bx lr
+a32	dmb ish
+a32	ldrex r2, [r0]
+a32	add r2, r2, r1
+a32	strex r3, r2, [r0]
+a32	cmp r3, #0
+a32	bne 88 <atomic_add+0x4>
+a32	dmb ish
+a32	bx lr
+a32	dmb ish
+a32	ldrex r2, [r0]
+a32	sub r2, r2, r1
+a32	strex r3, r2, [r0]
+a32	cmp r3, #0
+a32	bne a8 <atomic_sub+0x4>
+a32	dmb ish
+a32	bx lr
+a32	ldr r0, [r0]
+a32	dmb ish
+a32	bx lr
+a32	dmb ish
+a32	str r1, [r0]
+a32	bx lr
+a32	push {fp, lr}
+a32	mov fp, sp
+a32	ldr ip, [r1]
+a32	ldrex r14, [r0]
+a32	cmp lr, ip
+a32	bne 110 <atomic_cas+0x34>
+a32	dmb ish
+a32	strex r3, r2, [r0]
+a32	cmp r3, #0
+a32	beq 128 <atomic_cas+0x4c>
+a32	ldrex r14, [r0]
+a32	cmp lr, ip
+a32	beq f8 <atomic_cas+0x1c>
+a32	mov r0, #0
+a32	clrex
+a32	cmp r0, #0
+a32	dmb ish
+a32	streq lr, [r1]
+a32	pop {fp, pc}
+a32	mov r0, #1
+a32	cmp r0, #0
+a32	dmb ish
+a32	streq lr, [r1]
+a32	pop {fp, pc}
+a32	ubfx r0, r0, #1, #3
+a32	bx lr
+a32	ldr r2, [r0]
+a32	bfi r2, r1, #4, #8
+a32	str r2, [r0]
+a32	bx lr
+a32	bx lr
+a32	bx lr
+a32	cmp r0, #0
+a32	beq 44 <list_sum+0x24>
+a32	mov r2, r0
+a32	mov r0, #0
+a32	ldrd r2, [r2]
+a32	add r0, r3, r0
+a32	cmp r2, #0
+a32	bne 30 <list_sum+0x10>
+a32	bx lr
+a32	mov r0, #0
+a32	bx lr
+a32	cmp r0, #0
+a32	beq 74 <list_rev+0x28>
+a32	mov r2, #0
+a32	mov r1, r0
+a32	ldr r0, [r0]
+a32	str r2, [r1]
+a32	mov r2, r1
+a32	cmp r0, #0
+a32	bne 58 <list_rev+0xc>
+a32	b 78 <list_rev+0x2c>
+a32	mov r1, #0
+a32	mov r0, r1
+a32	bx lr
+a32	dmb ish
+a32	ldrex r2, [r0]
+a32	add r2, r2, r1
+a32	strex r3, r2, [r0]
+a32	cmp r3, #0
+a32	bne 84 <atomic_add+0x4>
+a32	dmb ish
+a32	bx lr
+a32	dmb ish
+a32	ldrex r2, [r0]
+a32	sub r2, r2, r1
+a32	strex r3, r2, [r0]
+a32	cmp r3, #0
+a32	bne a4 <atomic_sub+0x4>
+a32	dmb ish
+a32	bx lr
+a32	ldr r0, [r0]
+a32	dmb ish
+a32	bx lr
+a32	dmb ish
+a32	str r1, [r0]
+a32	bx lr
+a32	push {fp, lr}
+a32	mov fp, sp
+a32	ldr ip, [r1]
+a32	ldrex r14, [r0]
+a32	cmp lr, ip
+a32	bne 10c <atomic_cas+0x34>
+a32	dmb ish
+a32	strex r3, r2, [r0]
+a32	cmp r3, #0
+a32	beq 118 <atomic_cas+0x40>
+a32	ldrex r14, [r0]
+a32	cmp lr, ip
+a32	beq f4 <atomic_cas+0x1c>
+a32	mov r0, #0
+a32	clrex
+a32	b 11c <atomic_cas+0x44>
+a32	mov r0, #1
+a32	cmp r0, #0
+a32	dmb ish
+a32	streq lr, [r1]
+a32	pop {fp, pc}
+a32	sub sp, sp, #20
+a32	str r0, [sp, #16]
+a32	str r1, [sp, #12]
+a32	str r2, [sp, #8]
+a32	str r3, [sp, #4]
+a32	mov r0, #0
+a32	str r0, [sp]
+a32	b 20 <vadd4+0x20>
+a32	ldr r0, [sp]
+a32	ldr r1, [sp, #4]
+a32	cmp r0, r1
+a32	bge 68 <vadd4+0x68>
+a32	b 34 <vadd4+0x34>
+a32	ldr r0, [sp, #12]
+a32	ldr r2, [sp]
+a32	ldr r0, [r0, r2, lsl #2]
+a32	ldr r1, [sp, #8]
+a32	ldr r1, [r1, r2, lsl #2]
+a32	add r0, r0, r1
+a32	ldr r1, [sp, #16]
+a32	str r0, [r1, r2, lsl #2]
+a32	b 58 <vadd4+0x58>
+a32	ldr r0, [sp]
+a32	add r0, r0, #1
+a32	str r0, [sp]
+a32	b 20 <vadd4+0x20>
+a32	add sp, sp, #20
+a32	bx lr
+a32	sub sp, sp, #20
+a32	str r0, [sp, #16]
+a32	str r1, [sp, #12]
+a32	str r2, [sp, #8]
+a32	str r3, [sp, #4]
+a32	mov r0, #0
+a32	str r0, [sp]
+a32	b 90 <vmul4+0x20>
+a32	ldr r0, [sp]
+a32	ldr r1, [sp, #4]
+a32	cmp r0, r1
+a32	bge e4 <vmul4+0x74>
+a32	b a4 <vmul4+0x34>
+a32	ldr r0, [sp, #12]
+a32	ldr r1, [sp]
+a32	add r0, r0, r1, lsl #2
+a32	vldr s0, [r0]
+a32	ldr r0, [sp, #8]
+a32	add r0, r0, r1, lsl #2
+a32	vldr s2, [r0]
+a32	vmul.f32 s0, s0, s2
+a32	ldr r0, [sp, #16]
+a32	add r0, r0, r1, lsl #2
+a32	vstr s0, [r0]
+a32	b d4 <vmul4+0x64>
+a32	ldr r0, [sp]
+a32	add r0, r0, #1
+a32	str r0, [sp]
+a32	b 90 <vmul4+0x20>
+a32	add sp, sp, #20
+a32	bx lr
+a32	sub sp, sp, #20
+a32	str r0, [sp, #16]
+a32	str r1, [sp, #12]
+a32	str r2, [sp, #8]
+a32	mov r0, #0
+a32	str r0, [sp, #4]
+a32	str r0, [sp]
+a32	b 10c <dot4+0x20>
+a32	ldr r0, [sp]
+a32	ldr r1, [sp, #8]
+a32	cmp r0, r1
+a32	bge 154 <dot4+0x68>
+a32	b 120 <dot4+0x34>
+a32	ldr r0, [sp, #16]
+a32	ldr r2, [sp]
+a32	ldr r0, [r0, r2, lsl #2]
+a32	ldr r1, [sp, #12]
+a32	ldr r1, [r1, r2, lsl #2]
+a32	ldr r2, [sp, #4]
+a32	mla r0, r0, r1, r2
+a32	str r0, [sp, #4]
+a32	b 144 <dot4+0x58>
+a32	ldr r0, [sp]
+a32	add r0, r0, #1
+a32	str r0, [sp]
+a32	b 10c <dot4+0x20>
+a32	ldr r0, [sp, #4]
+a32	add sp, sp, #20
+a32	bx lr
+a32	sub sp, sp, #16
+a32	str r0, [sp, #12]
+a32	str r1, [sp, #8]
+a32	str r2, [sp, #4]
+a32	mov r0, #0
+a32	str r0, [sp]
+a32	b 17c <xor_buf+0x1c>
+a32	ldr r0, [sp]
+a32	ldr r1, [sp, #4]
+a32	cmp r0, r1
+a32	bge 1c0 <xor_buf+0x60>
+a32	b 190 <xor_buf+0x30>
+a32	ldr r0, [sp, #8]
+a32	ldr r2, [sp]
+a32	ldrb r3, [r0, r2]
+a32	ldr r1, [sp, #12]
+a32	ldrb r0, [r1, r2]
+a32	eor r0, r0, r3
+a32	strb r0, [r1, r2]
+a32	b 1b0 <xor_buf+0x50>
+a32	ldr r0, [sp]
+a32	add r0, r0, #1
+a32	str r0, [sp]
+a32	b 17c <xor_buf+0x1c>
+a32	add sp, sp, #16
+a32	bx lr
+a32	sub sp, sp, #12
+a32	str r0, [sp, #8]
+a32	str r1, [sp, #4]
+a32	str r2, [sp]
+a32	ldr r0, [sp, #4]
+a32	ldr r0, [r0]
+a32	ldr r1, [sp]
+a32	ldr r1, [r1]
+a32	add r0, r0, r1
+a32	ldr r1, [sp, #8]
+a32	str r0, [r1]
+a32	ldr r0, [sp, #4]
+a32	ldr r0, [r0, #4]
+a32	ldr r1, [sp]
+a32	ldr r1, [r1, #4]
+a32	add r0, r0, r1
+a32	ldr r1, [sp, #8]
+a32	str r0, [r1, #4]
+a32	ldr r0, [sp, #4]
+a32	ldr r0, [r0, #8]
+a32	ldr r1, [sp]
+a32	ldr r1, [r1, #8]
+a32	add r0, r0, r1
+a32	ldr r1, [sp, #8]
+a32	str r0, [r1, #8]
+a32	ldr r0, [sp, #4]
+a32	ldr r0, [r0, #12]
+a32	ldr r1, [sp]
+a32	ldr r1, [r1, #12]
+a32	add r0, r0, r1
+a32	ldr r1, [sp, #8]
+a32	str r0, [r1, #12]
+a32	ldr r0, [sp, #4]
+a32	ldr r0, [r0, #16]
+a32	ldr r1, [sp]
+a32	ldr r1, [r1, #16]
+a32	add r0, r0, r1
+a32	ldr r1, [sp, #8]
+a32	str r0, [r1, #16]
+a32	ldr r0, [sp, #4]
+a32	ldr r0, [r0, #20]
+a32	ldr r1, [sp]
+a32	ldr r1, [r1, #20]
+a32	add r0, r0, r1
+a32	ldr r1, [sp, #8]
+a32	str r0, [r1, #20]
+a32	ldr r0, [sp, #4]
+a32	ldr r0, [r0, #24]
+a32	ldr r1, [sp]
+a32	ldr r1, [r1, #24]
+a32	add r0, r0, r1
+a32	ldr r1, [sp, #8]
+a32	str r0, [r1, #24]
+a32	ldr r0, [sp, #4]
+a32	ldr r0, [r0, #28]
+a32	ldr r1, [sp]
+a32	ldr r1, [r1, #28]
+a32	add r0, r0, r1
+a32	ldr r1, [sp, #8]
+a32	str r0, [r1, #28]
+a32	add sp, sp, #12
+a32	bx lr
+a32	sub sp, sp, #16
+a32	str r0, [sp, #12]
+a32	str r1, [sp, #8]
+a32	strh r2, [sp, #6]
+a32	mov r0, #0
+a32	str r0, [sp]
+a32	b 2dc <scale+0x1c>
+a32	ldr r0, [sp]
+a32	ldr r1, [sp, #8]
+a32	cmp r0, r1
+a32	bge 320 <scale+0x60>
+a32	b 2f0 <scale+0x30>
+a32	ldr r0, [sp, #12]
+a32	ldr r1, [sp]
+a32	add r1, r0, r1, lsl #1
+a32	ldrh r0, [r1]
+a32	ldrh r2, [sp, #6]
+a32	mul r0, r0, r2
+a32	strh r0, [r1]
+a32	b 310 <scale+0x50>
+a32	ldr r0, [sp]
+a32	add r0, r0, #1
+a32	str r0, [sp]
+a32	b 2dc <scale+0x1c>
+a32	add sp, sp, #16
+a32	bx lr
+a32	sub sp, sp, #28
+a32	str r0, [sp, #24]
+a32	str r1, [sp, #20]
+a32	str r2, [sp, #16]
+a32	mov r0, #0
+a32	str r0, [sp, #12]
+a32	str r0, [sp, #8]
+a32	b 348 <sad+0x20>
+a32	ldr r0, [sp, #8]
+a32	ldr r1, [sp, #16]
+a32	cmp r0, r1
+a32	bge 3c8 <sad+0xa0>
+a32	b 35c <sad+0x34>
+a32	ldr r0, [sp, #24]
+a32	ldr r2, [sp, #8]
+a32	ldrb r0, [r0, r2]
+a32	ldr r1, [sp, #20]
+a32	ldrb r1, [r1, r2]
+a32	sub r0, r0, r1
+a32	str r0, [sp, #4]
+a32	ldr r0, [sp, #4]
+a32	cmn r0, #1
+a32	bgt 398 <sad+0x70>
+a32	b 388 <sad+0x60>
+a32	ldr r0, [sp, #4]
+a32	rsb r0, r0, #0
+a32	str r0, [sp]
+a32	b 3a4 <sad+0x7c>
+a32	ldr r0, [sp, #4]
+a32	str r0, [sp]
+a32	b 3a4 <sad+0x7c>
+a32	ldr r1, [sp]
+a32	ldr r0, [sp, #12]
+a32	add r0, r0, r1
+a32	str r0, [sp, #12]
+a32	b 3b8 <sad+0x90>
+a32	ldr r0, [sp, #8]
+a32	add r0, r0, #1
+a32	str r0, [sp, #8]
+a32	b 348 <sad+0x20>
+a32	ldr r0, [sp, #12]
+a32	add sp, sp, #28
+a32	bx lr
+a32	cmp r3, #1
+a32	bxlt lr
+a32	push {fp, lr}
+a32	mov fp, sp
+a32	ldr ip, [r1], #4
+a32	ldr lr, [r2], #4
+a32	add ip, lr, ip
+a32	str ip, [r0], #4
+a32	subs r3, r3, #1
+a32	bne 10 <vadd4+0x10>
+a32	pop {fp, lr}
+a32	bx lr
+a32	cmp r3, #1
+a32	bxlt lr
+a32	vldmia r2!, {s0}
+a32	vldmia r1!, {s2}
+a32	vmul.f32 s0, s2, s0
+a32	vstmia r0!, {s0}
+a32	subs r3, r3, #1
+a32	bne 38 <vmul4+0x8>
+a32	bx lr
+a32	cmp r2, #1
+a32	movlt r0, #0
+a32	bxlt lr
+a32	push {fp, lr}
+a32	mov fp, sp
+a32	mov lr, r0
+a32	mov r0, #0
+a32	ldr ip, [lr], #4
+a32	ldr r3, [r1], #4
+a32	mla r0, r3, ip, r0
+a32	subs r2, r2, #1
+a32	bne 70 <dot4+0x1c>
+a32	pop {fp, pc}
+a32	cmp r2, #1
+a32	bxlt lr
+a32	ldrb ip, [r1], #1
+a32	ldrb r3, [r0]
+a32	eor r3, r3, ip
+a32	strb r3, [r0], #1
+a32	subs r2, r2, #1
+a32	bne 90 <xor_buf+0x8>
+a32	bx lr
+a32	ldr ip, [r1]
+a32	ldr r3, [r2]
+a32	add r3, r3, ip
+a32	str r3, [r0]
+a32	ldr ip, [r1, #4]
+a32	ldr r3, [r2, #4]
+a32	add r3, r3, ip
+a32	str r3, [r0, #4]
+a32	ldr ip, [r1, #8]
+a32	ldr r3, [r2, #8]
+a32	add r3, r3, ip
+a32	str r3, [r0, #8]
+a32	ldr ip, [r1, #12]
+a32	ldr r3, [r2, #12]
+a32	add r3, r3, ip
+a32	str r3, [r0, #12]
+a32	ldr ip, [r1, #16]
+a32	ldr r3, [r2, #16]
+a32	add r3, r3, ip
+a32	str r3, [r0, #16]
+a32	ldr ip, [r1, #20]
+a32	ldr r3, [r2, #20]
+a32	add r3, r3, ip
+a32	str r3, [r0, #20]
+a32	ldr ip, [r1, #24]
+a32	ldr r3, [r2, #24]
+a32	add r3, r3, ip
+a32	str r3, [r0, #24]
+a32	ldr r1, [r1, #28]
+a32	ldr r2, [r2, #28]
+a32	add r1, r2, r1
+a32	str r1, [r0, #28]
+a32	bx lr
+a32	cmp r1, #1
+a32	bxlt lr
+a32	ldrh r3, [r0]
+a32	mul r3, r3, r2
+a32	strh r3, [r0], #2
+a32	subs r1, r1, #1
+a32	bne 138 <scale+0x8>
+a32	bx lr
+a32	cmp r2, #1
+a32	movlt r0, #0
+a32	bxlt lr
+a32	push {fp, lr}
+a32	mov fp, sp
+a32	mov ip, r0
+a32	mov r0, #0
+a32	ldrb lr, [r1], #1
+a32	ldrb r3, [ip], #1
+a32	subs r3, r3, lr
+a32	rsbmi r3, r3, #0
+a32	add r0, r3, r0
+a32	subs r2, r2, #1
+a32	bne 16c <sad+0x1c>
+a32	pop {fp, pc}
+a32	cmp r3, #1
+a32	bxlt lr
+a32	push {r4, r5, r6, sl, fp, lr}
+a32	add fp, sp, #16
+a32	mov ip, #0
+a32	cmp r3, #3
+a32	bls 50 <vadd4+0x50>
+a32	bic ip, r3, #-2147483645
+a32	mov r4, r0
+a32	mov r5, r2
+a32	mov r6, r1
+a32	mov lr, ip
+a32	vld1.32 {d16-d17}, [r6]!
+a32	subs lr, lr, #4
+a32	vld1.32 {d18-d19}, [r5]!
+a32	vadd.i32 q8, q9, q8
+a32	vst1.32 {d16-d17}, [r4]!
+a32	bne 30 <vadd4+0x30>
+a32	cmp ip, r3
+a32	beq 78 <vadd4+0x78>
+a32	add r1, r1, ip, lsl #2
+a32	add r2, r2, ip, lsl #2
+a32	add r0, r0, ip, lsl #2
+a32	sub r3, r3, ip
+a32	ldr r6, [r1], #4
+a32	subs r3, r3, #1
+a32	ldr r5, [r2], #4
+a32	add r6, r5, r6
+a32	str r6, [r0], #4
+a32	bne 60 <vadd4+0x60>
+a32	pop {r4, r5, r6, sl, fp, lr}
+a32	bx lr
+a32	cmp r3, #1
+a32	bxlt lr
+a32	vldmia r2!, {s0}
+a32	subs r3, r3, #1
+a32	vldmia r1!, {s2}
+a32	vmul.f32 s0, s2, s0
+a32	vstmia r0!, {s0}
+a32	bne 88 <vmul4+0x8>
+a32	bx lr
+a32	cmp r2, #1
+a32	movlt r0, #0
+a32	bxlt lr
+a32	push {r4, sl, fp, lr}
+a32	add fp, sp, #8
+a32	mov ip, #0
+a32	cmp r2, #3
+a32	mov r3, #0
+a32	bls 108 <dot4+0x64>
+a32	bic ip, r2, #-2147483645
+a32	vmov.i32 q8, #0
+a32	mov r3, r1
+a32	mov r4, r0
+a32	mov lr, ip
+a32	vld1.32 {d18-d19}, [r4]!
+a32	subs lr, lr, #4
+a32	vld1.32 {d20-d21}, [r3]!
+a32	vmla.i32 q8, q10, q9
+a32	bne dc <dot4+0x38>
+a32	vadd.i32 d16, d16, d17
+a32	cmp ip, r2
+a32	vmov.32 r3, d16[1]
+a32	vmov.32 r4, d16[0]
+a32	add r3, r4, r3
+a32	beq 128 <dot4+0x84>
+a32	add r0, r0, ip, lsl #2
+a32	add r1, r1, ip, lsl #2
+a32	sub r2, r2, ip
+a32	ldr ip, [r0], #4
+a32	subs r2, r2, #1
+a32	ldr r4, [r1], #4
+a32	mla r3, r4, ip, r3
+a32	bne 114 <dot4+0x70>
+a32	pop {r4, sl, fp, lr}
+a32	mov r0, r3
+a32	bx lr
+a32	cmp r2, #1
+a32	bxlt lr
+a32	push {r4, sl, fp, lr}
+a32	add fp, sp, #8
+a32	mov ip, #0
+a32	cmp r2, #15
+a32	bls 194 <xor_buf+0x60>
+a32	add r3, r1, r2
+a32	cmp r3, r0
+a32	addhi r3, r0, r2
+a32	cmphi r3, r1
+a32	bhi 194 <xor_buf+0x60>
+a32	bic ip, r2, #-2147483633
+a32	mov r3, r0
+a32	mov r4, r1
+a32	mov lr, ip
+a32	vld1.8 {d16-d17}, [r4]!
+a32	subs lr, lr, #16
+a32	vld1.8 {d18-d19}, [r3]
+a32	veor q8, q9, q8
+a32	vst1.8 {d16-d17}, [r3]!
+a32	bne 174 <xor_buf+0x40>
+a32	cmp ip, r2
+a32	beq 1b8 <xor_buf+0x84>
+a32	add r1, r1, ip
+a32	add r0, r0, ip
+a32	sub r2, r2, ip
+a32	ldrb r3, [r1], #1
+a32	subs r2, r2, #1
+a32	ldrb r4, [r0]
+a32	eor r3, r4, r3
+a32	strb r3, [r0], #1
+a32	bne 1a0 <xor_buf+0x6c>
+a32	pop {r4, sl, fp, lr}
+a32	bx lr
+a32	ldr ip, [r1]
+a32	ldr r3, [r2]
+a32	add r3, r3, ip
+a32	str r3, [r0]
+a32	ldr ip, [r1, #4]
+a32	ldr r3, [r2, #4]
+a32	add r3, r3, ip
+a32	str r3, [r0, #4]
+a32	ldr ip, [r1, #8]
+a32	ldr r3, [r2, #8]
+a32	add r3, r3, ip
+a32	str r3, [r0, #8]
+a32	ldr ip, [r1, #12]
+a32	ldr r3, [r2, #12]
+a32	add r3, r3, ip
+a32	str r3, [r0, #12]
+a32	ldr ip, [r1, #16]
+a32	ldr r3, [r2, #16]
+a32	add r3, r3, ip
+a32	str r3, [r0, #16]
+a32	ldr ip, [r1, #20]
+a32	ldr r3, [r2, #20]
+a32	add r3, r3, ip
+a32	str r3, [r0, #20]
+a32	ldr ip, [r1, #24]
+a32	ldr r3, [r2, #24]
+a32	add r3, r3, ip
+a32	str r3, [r0, #24]
+a32	ldr r1, [r1, #28]
+a32	ldr r2, [r2, #28]
+a32	add r1, r2, r1
+a32	str r1, [r0, #28]
+a32	bx lr
+a32	cmp r1, #1
+a32	bxlt lr
+a32	push {fp, lr}
+a32	mov fp, sp
+a32	mov ip, #0
+a32	cmp r1, #7
+a32	bls 28c <scale+0x48>
+a32	bic ip, r1, #-2147483641
+a32	vdup.16 q8, r2
+a32	mov r3, r0
+a32	mov lr, ip
+a32	vld1.16 {d18-d19}, [r3]
+a32	subs lr, lr, #8
+a32	vmul.i16 q9, q9, q8
+a32	vst1.16 {d18-d19}, [r3]!
+a32	bne 270 <scale+0x2c>
+a32	cmp ip, r1
+a32	beq 2a8 <scale+0x64>
+a32	add r0, r0, ip, lsl #1
+a32	sub r1, r1, ip
+a32	ldrh r3, [r0]
+a32	subs r1, r1, #1
+a32	mul r3, r3, r2
+a32	strh r3, [r0], #2
+a32	bne 294 <scale+0x50>
+a32	pop {fp, lr}
+a32	bx lr
+a32	cmp r2, #1
+a32	movlt r0, #0
+a32	bxlt lr
+a32	push {r4, r5, r6, r7, fp, lr}
+a32	add fp, sp, #16
+a32	sub sp, sp, #8
+a32	mov r3, #0
+a32	cmp r2, #3
+a32	mov ip, #0
+a32	bls 340 <sad+0x90>
+a32	bic ip, r2, #-2147483645
+a32	vmov.i32 q8, #0
+a32	add lr, sp, #4
+a32	mov r3, sp
+a32	mov r4, ip
+a32	mov r5, r1
+a32	mov r6, r0
+a32	ldr r7, [r5], #4
+a32	subs r4, r4, #4
+a32	str r7, [sp, #4]
+a32	ldr r7, [r6], #4
+a32	vld1.32 {d18[0]}, [lr :32]
+a32	vmovl.u8 q10, d18
+a32	str r7, [sp]
+a32	vld1.32 {d19[0]}, [r3 :32]
+a32	vmovl.u16 q10, d20
+a32	vmovl.u8 q9, d19
+a32	vmovl.u16 q9, d18
+a32	vaba.u32 q8, q9, q10
+a32	bne 2f4 <sad+0x44>
+a32	vadd.i32 d16, d16, d17
+a32	cmp ip, r2
+a32	vmov.32 r3, d16[1]
+a32	vmov.32 r7, d16[0]
+a32	add r3, r7, r3
+a32	beq 368 <sad+0xb8>
+a32	add r0, r0, ip
+a32	add r1, r1, ip
+a32	sub r2, r2, ip
+a32	ldrb r7, [r1], #1
+a32	ldrb r6, [r0], #1
+a32	subs r6, r6, r7
+a32	rsbmi r6, r6, #0
+a32	subs r2, r2, #1
+a32	add r3, r6, r3
+a32	bne 34c <sad+0x9c>
+a32	sub sp, fp, #16
+a32	pop {r4, r5, r6, r7, fp, lr}
+a32	mov r0, r3
+a32	bx lr
+a32	cmp r3, #1
+a32	bxlt lr
+a32	push {r4, r5, r6, sl, fp, lr}
+a32	add fp, sp, #16
+a32	mov ip, #0
+a32	cmp r3, #3
+a32	bls 50 <vadd4+0x50>
+a32	bic ip, r3, #-2147483645
+a32	mov r4, r0
+a32	mov r5, r2
+a32	mov r6, r1
+a32	mov lr, ip
+a32	vld1.32 {d16-d17}, [r6]!
+a32	subs lr, lr, #4
+a32	vld1.32 {d18-d19}, [r5]!
+a32	vadd.i32 q8, q9, q8
+a32	vst1.32 {d16-d17}, [r4]!
+a32	bne 30 <vadd4+0x30>
+a32	cmp ip, r3
+a32	beq 78 <vadd4+0x78>
+a32	add r1, r1, ip, lsl #2
+a32	add r2, r2, ip, lsl #2
+a32	add r0, r0, ip, lsl #2
+a32	sub r3, r3, ip
+a32	ldr r6, [r1], #4
+a32	subs r3, r3, #1
+a32	ldr r5, [r2], #4
+a32	add r6, r5, r6
+a32	str r6, [r0], #4
+a32	bne 60 <vadd4+0x60>
+a32	pop {r4, r5, r6, sl, fp, lr}
+a32	bx lr
+a32	cmp r3, #1
+a32	bxlt lr
+a32	vldmia r2!, {s0}
+a32	subs r3, r3, #1
+a32	vldmia r1!, {s2}
+a32	vmul.f32 s0, s2, s0
+a32	vstmia r0!, {s0}
+a32	bne 88 <vmul4+0x8>
+a32	bx lr
+a32	cmp r2, #1
+a32	movlt r0, #0
+a32	bxlt lr
+a32	push {r4, sl, fp, lr}
+a32	add fp, sp, #8
+a32	mov ip, #0
+a32	cmp r2, #3
+a32	mov r3, #0
+a32	bls 108 <dot4+0x64>
+a32	bic ip, r2, #-2147483645
+a32	vmov.i32 q8, #0
+a32	mov r3, r1
+a32	mov r4, r0
+a32	mov lr, ip
+a32	vld1.32 {d18-d19}, [r4]!
+a32	subs lr, lr, #4
+a32	vld1.32 {d20-d21}, [r3]!
+a32	vmla.i32 q8, q10, q9
+a32	bne dc <dot4+0x38>
+a32	vadd.i32 d16, d16, d17
+a32	cmp ip, r2
+a32	vmov.32 r3, d16[1]
+a32	vmov.32 r4, d16[0]
+a32	add r3, r4, r3
+a32	beq 128 <dot4+0x84>
+a32	add r0, r0, ip, lsl #2
+a32	add r1, r1, ip, lsl #2
+a32	sub r2, r2, ip
+a32	ldr ip, [r0], #4
+a32	subs r2, r2, #1
+a32	ldr r4, [r1], #4
+a32	mla r3, r4, ip, r3
+a32	bne 114 <dot4+0x70>
+a32	pop {r4, sl, fp, lr}
+a32	mov r0, r3
+a32	bx lr
+a32	cmp r2, #1
+a32	bxlt lr
+a32	push {r4, sl, fp, lr}
+a32	add fp, sp, #8
+a32	mov ip, #0
+a32	cmp r2, #15
+a32	bls 194 <xor_buf+0x60>
+a32	add r3, r1, r2
+a32	cmp r3, r0
+a32	addhi r3, r0, r2
+a32	cmphi r3, r1
+a32	bhi 194 <xor_buf+0x60>
+a32	bic ip, r2, #-2147483633
+a32	mov r3, r0
+a32	mov r4, r1
+a32	mov lr, ip
+a32	vld1.8 {d16-d17}, [r4]!
+a32	subs lr, lr, #16
+a32	vld1.8 {d18-d19}, [r3]
+a32	veor q8, q9, q8
+a32	vst1.8 {d16-d17}, [r3]!
+a32	bne 174 <xor_buf+0x40>
+a32	cmp ip, r2
+a32	beq 1b8 <xor_buf+0x84>
+a32	add r1, r1, ip
+a32	add r0, r0, ip
+a32	sub r2, r2, ip
+a32	ldrb r3, [r1], #1
+a32	subs r2, r2, #1
+a32	ldrb r4, [r0]
+a32	eor r3, r4, r3
+a32	strb r3, [r0], #1
+a32	bne 1a0 <xor_buf+0x6c>
+a32	pop {r4, sl, fp, lr}
+a32	bx lr
+a32	ldr ip, [r1]
+a32	ldr r3, [r2]
+a32	add r3, r3, ip
+a32	str r3, [r0]
+a32	ldr ip, [r1, #4]
+a32	ldr r3, [r2, #4]
+a32	add r3, r3, ip
+a32	str r3, [r0, #4]
+a32	ldr ip, [r1, #8]
+a32	ldr r3, [r2, #8]
+a32	add r3, r3, ip
+a32	str r3, [r0, #8]
+a32	ldr ip, [r1, #12]
+a32	ldr r3, [r2, #12]
+a32	add r3, r3, ip
+a32	str r3, [r0, #12]
+a32	ldr ip, [r1, #16]
+a32	ldr r3, [r2, #16]
+a32	add r3, r3, ip
+a32	str r3, [r0, #16]
+a32	ldr ip, [r1, #20]
+a32	ldr r3, [r2, #20]
+a32	add r3, r3, ip
+a32	str r3, [r0, #20]
+a32	ldr ip, [r1, #24]
+a32	ldr r3, [r2, #24]
+a32	add r3, r3, ip
+a32	str r3, [r0, #24]
+a32	ldr r1, [r1, #28]
+a32	ldr r2, [r2, #28]
+a32	add r1, r2, r1
+a32	str r1, [r0, #28]
+a32	bx lr
+a32	cmp r1, #1
+a32	bxlt lr
+a32	push {fp, lr}
+a32	mov fp, sp
+a32	mov ip, #0
+a32	cmp r1, #7
+a32	bls 28c <scale+0x48>
+a32	bic ip, r1, #-2147483641
+a32	vdup.16 q8, r2
+a32	mov r3, r0
+a32	mov lr, ip
+a32	vld1.16 {d18-d19}, [r3]
+a32	subs lr, lr, #8
+a32	vmul.i16 q9, q9, q8
+a32	vst1.16 {d18-d19}, [r3]!
+a32	bne 270 <scale+0x2c>
+a32	cmp ip, r1
+a32	beq 2a8 <scale+0x64>
+a32	add r0, r0, ip, lsl #1
+a32	sub r1, r1, ip
+a32	ldrh r3, [r0]
+a32	subs r1, r1, #1
+a32	mul r3, r3, r2
+a32	strh r3, [r0], #2
+a32	bne 294 <scale+0x50>
+a32	pop {fp, lr}
+a32	bx lr
+a32	cmp r2, #1
+a32	movlt r0, #0
+a32	bxlt lr
+a32	push {r4, r5, r6, r7, fp, lr}
+a32	add fp, sp, #16
+a32	sub sp, sp, #8
+a32	mov r3, #0
+a32	cmp r2, #3
+a32	mov ip, #0
+a32	bls 340 <sad+0x90>
+a32	bic ip, r2, #-2147483645
+a32	vmov.i32 q8, #0
+a32	add lr, sp, #4
+a32	mov r3, sp
+a32	mov r4, ip
+a32	mov r5, r1
+a32	mov r6, r0
+a32	ldr r7, [r5], #4
+a32	subs r4, r4, #4
+a32	str r7, [sp, #4]
+a32	ldr r7, [r6], #4
+a32	vld1.32 {d18[0]}, [lr :32]
+a32	vmovl.u8 q10, d18
+a32	str r7, [sp]
+a32	vld1.32 {d19[0]}, [r3 :32]
+a32	vmovl.u16 q10, d20
+a32	vmovl.u8 q9, d19
+a32	vmovl.u16 q9, d18
+a32	vaba.u32 q8, q9, q10
+a32	bne 2f4 <sad+0x44>
+a32	vadd.i32 d16, d16, d17
+a32	cmp ip, r2
+a32	vmov.32 r3, d16[1]
+a32	vmov.32 r7, d16[0]
+a32	add r3, r7, r3
+a32	beq 368 <sad+0xb8>
+a32	add r0, r0, ip
+a32	add r1, r1, ip
+a32	sub r2, r2, ip
+a32	ldrb r7, [r1], #1
+a32	ldrb r6, [r0], #1
+a32	subs r6, r6, r7
+a32	rsbmi r6, r6, #0
+a32	subs r2, r2, #1
+a32	add r3, r6, r3
+a32	bne 34c <sad+0x9c>
+a32	sub sp, fp, #16
+a32	pop {r4, r5, r6, r7, fp, lr}
+a32	mov r0, r3
+a32	bx lr
+a32	cmp r3, #1
+a32	bxlt lr
+a32	push {fp, lr}
+a32	mov fp, sp
+a32	ldr ip, [r1], #4
+a32	subs r3, r3, #1
+a32	ldr lr, [r2], #4
+a32	add ip, lr, ip
+a32	str ip, [r0], #4
+a32	bne 10 <vadd4+0x10>
+a32	pop {fp, lr}
+a32	bx lr
+a32	cmp r3, #1
+a32	bxlt lr
+a32	vldmia r2!, {s0}
+a32	subs r3, r3, #1
+a32	vldmia r1!, {s2}
+a32	vmul.f32 s0, s2, s0
+a32	vstmia r0!, {s0}
+a32	bne 38 <vmul4+0x8>
+a32	bx lr
+a32	cmp r2, #1
+a32	movlt r0, #0
+a32	bxlt lr
+a32	push {fp, lr}
+a32	mov fp, sp
+a32	mov lr, r0
+a32	mov r0, #0
+a32	ldr ip, [lr], #4
+a32	subs r2, r2, #1
+a32	ldr r3, [r1], #4
+a32	mla r0, r3, ip, r0
+a32	bne 70 <dot4+0x1c>
+a32	pop {fp, pc}
+a32	cmp r2, #1
+a32	bxlt lr
+a32	ldrb ip, [r1], #1
+a32	subs r2, r2, #1
+a32	ldrb r3, [r0]
+a32	eor r3, r3, ip
+a32	strb r3, [r0], #1
+a32	bne 90 <xor_buf+0x8>
+a32	bx lr
+a32	ldr ip, [r1]
+a32	ldr r3, [r2]
+a32	add r3, r3, ip
+a32	str r3, [r0]
+a32	ldr ip, [r1, #4]
+a32	ldr r3, [r2, #4]
+a32	add r3, r3, ip
+a32	str r3, [r0, #4]
+a32	ldr ip, [r1, #8]
+a32	ldr r3, [r2, #8]
+a32	add r3, r3, ip
+a32	str r3, [r0, #8]
+a32	ldr ip, [r1, #12]
+a32	ldr r3, [r2, #12]
+a32	add r3, r3, ip
+a32	str r3, [r0, #12]
+a32	ldr ip, [r1, #16]
+a32	ldr r3, [r2, #16]
+a32	add r3, r3, ip
+a32	str r3, [r0, #16]
+a32	ldr ip, [r1, #20]
+a32	ldr r3, [r2, #20]
+a32	add r3, r3, ip
+a32	str r3, [r0, #20]
+a32	ldr ip, [r1, #24]
+a32	ldr r3, [r2, #24]
+a32	add r3, r3, ip
+a32	str r3, [r0, #24]
+a32	ldr r1, [r1, #28]
+a32	ldr r2, [r2, #28]
+a32	add r1, r2, r1
+a32	str r1, [r0, #28]
+a32	bx lr
+a32	cmp r1, #1
+a32	bxlt lr
+a32	ldrh r3, [r0]
+a32	subs r1, r1, #1
+a32	mul r3, r3, r2
+a32	strh r3, [r0], #2
+a32	bne 138 <scale+0x8>
+a32	bx lr
+a32	cmp r2, #1
+a32	movlt r0, #0
+a32	bxlt lr
+a32	push {fp, lr}
+a32	mov fp, sp
+a32	mov ip, r0
+a32	mov r0, #0
+a32	ldrb lr, [r1], #1
+a32	ldrb r3, [ip], #1
+a32	subs r3, r3, lr
+a32	rsbmi r3, r3, #0
+a32	subs r2, r2, #1
+a32	add r0, r3, r0
+a32	bne 16c <sad+0x1c>
+a32	pop {fp, pc}
