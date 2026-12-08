@@ -86,6 +86,21 @@ Open http://localhost:5173.
 bun run build   # static output in frontend/dist
 ```
 
+## Deploy
+
+The site runs on Cloudflare Workers static assets at https://arm.tragichero.win.
+
+```bash
+bun run deploy
+```
+
+That builds the WASM and the frontend, then runs `wrangler deploy`. The first
+time, log in with `bunx wrangler login`. The custom domain and the asset folder
+live in `wrangler.jsonc`, so the DNS record is created on the first deploy.
+
+For CI, set `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` instead of
+logging in.
+
 ## Bindings (BoltFFI)
 
 BoltFFI replaces the old UniFFI setup. It generates bindings for Swift, Kotlin,

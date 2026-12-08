@@ -8,3 +8,4 @@ target
 .venv
 .boltffi-wasm-files.json
 .boltffi-pack.lock
+.wrangler/

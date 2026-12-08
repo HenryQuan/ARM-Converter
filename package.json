@@ -6,6 +6,10 @@
     "wasm": "cd core && boltffi pack wasm --release",
     "dev": "bun run wasm && cd frontend && bun run dev",
     "build": "bun run wasm && cd frontend && bun run build",
+    "deploy": "bun run build && wrangler deploy",
     "test": "cd core && cargo test"
+  },
+  "devDependencies": {
+    "wrangler": "^4.171.1"
   }
 }
