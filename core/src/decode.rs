@@ -33,7 +33,11 @@ fn xr_sp(n: u32, sf: bool) -> String {
 }
 
 fn r32(n: u32) -> String {
-    format!("r{}", n)
+    match n {
+        14 => "lr".to_string(),
+        15 => "pc".to_string(),
+        _ => format!("r{}", n),
+    }
 }
 
 fn shift_suffix(kind: u32, amount: u32) -> String {
