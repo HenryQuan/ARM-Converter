@@ -212,6 +212,11 @@ assert_encodes!(test_dsb, "dsb sy\n");
 assert_encodes!(test_isb, "isb\n");
 assert_encodes!(test_mov_neg32, "mov w8, #0xffffffff\n");
 assert_encodes!(test_mov_neg64, "mov x8, #-1\n");
+assert_encodes!(test_add_extend, "add x8, x0, w1, sxtw #2\n");
+assert_encodes!(test_subs_extend, "subs w8, w8, w9, uxtb\n");
+assert_encodes!(test_add_shifted, "add x0, x1, x2, lsl #3\n");
+assert_encodes!(test_add_shifted_lsr, "add w0, w1, w2, lsr #4\n");
+assert_encodes!(test_cmp_extend, "cmp w0, w1, uxtw\n");
 
 // ── bulk test ────────────────────────────────────────────────────
 

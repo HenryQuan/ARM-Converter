@@ -147,18 +147,18 @@ pub fn encode(mnemonic: &str, operands: &[&str]) -> Result<u32> {
             let opcode: u8 = match mnemonic { "mov" => 13, "mvn" => 15, "rsb" => 3, _ => 0 };
             let rd = reg(operands.first().ok_or("need Rd")?)?.0;
             if operands.len() < 2 { return Err(Error("need Rn/Rm".into())); }
-            let last = operands[operands.len() - 1];
+            let last = last_rm(operands);
 
-            if let Ok(imm) = parser::parse_imm(last) {
+            if let Ok(imm) = parser::parse_imm(&last) {
                 if let Some(op2) = encode_imm12(imm as u32) {
                     let rn = if mnemonic == "rsb" { reg(operands[1])?.0 } else { 0 };
                     return Ok(data_proc(opcode, false, rn, rd, op2, true));
                 }
                 return Err(Error("ARM32 immediate cannot be encoded".into()));
             }
-            let (rm_shift, shift_kind, shift_amt) = parse_shifted_reg(last)?;
+            let (rm_shift, shift_kind, shift_amt, reg_shift) = parse_shifted_reg(&last)?;
             let rn = if mnemonic == "rsb" { reg(operands[1])?.0 } else { 0 };
-            Ok(data_proc(opcode, false, rn, rd, encode_operand2(rm_shift, shift_kind, shift_amt), false))
+            Ok(data_proc(opcode, false, rn, rd, encode_operand2(rm_shift, shift_kind, shift_amt, reg_shift), false))
         }
 
         "add" | "adds" | "sub" | "subs" | "cmp" | "and" | "orr" | "eor" | "bic" | "ands" | "tst" => {
@@ -179,16 +179,16 @@ pub fn encode(mnemonic: &str, operands: &[&str]) -> Result<u32> {
 
             let rd = if needs_rn { reg(operands[0])?.0 } else { 0 };
             let rn = if needs_rn { reg(operands[1])?.0 } else { reg(operands[0])?.0 };
-            let last = operands[operands.len() - 1];
+            let last = last_rm(operands);
 
-            if let Ok(imm) = parser::parse_imm(last) {
+            if let Ok(imm) = parser::parse_imm(&last) {
                 if let Some(op2) = encode_imm12(imm as u32) {
                     return Ok(data_proc(opcode, s, rn, rd, op2, true));
                 }
                 return Err(Error("ARM32 immediate cannot be encoded".into()));
             }
-            let (rm_shift, shift_kind, shift_amt) = parse_shifted_reg(last)?;
-            Ok(data_proc(opcode, s, rn, rd, encode_operand2(rm_shift, shift_kind, shift_amt), false))
+            let (rm_shift, shift_kind, shift_amt, reg_shift) = parse_shifted_reg(&last)?;
+            Ok(data_proc(opcode, s, rn, rd, encode_operand2(rm_shift, shift_kind, shift_amt, reg_shift), false))
         }
 
         // ── shifts alias: lsl/lsr/asr Rd, Rm, #n ──────────────
@@ -200,7 +200,7 @@ pub fn encode(mnemonic: &str, operands: &[&str]) -> Result<u32> {
             if shift > 31 { return Err(Error("shift too large".into())); }
             let kind = match mnemonic { "lsl" => 0, "lsr" => 1, "asr" => 2, _ => 0 };
             // MOV Rd, Rm, lsl/lsr/asr #n
-            Ok(data_proc(13, false, 0, rd, encode_operand2(rm, kind, shift), false))
+            Ok(data_proc(13, false, 0, rd, encode_operand2(rm, kind, shift, false), false))
         }
 
         // ── load/store word ──────────────────────────────────────
@@ -278,27 +278,50 @@ pub fn encode(mnemonic: &str, operands: &[&str]) -> Result<u32> {
 
 // ── shifted register parsing ─────────────────────────────────────
 
-/// Parse "Rm" or "Rm, lsl #n" into (rm, shift_kind, shift_amount).
-fn parse_shifted_reg(s: &str) -> Result<(u8, u8, u8)> {
-    let parts: Vec<&str> = s.split(',').map(|t| t.trim()).collect();
-    let rm = reg(parts[0])?.0;
-    if parts.len() == 1 { return Ok((rm, 0, 0)); }
-    // Format: "lsl #n", "lsr #n", "asr #n", "ror #n"
-    let shift_part = parts[1..].join(" ");
-    let kind = if shift_part.starts_with("lsl") || shift_part.starts_with("LSL") { 0 }
-               else if shift_part.starts_with("lsr") || shift_part.starts_with("LSR") { 1 }
-               else if shift_part.starts_with("asr") || shift_part.starts_with("ASR") { 2 }
-               else if shift_part.starts_with("ror") || shift_part.starts_with("ROR") { 3 }
-               else { 0 };
-    // Extract the immediate value after the shift keyword
-    let rest = shift_part.trim_start_matches(|c: char| c.is_ascii_alphabetic())
-                         .trim().trim_start_matches('#').trim();
-    let amt = if rest.is_empty() { 0 } else { rest.parse::<u8>().unwrap_or(0) };
-    Ok((rm, kind, amt))
+fn is_shift_word(s: &str) -> bool {
+    let t = s.trim().to_ascii_lowercase();
+    t.starts_with("lsl") || t.starts_with("lsr") || t.starts_with("asr") || t.starts_with("ror")
 }
 
-/// Encode operand2 with shift: imm[7:0] for immediate, or shift_type:shift_amt:Rm for register
-fn encode_operand2(rm: u8, shift_kind: u8, shift_amt: u8) -> u32 {
-    // bits[11:7]=shift_amt, bits[6:5]=shift_type, bits[3:0]=Rm
-    ((shift_amt as u32 & 0x1F) << 7) | ((shift_kind as u32 & 3) << 5) | (rm as u32 & 0xF)
+/// The tokenizer splits on commas, so `Rm, lsl #2` arrives as two tokens.
+/// Join them back before parsing the operand.
+fn last_rm(operands: &[&str]) -> String {
+    let n = operands.len();
+    if n >= 2 && is_shift_word(operands[n - 1]) {
+        format!("{}, {}", operands[n - 2].trim(), operands[n - 1].trim())
+    } else {
+        operands[n - 1].trim().to_string()
+    }
+}
+
+/// Parse "Rm" or "Rm, lsl #n" or "Rm, lsl Rs" into
+/// (rm, shift_kind, amount_or_rs, shift_by_register).
+fn parse_shifted_reg(s: &str) -> Result<(u8, u8, u8, bool)> {
+    let parts: Vec<&str> = s.split(',').map(|t| t.trim()).collect();
+    let rm = reg(parts[0])?.0;
+    if parts.len() == 1 { return Ok((rm, 0, 0, false)); }
+    let shift_part = parts[1..].join(" ").to_lowercase();
+    let kind = if shift_part.starts_with("lsl") { 0 }
+               else if shift_part.starts_with("lsr") { 1 }
+               else if shift_part.starts_with("asr") { 2 }
+               else if shift_part.starts_with("ror") { 3 }
+               else { return Err(Error(format!("bad shift '{}'", parts[1]))); };
+    let rest = shift_part.trim_start_matches(|c: char| c.is_ascii_alphabetic())
+                         .trim().trim_start_matches('#').trim();
+    if rest.is_empty() { return Ok((rm, kind, 0, false)); }
+    if let Ok(n) = rest.parse::<u8>() { return Ok((rm, kind, n, false)); }
+    let rs = reg(rest)?.0;
+    Ok((rm, kind, rs, true))
+}
+
+/// Encode operand2 with shift. Immediate shift: bits[11:7]=amount.
+/// Register shift: bit4 set, bits[11:8]=Rs.
+fn encode_operand2(rm: u8, shift_kind: u8, shift_amt: u8, reg_shift: bool) -> u32 {
+    let kind = (shift_kind as u32 & 3) << 5;
+    let rm = rm as u32 & 0xF;
+    if reg_shift {
+        ((shift_amt as u32 & 0xF) << 8) | (1 << 4) | kind | rm
+    } else {
+        ((shift_amt as u32 & 0x1F) << 7) | kind | rm
+    }
 }

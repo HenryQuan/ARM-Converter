@@ -29,6 +29,8 @@ const A64: &[&str] = &[
     "madd w0, w11, w10, w0", "msub w0, w8, w1, w0", "mneg x0, x1, x2",
     "lsl w0, w8, w9", "lsr x0, x1, x2", "asr w0, w1, w2",
     "ror x0, x1, x2", "ror x0, x1, #5",
+    "add x8, x0, w1, sxtw #2", "subs w8, w8, w9, uxtb",
+    "add x0, x1, x2, lsl #3",
     "dmb ish", "dsb sy", "isb",
     "mov w8, #0xffffffff", "mov x8, #-1",
 ];
@@ -47,6 +49,8 @@ const A32: &[&str] = &[
     "mov r0, #0xff000000",
     "ldr r0, [r1, #-4]", "str r0, [r1, #-4]", "ldrh r0, [r1, #-2]",
     "add ip, sp, #8",
+    "add r0, r0, r1, lsl #2", "orr r0, r0, r1, lsr #24",
+    "bic r0, r0, r1, lsl r2", "and r0, r2, r0, lsr r1",
     "dmb ish", "dsb sy", "isb",
     "nop",
 ];

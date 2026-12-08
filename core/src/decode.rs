@@ -273,6 +273,51 @@ fn decode_a64(w: u32) -> Option<String> {
         ));
     }
 
+    // add/sub extended register (bit21 set)
+    if matches!(op7, 0x0B | 0x2B | 0x4B | 0x6B) && (w >> 21) & 1 == 1 {
+        let sf = (w >> 31) & 1 == 1;
+        let option = (w >> 13) & 7;
+        let imm3 = (w >> 10) & 7;
+        let rm = (w >> 16) & 0x1F;
+        let rn = (w >> 5) & 0x1F;
+        let rd = w & 0x1F;
+        let base = match op7 {
+            0x0B => "add",
+            0x2B => "adds",
+            0x4B => "sub",
+            _ => "subs",
+        };
+        let ext = match option {
+            0 => "uxtb",
+            1 => "uxth",
+            2 => "uxtw",
+            3 => "uxtx",
+            4 => "sxtb",
+            5 => "sxth",
+            6 => "sxtw",
+            _ => "sxtx",
+        };
+        let rm_text = xr(rm, sf && matches!(option, 3 | 7));
+        let extra = if imm3 > 0 {
+            format!(" #{}", imm3)
+        } else {
+            String::new()
+        };
+        if rd == 31 && (base == "subs" || base == "adds") {
+            let cmp = if base == "subs" { "cmp" } else { "cmn" };
+            return Some(format!("{} {}, {}, {}{}", cmp, xr(rn, sf), rm_text, ext, extra));
+        }
+        return Some(format!(
+            "{} {}, {}, {}, {}{}",
+            base,
+            xr(rd, sf),
+            xr(rn, sf),
+            rm_text,
+            ext,
+            extra
+        ));
+    }
+
     // add/sub register
     if matches!(op7, 0x0B | 0x2B | 0x4B | 0x6B) {
         let sf = (w >> 31) & 1 == 1;
@@ -680,30 +725,42 @@ fn decode_data_proc(w: u32) -> Option<String> {
         _ => return None,
     };
 
-    let (operand, shift, amount) = if immediate {
+    let (operand, shift, amount, reg_shift) = if immediate {
         let imm8 = op2 & 0xFF;
         let rot = ((op2 >> 8) & 0xF) * 2;
         let value = imm8.rotate_right(rot);
-        (format!("#{}", value), 0, 0)
+        (format!("#{}", value), 0, 0, false)
+    } else if (op2 >> 4) & 1 == 1 {
+        let rs = (op2 >> 8) & 0xF;
+        let kind = (op2 >> 5) & 3;
+        let rm = op2 & 0xF;
+        (r32(rm), kind, rs, true)
     } else {
-        if (op2 >> 4) & 1 == 1 {
-            // register-controlled shift, not encoded by this crate
-            return None;
-        }
         let rm = op2 & 0xF;
         let kind = (op2 >> 5) & 3;
         let amt = (op2 >> 7) & 0x1F;
-        (r32(rm), kind, amt)
+        (r32(rm), kind, amt, false)
     };
 
-    if base == "mov" && !immediate && (shift != 0 || amount != 0) {
-        let name = match shift {
-            0 => "lsl",
-            1 => "lsr",
-            2 => "asr",
-            _ => "ror",
+    let shift_name = match shift {
+        0 => "lsl",
+        1 => "lsr",
+        2 => "asr",
+        _ => "ror",
+    };
+    let tail = if reg_shift {
+        format!(", {} {}", shift_name, r32(amount))
+    } else {
+        shift_suffix(shift, amount)
+    };
+
+    if base == "mov" && !immediate && (shift != 0 || amount != 0 || reg_shift) {
+        let amt = if reg_shift {
+            r32(amount)
+        } else {
+            format!("#{}", amount)
         };
-        return Some(format!("{} {}, {}, #{}", name, r32(rd), operand, amount));
+        return Some(format!("{} {}, {}, {}", shift_name, r32(rd), operand, amt));
     }
 
     let suffix = if s && matches!(base, "and" | "eor" | "sub" | "rsb" | "add" | "orr" | "bic") {
@@ -716,11 +773,9 @@ fn decode_data_proc(w: u32) -> Option<String> {
         return Some(format!("{} {}, {}", base, r32(rn), operand));
     }
     if base == "mov" || base == "mvn" {
-        let tail = shift_suffix(shift, amount);
         return Some(format!("{}{} {}, {}{}", base, suffix, r32(rd), operand, tail));
     }
 
-    let tail = shift_suffix(shift, amount);
     Some(format!(
         "{}{} {}, {}, {}{}",
         base,

@@ -43,6 +43,49 @@ fn addsub_reg(sf: u32, op: u32, s: u32, rm: u8, sh: u8, i6: u8, rn: u8, rd: u8) 
     ic![sf,31,31, (op<<6)|(s<<5)|0b01011,30,24, sh,23,22, 0,21,21, 0,20,20,
         rm,20,16, i6,15,10, rn,9,5, rd,4,0]
 }
+fn addsub_ext(sf: u32, op: u32, s: u32, rm: u8, option: u32, imm3: u32, rn: u8, rd: u8) -> u32 {
+    ic![sf,31,31, (op<<6)|(s<<5)|0b01011,30,24, 0,23,22, 1,21,21,
+        rm,20,16, option,15,13, imm3,12,10, rn,9,5, rd,4,0]
+}
+
+/// uxtb/uxtw/sxtb/... with an optional `#n` shift.
+fn extend_modifier(s: &str) -> Option<(u32, u32)> {
+    let mut parts = s.split_whitespace();
+    let name = parts.next()?.to_lowercase();
+    let option = match name.as_str() {
+        "uxtb" => 0,
+        "uxth" => 1,
+        "uxtw" => 2,
+        "uxtx" => 3,
+        "sxtb" => 4,
+        "sxth" => 5,
+        "sxtw" => 6,
+        "sxtx" => 7,
+        _ => return None,
+    };
+    let amt = parts
+        .next()
+        .and_then(|v| parser::parse_imm(v).ok())
+        .unwrap_or(0) as u32;
+    if amt > 4 { return None; }
+    Some((option, amt))
+}
+
+/// lsl/lsr/asr/ror with an immediate amount.
+fn shift_modifier(s: &str) -> Option<(u32, u32)> {
+    let mut parts = s.split_whitespace();
+    let name = parts.next()?.to_lowercase();
+    let kind = match name.as_str() {
+        "lsl" => 0,
+        "lsr" => 1,
+        "asr" => 2,
+        "ror" => 3,
+        _ => return None,
+    };
+    let amt = parts.next().and_then(|v| parser::parse_imm(v).ok())? as u32;
+    if amt > 63 { return None; }
+    Some((kind, amt))
+}
 fn ldr_str_imm(sz: u32, il: bool, imm12: u32, rn: u8, rt: u8) -> u32 {
     ic![sz,31,30, 0b111001,29,24, 0,23,23, il as u32,22,22, 0,21,21, imm12,21,10, rn,9,5, rt,4,0]
 }
@@ -313,15 +356,25 @@ pub fn encode(mnemonic: &str, operands: &[&str]) -> Result<u32> {
             let rn=parser::parse_reg(operands.get(oi).ok_or("need Rn")?)?.0;
             let sf=sf_from(parser::parse_reg(operands[0])?.1);
             if operands.len()>oi+1 {
-                let last=operands[operands.len()-1];
-                if let Ok(imm)=parser::parse_imm(last){
+                let first=operands[oi+1];
+                if let Ok(imm)=parser::parse_imm(first){
                     if imm>0xFFF{
                         if imm&0xFFF==0&&imm<=0xFFF000{return Ok(addsub_imm(sf,op,s,1,(imm>>12)as u32,rn,rd));}
                         return Err(Error("imm out of range".into()));
                     }
                     return Ok(addsub_imm(sf,op,s,0,imm as u32,rn,rd));
                 }
-                let rm=parser::parse_reg(last)?.0;
+                let rm=parser::parse_reg(first)?.0;
+                if operands.len()>oi+2 {
+                    let modifier=operands[oi+2].trim();
+                    if let Some((option,imm3))=extend_modifier(modifier){
+                        return Ok(addsub_ext(sf,op,s,rm,option,imm3,rn,rd));
+                    }
+                    if let Some((sh,imm6))=shift_modifier(modifier){
+                        return Ok(addsub_reg(sf,op,s,rm,sh as u8,imm6 as u8,rn,rd));
+                    }
+                    return Err(Error(format!("bad operand '{}'",modifier)));
+                }
                 return Ok(addsub_reg(sf,op,s,rm,0,0,rn,rd));
             }
             Err(Error("need more operands".into()))

@@ -57,6 +57,9 @@ Auto-detects architecture from register names: **R registers** -> ARM32,
 
 ARM32 also takes the `fp`, `ip`, `sl` and `sb` register aliases.
 
+Add and subtract take shifted or extended operands, like
+`add x0, x1, x2, lsl #3` and `add x0, x1, w2, sxtw #2`.
+
 About 70 instruction types, verified against GNU as (`aarch64-none-elf` / `arm-none-eabi`).
 
 ## Web UI

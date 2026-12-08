@@ -30,11 +30,11 @@ resolved first before there is an offset to encode.
 
 | | |
 |---|---|
-| compiler lines that encode | 6,328 of 8,364 (75.7%) |
-| AArch64 | 3,203 of 4,099 (78.1%) |
-| ARMv7 | 3,125 of 4,265 (73.3%) |
-| unique instruction forms | 973 of 1,590 (61.2%) |
-| roundtrip of encoded lines | 6,328 of 6,328 (100%) |
+| compiler lines that encode | 6,410 of 8,364 (76.6%) |
+| AArch64 | 3,219 of 4,099 (78.5%) |
+| ARMv7 | 3,191 of 4,265 (74.8%) |
+| unique instruction forms | 999 of 1,590 (62.8%) |
+| roundtrip of encoded lines | 6,410 of 6,410 (100%) |
 
 About half of the misses are SIMD and floating point. After that come the
 missing scalar instructions and ARM32 condition suffixes like `moveq` and
@@ -50,8 +50,8 @@ cd core
 cargo llvm-cov --summary-only
 ```
 
-Last run was 86.4% of lines overall. The encoder, decoder and parser sit between
-82% and 96%. The total is lower because `main.rs` and the FFI wrappers in
+Last run was 87.6% of lines overall. The encoder, decoder and parser sit between
+88% and 95%. The total is lower because `main.rs` and the FFI wrappers in
 `lib.rs` are not tested.
 
 The coverage test reports the number and does not fail the build. I did not want
