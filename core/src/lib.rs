@@ -5,11 +5,13 @@ pub mod arm32;
 
 use std::ffi::{CStr, CString};
 
-uniffi::setup_scaffolding!();
+use boltffi::*;
+
+boltffi::scaffolding!();
 
 /// Encode a single ARM32 or ARM64 instruction.
 /// Auto-detects architecture from register names (R → ARM32, X/W → ARM64).
-#[uniffi::export]
+#[export]
 pub fn encode_line(input: String) -> String {
     let input = input.trim();
     if input.is_empty() || input.starts_with('#') || input.starts_with('.') {
@@ -35,7 +37,7 @@ pub fn encode_line(input: String) -> String {
 
 /// Encode multiple lines of assembly (one instruction per line).
 /// Returns a newline-separated string of encoded instructions.
-#[uniffi::export]
+#[export]
 pub fn encode(input: String) -> String {
     let mut out = Vec::new();
     for line in input.lines() {
@@ -72,23 +74,4 @@ pub extern "C" fn arm_enc_free_string(s: *mut std::os::raw::c_char) {
 #[no_mangle]
 pub extern "C" fn arm_enc_version() -> *mut std::os::raw::c_char {
     CString::new("0.1.0").unwrap().into_raw()
-}
-
-// ── WASM (requires wasm-pack: `wasm-pack build --target web`) ────
-
-#[cfg(target_arch = "wasm32")]
-mod wasm {
-    use wasm_bindgen::prelude::*;
-
-    /// Encode a single instruction. Returns hex string or error message.
-    #[wasm_bindgen]
-    pub fn encode_line(input: &str) -> String {
-        super::encode_line(input.to_string())
-    }
-
-    /// Encode multiple instructions (one per line).
-    #[wasm_bindgen]
-    pub fn encode(input: &str) -> String {
-        super::encode(input.to_string())
-    }
 }

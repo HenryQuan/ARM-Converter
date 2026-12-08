@@ -5,7 +5,7 @@ use std::sync::atomic::{AtomicU32, Ordering};
 static TEST_ID: AtomicU32 = AtomicU32::new(0);
 
 /// Integration test: compare our encoder output with GNU assembler + objdump.
-const TOOLS_DIR: &str = "src/arm_converter/tools";
+const TOOLS_DIR: &str = "../python/arm_converter/tools";
 
 fn gnu_assemble_arm64(source: &str) -> Result<String, String> {
     let cwd = std::env::current_dir().map_err(|e| e.to_string())?;
