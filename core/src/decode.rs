@@ -119,7 +119,79 @@ fn decode_a64(w: u32) -> Option<String> {
         return Some(format!("mov {}, #{}", xr(w & 0x1F, sf), value));
     }
 
-    // logical register
+    // dmb / dsb / isb
+    if (w & 0xFFFFF0FF) == 0xD50330BF
+        || (w & 0xFFFFF0FF) == 0xD503309F
+        || (w & 0xFFFFF0FF) == 0xD50330DF
+    {
+        let opt = (w >> 8) & 0xF;
+        let name = match opt {
+            0xF => "sy",
+            0xE => "st",
+            0xD => "ld",
+            0xB => "ish",
+            0xA => "ishst",
+            0x9 => "ishld",
+            0x7 => "nsh",
+            0x6 => "nshst",
+            0x5 => "nshld",
+            0x3 => "osh",
+            0x2 => "oshst",
+            0x1 => "oshld",
+            _ => return None,
+        };
+        let mnemonic = match w & 0xFFFFF0FF {
+            0xD50330BF => "dmb",
+            0xD503309F => "dsb",
+            _ => "isb",
+        };
+        return Some(format!("{} {}", mnemonic, name));
+    }
+
+    // mul / madd / msub (Ra = xzr is the alias)
+    if (w & 0x7FE08000) == 0x1B000000 || (w & 0x7FE08000) == 0x1B008000 {
+        let sf = (w >> 31) & 1 == 1;
+        let is_sub = (w & 0x8000) != 0;
+        let rm = (w >> 16) & 0x1F;
+        let ra = (w >> 10) & 0x1F;
+        let rn = (w >> 5) & 0x1F;
+        let rd = w & 0x1F;
+        let (d, n, m) = (xr(rd, sf), xr(rn, sf), xr(rm, sf));
+        if ra == 31 {
+            return Some(format!("{} {}, {}, {}", if is_sub { "mneg" } else { "mul" }, d, n, m));
+        }
+        return Some(format!(
+            "{} {}, {}, {}, {}",
+            if is_sub { "msub" } else { "madd" },
+            d,
+            n,
+            m,
+            xr(ra, sf)
+        ));
+    }
+
+    // lslv / lsrv / asrv / rorv (register shift)
+    let shiftv = w & 0x7FE0FC00;
+    if matches!(shiftv, 0x1AC02000 | 0x1AC02400 | 0x1AC02800 | 0x1AC02C00) {
+        let sf = (w >> 31) & 1 == 1;
+        let rm = (w >> 16) & 0x1F;
+        let rn = (w >> 5) & 0x1F;
+        let rd = w & 0x1F;
+        let name = match shiftv {
+            0x1AC02000 => "lsl",
+            0x1AC02400 => "lsr",
+            0x1AC02800 => "asr",
+            _ => "ror",
+        };
+        return Some(format!(
+            "{} {}, {}, {}",
+            name,
+            xr(rd, sf),
+            xr(rn, sf),
+            xr(rm, sf)
+        ));
+    }
+
     let op7 = (w >> 24) & 0x7F;
     if matches!(op7, 0x0A | 0x2A | 0x4A | 0x6A) {
         let sf = (w >> 31) & 1 == 1;
@@ -459,6 +531,35 @@ fn decode_ldst_indexed(w: u32) -> String {
 }
 
 fn decode_a32(w: u32) -> Option<String> {
+    // barriers use cond=1111
+    if (w & 0xFFFFFFF0) == 0xF57FF050
+        || (w & 0xFFFFFFF0) == 0xF57FF040
+        || (w & 0xFFFFFFF0) == 0xF57FF060
+    {
+        let opt = w & 0xF;
+        let name = match opt {
+            0xF => "sy",
+            0xE => "st",
+            0xD => "ld",
+            0xB => "ish",
+            0xA => "ishst",
+            0x9 => "ishld",
+            0x7 => "nsh",
+            0x6 => "nshst",
+            0x5 => "nshld",
+            0x3 => "osh",
+            0x2 => "oshst",
+            0x1 => "oshld",
+            _ => return None,
+        };
+        let mnemonic = match w & 0xFFFFFFF0 {
+            0xF57FF050 => "dmb",
+            0xF57FF040 => "dsb",
+            _ => "isb",
+        };
+        return Some(format!("{} {}", mnemonic, name));
+    }
+
     if (w >> 28) != 0xE {
         return None;
     }

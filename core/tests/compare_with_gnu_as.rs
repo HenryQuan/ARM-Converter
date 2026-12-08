@@ -196,6 +196,23 @@ assert_encodes!(test_strb, "strb w0, [x1, #4]\n");
 assert_encodes!(test_ldur_neg, "ldur x0, [x1, #-8]\n");
 assert_encodes!(test_stur_neg, "stur x0, [x1, #-8]\n");
 
+// ── quick wins ───────────────────────────────────────────────────
+assert_encodes!(test_mul, "mul w8, w8, w9\n");
+assert_encodes!(test_mul64, "mul x0, x1, x2\n");
+assert_encodes!(test_madd, "madd w0, w11, w10, w0\n");
+assert_encodes!(test_msub, "msub w0, w8, w1, w0\n");
+assert_encodes!(test_mneg, "mneg x0, x1, x2\n");
+assert_encodes!(test_lsl_reg, "lsl w0, w8, w9\n");
+assert_encodes!(test_lsr_reg, "lsr x0, x1, x2\n");
+assert_encodes!(test_asr_reg, "asr w0, w1, w2\n");
+assert_encodes!(test_ror_reg, "ror x0, x1, x2\n");
+assert_encodes!(test_ror_imm, "ror x0, x1, #5\n");
+assert_encodes!(test_dmb, "dmb ish\n");
+assert_encodes!(test_dsb, "dsb sy\n");
+assert_encodes!(test_isb, "isb\n");
+assert_encodes!(test_mov_neg32, "mov w8, #0xffffffff\n");
+assert_encodes!(test_mov_neg64, "mov x8, #-1\n");
+
 // ── bulk test ────────────────────────────────────────────────────
 
 const BULK_SOURCE: &str = "\

@@ -25,6 +25,12 @@ const A64: &[&str] = &[
     "ldr x0, [x1, #8]!", "ldr x0, [x1], #8",
     "ldur x0, [x1, #-8]", "stur x0, [x1, #-8]",
     "ldp x0, x1, [x2]", "stp x0, x1, [x2, #16]", "ldp w0, w1, [x2, #8]",
+    "mul w8, w8, w9", "mul x0, x1, x2",
+    "madd w0, w11, w10, w0", "msub w0, w8, w1, w0", "mneg x0, x1, x2",
+    "lsl w0, w8, w9", "lsr x0, x1, x2", "asr w0, w1, w2",
+    "ror x0, x1, x2", "ror x0, x1, #5",
+    "dmb ish", "dsb sy", "isb",
+    "mov w8, #0xffffffff", "mov x8, #-1",
 ];
 
 const A32: &[&str] = &[
@@ -36,6 +42,12 @@ const A32: &[&str] = &[
     "rsb r0, r1, #1", "lsl r0, r1, #5", "lsr r0, r1, #5", "asr r0, r1, #5",
     "ldr r0, [r1, #8]", "str r0, [r1, #8]", "ldrb r0, [r1, #3]",
     "strb r0, [r1, #3]", "ldrh r0, [r1, #6]", "strh r0, [r1, #6]",
+    "adds r0, r1, r2", "subs r0, r1, #1",
+    "push {fp, lr}", "pop {fp, pc}", "mov fp, sp",
+    "mov r0, #0xff000000",
+    "ldr r0, [r1, #-4]", "str r0, [r1, #-4]", "ldrh r0, [r1, #-2]",
+    "add ip, sp, #8",
+    "dmb ish", "dsb sy", "isb",
     "nop",
 ];
 
@@ -78,4 +90,12 @@ fn a32_roundtrip() {
 fn uppercase_hex() {
     let out = arm_enc::encode_line("mov x0, x1".to_string());
     assert!(out.starts_with("E00301AA:"), "got {}", out);
+}
+
+#[test]
+fn sp_with_arm32_alias_stays_arm32() {
+    let out = arm_enc::encode_line("add ip, sp, #8".to_string());
+    assert!(out.starts_with("08C08DE2:"), "got {}", out);
+    let a64 = arm_enc::encode_line("mov x0, sp".to_string());
+    assert!(a64.starts_with("E0031FAA:"), "got {}", a64);
 }

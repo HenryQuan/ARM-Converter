@@ -35,6 +35,11 @@ pub fn parse_reg(s: &str) -> Result<(u8, u8)> {
         "lr" => Ok((14, 0)),
         "sp" if s.starts_with('r') || s.starts_with('R') => Ok((13, 0)),
         "sp" => Ok((31, 64)), // default SP as X31
+        // ARM32 register aliases
+        "sb" => Ok((9, 0)),
+        "sl" => Ok((10, 0)),
+        "fp" => Ok((11, 0)),
+        "ip" => Ok((12, 0)),
         _ => Err(Error(format!("bad register '{}'", s))),
     }
 }
@@ -95,8 +100,8 @@ pub fn is_arm64(mnemonic: &str, operands: &[&str]) -> bool {
             if w == 0 { has_arm32 = true; }
         }
     }
-    if has_arm64 { return true; }
     if has_arm32 { return false; }
+    if has_arm64 { return true; }
     // Ambiguous (e.g. bare nop, ret): default to ARM64
     true
 }

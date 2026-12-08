@@ -103,14 +103,17 @@ fn parse_cond(s: &str) -> Result<u32> {
 fn inv_cond(c: u32) -> u32 { c ^ 1 }
 
 fn try_mov_imm(sf: u32, val: u64, rd: u8) -> Option<u32> {
-    for hw in 0..4u32 {
+    let mask = if sf == 1 { u64::MAX } else { 0xFFFF_FFFF };
+    let val = val & mask;
+    let hws = if sf == 1 { 4 } else { 2 };
+    for hw in 0..hws {
         let s = hw * 16;
         if (val & !(0xFFFFu64 << s)) == 0 { return Some(mov_wide(sf, 2, hw, (val >> s) as u16, rd)); }
     }
-    let nv = !val;
-    for hw in 0..4u32 {
+    let nv = (!val) & mask;
+    for hw in 0..hws {
         let s = hw * 16;
-        if (nv & !(0xFFFFu64 << s)) == 0 && (sf == 1 || (nv >> 32) == 0) {
+        if (nv & !(0xFFFFu64 << s)) == 0 {
             return Some(mov_wide(sf, 0, hw, (nv >> s) as u16, rd));
         }
     }
@@ -123,6 +126,32 @@ pub fn encode(mnemonic: &str, operands: &[&str]) -> Result<u32> {
     match mnemonic {
         "nop" => Ok(nop()),
         "ret" => Ok(ret(if operands.is_empty(){30}else{parser::parse_reg(operands[0])?.0})),
+
+        "dmb"|"dsb"|"isb" => {
+            let opt=operands.first().copied().unwrap_or("sy").to_lowercase();
+            let o=match opt.as_str(){
+                "sy"=>0xF,"st"=>0xE,"ish"=>0xB,"ishst"=>0xA,"ishld"=>0x9,"ld"=>0xD,
+                "osh"=>0x3,"oshst"=>0x2,"oshld"=>0x1,"nsh"=>0x7,"nshst"=>0x6,"nshld"=>0x5,
+                _=>return Err(Error(format!("bad barrier option '{}'",opt))),
+            };
+            Ok(match mnemonic{
+                "dmb"=>0xD50330BF|(o<<8),
+                "dsb"=>0xD503309F|(o<<8),
+                _=>0xD50330DF|(o<<8),
+            })
+        }
+
+        "mul"|"mneg"|"madd"|"msub" => {
+            let indexed=matches!(mnemonic,"madd"|"msub");
+            let need=if indexed{4}else{3};
+            if operands.len()<need{return Err(Error(format!("{} needs {} registers",mnemonic,need)));}
+            let(rd,w)=parser::parse_reg(operands[0])?;let sf=sf_from(w);
+            let rn=parser::parse_reg(operands[1])?.0;
+            let rm=parser::parse_reg(operands[2])?.0;
+            let ra=if indexed{parser::parse_reg(operands[3])?.0}else{31};
+            let base=if matches!(mnemonic,"mneg"|"msub"){0x1B008000u32}else{0x1B000000};
+            Ok(base|(sf<<31)|((rm as u32)<<16)|((ra as u32)<<10)|((rn as u32)<<5)|(rd as u32))
+        }
 
         "b"|"bl" => {
             let off = parser::parse_imm(operands.first().ok_or("need offset")?)?;
@@ -150,16 +179,22 @@ pub fn encode(mnemonic: &str, operands: &[&str]) -> Result<u32> {
             Ok(logical_reg(sf,oc,n,rm,0,0,rn,rd))
         }
 
-        "lsl"|"lsr"|"asr" => {
+        "lsl"|"lsr"|"asr"|"ror" => {
             if operands.len()<3{return Err(Error("shift needs Rd,Rn,#n".into()));}
             let(rd,w)=parser::parse_reg(operands[0])?;let sf=sf_from(w);
             let rn=parser::parse_reg(operands[1])?.0;
+            if let Ok((rm,_))=parser::parse_reg(operands[2]){
+                // register amount: LSLV/LSRV/ASRV/RORV
+                let base=match mnemonic{"lsl"=>0x1AC02000u32,"lsr"=>0x1AC02400,"asr"=>0x1AC02800,_=>0x1AC02C00};
+                return Ok((sf<<31)|base|((rm as u32)<<16)|((rn as u32)<<5)|(rd as u32));
+            }
             let sh=parser::parse_imm(operands[2])?as u8;let mx:u8=if sf==1{63}else{31};
             if sh>mx{return Err(Error("shift too large".into()));}
             match mnemonic{
                 "lsl"=>Ok(bfm(sf,true,sf,(mx+1-sh)&mx,mx-sh,rn,rd)),
                 "lsr"=>Ok(bfm(sf,true,sf,sh,mx,rn,rd)),
                 "asr"=>Ok(bfm(sf,false,sf,sh,mx,rn,rd)),
+                "ror"=>Ok(extr(sf,rn,sh,rn,rd)),
                 _=>unreachable!()
             }
         }

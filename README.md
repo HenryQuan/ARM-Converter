@@ -40,20 +40,24 @@ Auto-detects architecture from register names: **R registers** -> ARM32,
 
 | ARM64 | ARM32 |
 |-------|-------|
-| add, sub, cmp, adds, subs, mov, neg | add, sub, cmp, mov |
+| add, sub, cmp, adds, subs, mov, neg | add, adds, sub, subs, cmp, mov |
 | movz, movn, movk | |
 | and, orr, eor, ands, bic | and, orr, eor, bic, ands |
 | ldr, str, ldrb, strb, ldur, stur | ldr, str, ldrb, strb |
 | ldp, stp | ldrh, strh |
-| lsl, lsr, asr | lsl, lsr, asr |
+| lsl, lsr, asr, ror (imm and register) | lsl, lsr, asr |
 | sxtb, sxth, uxtb, uxth | mvn, rsb, tst |
 | csel, csinc, csinv, csneg, cinc, cset | push, pop |
 | sbfiz, ubfiz, sbfx, ubfx, extr | mul, bx |
 | mrs, msr | b, bl |
 | b, bl, ret, nop, adr | nop |
+| dmb, dsb, isb | dmb, dsb, isb |
+| mul, madd, msub, mneg | |
 | Pre/post-indexed LDR/STR (`[x1, #8]!`, `[x1], #8`) | |
 
-About 60 instruction types, verified against GNU as (`aarch64-none-elf` / `arm-none-eabi`).
+ARM32 also takes the `fp`, `ip`, `sl` and `sb` register aliases.
+
+About 70 instruction types, verified against GNU as (`aarch64-none-elf` / `arm-none-eabi`).
 
 ## Web UI
 
@@ -160,6 +164,9 @@ cargo test
 
 `tests/compare_with_gnu_as.rs` checks the encoder against GNU as. It uses the
 bundled binaries in `python/arm_converter/tools`.
+
+`tests/coverage.rs` measures how much real compiler output the encoder covers.
+See `coverage/README.md` for the corpus and the numbers.
 
 ## License
 
