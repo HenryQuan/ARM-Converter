@@ -2,6 +2,7 @@ pub mod error;
 pub mod parser;
 pub mod arm64;
 pub mod arm32;
+pub mod decode;
 
 use std::ffi::{CStr, CString};
 
@@ -29,7 +30,7 @@ pub fn encode_line(input: String) -> String {
     match result {
         Ok(code) => {
             let bytes: [u8; 4] = code.to_le_bytes();
-            format!("{:02x}{:02x}{:02x}{:02x}:\t{}\t{}", bytes[0], bytes[1], bytes[2], bytes[3], mnemonic, operands_str)
+            format!("{:02X}{:02X}{:02X}{:02X}:\t{}\t{}", bytes[0], bytes[1], bytes[2], bytes[3], mnemonic, operands_str)
         }
         Err(e) => format!("error: {}", e.0),
     }
@@ -47,6 +48,18 @@ pub fn encode(input: String) -> String {
         }
     }
     out.join("\n")
+}
+
+/// Decode a single line of machine code hex back to assembly.
+#[export]
+pub fn decode_line(input: String) -> String {
+    decode::decode_line(&input)
+}
+
+/// Decode multiple lines of machine code hex, one instruction per line.
+#[export]
+pub fn decode(input: String) -> String {
+    decode::decode(&input)
 }
 
 // ── C FFI (works with any language: Python, Ruby, C, etc.) ─────
