@@ -97,33 +97,6 @@ textarea {
     line-height: 1.7;
 }
 
-.row {
-    display: flex;
-    gap: 14px;
-    white-space: pre;
-}
-
-.row + .row {
-    margin-top: 2px;
-}
-
-.bytes {
-    color: var(--accent);
-}
-
-.text {
-    color: var(--text);
-}
-
-.row.error {
-    color: var(--error);
-}
-
-.empty {
-    color: var(--muted);
-    margin: 0;
-}
-
 .copy {
     background: transparent;
     border: 1px solid var(--border);

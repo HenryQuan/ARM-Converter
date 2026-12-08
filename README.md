@@ -1,11 +1,11 @@
-# ARM Encoder
+# ARM Converterr
 
 Self-contained **ARM32 & ARM64** assembly to machine code encoder.
 No assembler, no objdump, no LLVM.
 
 ```bash
-echo "mov x0, x1" | arm-enc    # ARM64 -> e00301aa
-echo "add r0, r1, r2" | arm-enc # ARM32 -> 020081e0
+echo "mov x0, x1" | arm-enc    # ARM64 -> E00301AA
+echo "add r0, r1, r2" | arm-enc # ARM32 -> 020081E0
 ```
 
 The same Rust core runs on the command line, in the browser (WASM), and in
@@ -14,7 +14,7 @@ native apps (Swift, Kotlin, Java, C#, Python) through [BoltFFI](https://boltffi.
 ## Layout
 
 ```
-core/       Rust encoder, CLI, C FFI, BoltFFI bindings
+core/       Rust encoder/decoder, CLI, C FFI, BoltFFI bindings
 frontend/   Web UI (Bun + Vite + WASM)
 python/     Legacy Python wrapper and bundled GNU tools
 ```
@@ -40,7 +40,8 @@ Auto-detects architecture from register names: **R registers** -> ARM32,
 
 | ARM64 | ARM32 |
 |-------|-------|
-| add, sub, cmp, adds, subs, mov | add, sub, cmp, mov |
+| add, sub, cmp, adds, subs, mov, neg | add, sub, cmp, mov |
+| movz, movn, movk | |
 | and, orr, eor, ands, bic | and, orr, eor, bic, ands |
 | ldr, str, ldrb, strb, ldur, stur | ldr, str, ldrb, strb |
 | ldp, stp | ldrh, strh |
@@ -58,6 +59,9 @@ About 60 instruction types, verified against GNU as (`aarch64-none-elf` / `arm-n
 
 The site is a small Vite app. It calls the Rust encoder compiled to WASM, so
 everything runs in the browser with no server.
+
+Both panes are editable. Edit the assembly on the left and the hex fills in on
+the right. Edit the hex on the right and the assembly fills in on the left.
 
 ```bash
 # from the repo root
@@ -100,14 +104,21 @@ pub fn encode_line(input: String) -> String;
 
 #[export]
 pub fn encode(input: String) -> String;
+
+#[export]
+pub fn decode_line(input: String) -> String;
+
+#[export]
+pub fn decode(input: String) -> String;
 ```
 
 TypeScript usage from the generated package:
 
 ```typescript
-import { encodeLine } from "arm-enc";
+import { encodeLine, decodeLine } from "arm-enc";
 
-encodeLine("mov x0, x1"); // "e00301aa:\tmov\tx0, x1"
+encodeLine("mov x0, x1"); // "E00301AA:\tmov\tx0, x1"
+decodeLine("E00301AA");   // "mov x0, x1"
 ```
 
 Swift and Kotlin follow the same names once packed.

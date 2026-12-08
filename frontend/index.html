@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>ARM Encoder</title>
+        <title>ARM Converterr</title>
         <meta
             name="description"
             content="Self-contained ARM32 and ARM64 assembly to machine code converter. Runs in the browser with WebAssembly."
@@ -12,7 +12,7 @@
     <body>
         <main class="app">
             <header class="header">
-                <h1>ARM Encoder</h1>
+                <h1>ARM Converterr</h1>
                 <p class="subtitle">
                     ARM32 &amp; ARM64 assembly to machine code. No assembler, no objdump, just the bits.
                 </p>
@@ -25,7 +25,7 @@
                         <span class="hint" id="detected">auto-detect</span>
                     </div>
                     <textarea
-                        id="input"
+                        id="asm"
                         spellcheck="false"
                         autocomplete="off"
                         placeholder="mov x0, x1&#10;add r0, r1, r2"
@@ -37,9 +37,12 @@
                         <span>Machine code</span>
                         <button class="copy" id="copy" type="button">Copy</button>
                     </div>
-                    <div class="output" id="output">
-                        <p class="empty">Encoded instructions appear here.</p>
-                    </div>
+                    <textarea
+                        id="hex"
+                        spellcheck="false"
+                        autocomplete="off"
+                        placeholder="E00301AA&#10;020081E0"
+                    ></textarea>
                 </div>
             </section>
 

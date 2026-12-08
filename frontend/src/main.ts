@@ -1,9 +1,9 @@
-import init, { encode } from "./wasm/arm_enc.js";
+import init, { decode, encode } from "./wasm/arm_enc.js";
 import wasmUrl from "./wasm/arm_enc_bg.wasm?url";
 import "./style.css";
 
-const input = document.querySelector<HTMLTextAreaElement>("#input")!;
-const output = document.querySelector<HTMLDivElement>("#output")!;
+const asmBox = document.querySelector<HTMLTextAreaElement>("#asm")!;
+const hexBox = document.querySelector<HTMLTextAreaElement>("#hex")!;
 const detected = document.querySelector<HTMLSpanElement>("#detected")!;
 const copyButton = document.querySelector<HTMLButtonElement>("#copy")!;
 
@@ -32,71 +32,65 @@ function detectArchitecture(source: string): string {
     return "auto-detect";
 }
 
-function render(source: string) {
-    if (!ready) return;
+// encode() returns "HEX:\tmnemonic\toperands" per line. The hex pane only
+// wants the bytes, so drop everything after the colon.
+function toHexText(source: string): string {
+    const out = encode(source);
+    if (!out) return "";
+    return out
+        .split("\n")
+        .map((line) => {
+            if (line.startsWith("error:")) return line;
+            const colon = line.indexOf(":");
+            return colon >= 0 ? line.slice(0, colon) : line;
+        })
+        .join("\n");
+}
 
-    const trimmed = source.trim();
-    if (!trimmed) {
-        output.innerHTML = '<p class="empty">Encoded instructions appear here.</p>';
-        detected.textContent = "auto-detect";
-        return;
-    }
-
-    detected.textContent = detectArchitecture(source);
-
-    const lines = encode(source).split("\n").filter(Boolean);
-
-    output.innerHTML = "";
-    for (const line of lines) {
-        if (line.startsWith("error:")) {
-            const row = document.createElement("div");
-            row.className = "row error";
-            row.textContent = line;
-            output.append(row);
-            continue;
-        }
-
-        const [hex, ...rest] = line.split("\t");
-        const row = document.createElement("div");
-        row.className = "row";
-
-        const bytes = document.createElement("code");
-        bytes.className = "bytes";
-        bytes.textContent = hex.replace(/:$/, "");
-
-        const text = document.createElement("span");
-        text.className = "text";
-        text.textContent = rest.join(" ");
-
-        row.append(bytes, text);
-        output.append(row);
-    }
+function toAsmText(source: string): string {
+    return decode(source);
 }
 
 let timer: number | undefined;
-input.addEventListener("input", () => {
+function debounce(run: () => void) {
     window.clearTimeout(timer);
-    timer = window.setTimeout(() => render(input.value), 60);
+    timer = window.setTimeout(run, 60);
+}
+
+asmBox.addEventListener("input", () => {
+    if (!ready) return;
+    debounce(() => {
+        hexBox.value = toHexText(asmBox.value);
+        detected.textContent = detectArchitecture(asmBox.value);
+    });
+});
+
+hexBox.addEventListener("input", () => {
+    if (!ready) return;
+    debounce(() => {
+        asmBox.value = toAsmText(hexBox.value);
+        detected.textContent = detectArchitecture(asmBox.value);
+    });
 });
 
 copyButton.addEventListener("click", async () => {
-    const text = Array.from(output.querySelectorAll(".row:not(.error) .bytes"))
-        .map((node) => node.textContent)
-        .join("\n");
-    if (!text) return;
-    await navigator.clipboard.writeText(text);
+    if (!hexBox.value) return;
+    await navigator.clipboard.writeText(hexBox.value);
     copyButton.textContent = "Copied";
     window.setTimeout(() => (copyButton.textContent = "Copy"), 1200);
 });
 
+function show(assembly: string) {
+    asmBox.value = assembly;
+    hexBox.value = toHexText(assembly);
+    detected.textContent = detectArchitecture(assembly);
+}
+
 for (const button of document.querySelectorAll<HTMLButtonElement>("[data-example]")) {
     button.addEventListener("click", () => {
-        input.value = button.dataset.example ?? "";
-        render(input.value);
-        input.focus();
+        show(button.dataset.example ?? "");
+        asmBox.focus();
     });
 }
 
-input.value = "mov x0, x1\nadd r0, r1, r2";
-
-boot().then(() => render(input.value));
+boot().then(() => show("mov x0, x1\nadd r0, r1, r2"));
