@@ -676,9 +676,18 @@ pub fn decode_line(input: &str) -> String {
         return String::new();
     }
     let token = input.split_whitespace().next().unwrap_or("");
-    match parse_hex(token).and_then(decode_word) {
+    let word = match parse_hex(token) {
+        Some(word) => word,
+        None => {
+            return format!(
+                "error: '{}' is not hex (need 8 digits, e.g. E00301AA)",
+                token
+            );
+        }
+    };
+    match decode_word(word) {
         Some(text) => text,
-        None => format!("error: unknown encoding '{}'", token),
+        None => format!("error: no instruction for {}", token),
     }
 }
 
