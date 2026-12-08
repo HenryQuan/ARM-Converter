@@ -1,27 +1,40 @@
 # ARM Encoder
 
-Self-contained **ARM32 & ARM64** assembly → machine code encoder.  
-**No external tools needed** — no assembler, no objdump, no LLVM.
+Self-contained **ARM32 & ARM64** assembly to machine code encoder.
+No assembler, no objdump, no LLVM.
 
 ```bash
-echo "mov x0, x1" | arm-enc    # ARM64 → e00301aa
-echo "add r0, r1, r2" | arm-enc # ARM32 → 020081e0
+echo "mov x0, x1" | arm-enc    # ARM64 -> e00301aa
+echo "add r0, r1, r2" | arm-enc # ARM32 -> 020081e0
 ```
 
-## Usage
+The same Rust core runs on the command line, in the browser (WASM), and in
+native apps (Swift, Kotlin, Java, C#, Python) through [BoltFFI](https://boltffi.dev).
+
+## Layout
+
+```
+core/       Rust encoder, CLI, C FFI, BoltFFI bindings
+frontend/   Web UI (Bun + Vite + WASM)
+python/     Legacy Python wrapper and bundled GNU tools
+```
+
+One core, one frontend. Everything else lives inside one of them.
+
+## CLI
 
 ```bash
-# Pipe a single instruction
-echo "ldp x0, x1, [x2]" | arm-enc
+cd core
+cargo build --release
+./target/release/arm-enc --help
 
-# File input
-arm-enc < instructions.txt
-
-# Mixed ARM32/ARM64 (auto-detected from register names)
-echo -e "mov r0, r1\nmov x0, x1" | arm-enc
+# pipe or file input
+echo "ldp x0, x1, [x2]" | ./target/release/arm-enc
+./target/release/arm-enc < instructions.txt
 ```
 
-Auto-detects architecture: **R registers** → ARM32, **X/W registers** → ARM64.
+Auto-detects architecture from register names: **R registers** -> ARM32,
+**X/W registers** -> ARM64.
 
 ## Supported Instructions
 
@@ -39,53 +52,69 @@ Auto-detects architecture: **R registers** → ARM32, **X/W registers** → ARM6
 | b, bl, ret, nop, adr | nop |
 | Pre/post-indexed LDR/STR (`[x1, #8]!`, `[x1], #8`) | |
 
-**~60 instruction types**, all verified against GNU as (aarch64-none-elf / arm-none-eabi).
+About 60 instruction types, verified against GNU as (`aarch64-none-elf` / `arm-none-eabi`).
 
-## Build
+## Web UI
 
-```bash
-cargo build --release
-./target/release/arm-enc --help
-```
-
-## WASM (Browser / Node.js)
-
-### Build
+The site is a small Vite app. It calls the Rust encoder compiled to WASM, so
+everything runs in the browser with no server.
 
 ```bash
-# Install wasm-bindgen CLI (once)
-cargo install wasm-bindgen-cli
-
-# Build for WASM
-rustup target add wasm32-unknown-unknown
-cargo build --release --features wasm --target wasm32-unknown-unknown
-
-# Generate JS bindings
-wasm-bindgen target/wasm32-unknown-unknown/release/arm_enc.wasm \
-  --out-dir js --target web
+# from the repo root
+bun install
+cd frontend && bun install && cd ..
+bun run dev
 ```
 
-### Use
+Open http://localhost:5173.
 
-```javascript
-import { encode_line, encode } from './js/arm_enc.js';
+`bun run dev` runs `boltffi pack wasm` first, copies the generated package into
+`frontend/src/wasm`, then starts Vite. To rebuild only the site:
 
-// Single instruction
-console.log(encode_line("mov x0, x1"));
-// → "e00301aa:\tmov\tx0, x1"
-
-// Multiple instructions
-console.log(encode("ldr x0, [x1, #8]\nadd r0, r1, r2"));
-// → "2004f0e9:\tldr\tx0, [x1, #8]\n020081e0:\tadd\tr0, r1, r2"
+```bash
+bun run build   # static output in frontend/dist
 ```
 
-TypeScript definitions are included at `js/arm_enc.d.ts`.
+## Bindings (BoltFFI)
 
-See `js/arm_enc.js` for the JS wrapper API.
+BoltFFI replaces the old UniFFI setup. It generates bindings for Swift, Kotlin,
+Java, C#, TypeScript/WASM, and Python from the same exported functions.
 
-## C FFI (Python, Ruby, Go, Zig, C, …)
+```bash
+cargo install boltffi_cli
+cd core
 
-The DLL/SO exposes plain C functions. No extra tooling needed — just link and call.
+boltffi pack wasm      # dist/wasm - WASM + TypeScript + npm package
+boltffi pack apple     # dist/apple - XCFramework + SwiftPM package
+boltffi pack android   # dist/android - jniLibs + Kotlin
+boltffi pack java      # dist/java
+boltffi pack csharp    # dist/csharp
+boltffi pack python    # dist/python
+```
+
+The exported API in `core/src/lib.rs`:
+
+```rust
+#[export]
+pub fn encode_line(input: String) -> String;
+
+#[export]
+pub fn encode(input: String) -> String;
+```
+
+TypeScript usage from the generated package:
+
+```typescript
+import { encodeLine } from "arm-enc";
+
+encodeLine("mov x0, x1"); // "e00301aa:\tmov\tx0, x1"
+```
+
+Swift and Kotlin follow the same names once packed.
+
+## C FFI
+
+The shared library still exports plain C functions for any language.
 
 ```c
 char* arm_enc_encode(const char* input);   // encode, returns malloc'd string
@@ -97,98 +126,29 @@ char* arm_enc_version();                    // version string
 
 ```python
 import ctypes
-lib = ctypes.CDLL("./target/release/arm_enc.dll")  # or .so / .dylib
+lib = ctypes.CDLL("./core/target/release/arm_enc.dll")  # or .so / .dylib
 lib.arm_enc_encode.restype = ctypes.c_char_p
 
 result = lib.arm_enc_encode(b"mov x0, x1\nadd r0, r1, r2")
 print(result.decode())
-# e00301aa:	mov	x0, x1
-# 020081e0:	add	r0, r1, r2
-
 lib.arm_enc_free_string(result)
 ```
 
-### Ruby (FFI)
-
-```ruby
-require 'ffi'
-module ArmEnc
-  extend FFI::Library
-  ffi_lib './target/release/libarm_enc.so'
-  attach_function :arm_enc_encode, [:string], :string
-  attach_function :arm_enc_free_string, [:pointer], :void
-end
-puts ArmEnc.arm_enc_encode("mov x0, x1")
-```
-
-### Go (cgo)
-
-```go
-/*
-#cgo LDFLAGS: -L./target/release -larm_enc
-#include <stdlib.h>
-char* arm_enc_encode(const char* input);
-void arm_enc_free_string(char* s);
-*/
-import "C"
-import "unsafe"
-
-func encode(asm string) string {
-    cStr := C.arm_enc_encode(C.CString(asm))
-    defer C.arm_enc_free_string(cStr)
-    return C.GoString(cStr)
-}
-```
-
-## Cross-Platform Native Bindings (iOS/Android via UniFFI)
-
-Call the encoder natively from **Swift** or **Kotlin**.
-
-```bash
-cargo install uniffi --version 0.32 --features cli
-./bindings/generate.sh
-```
-
-**Swift** (iOS/macOS):
-```swift
-import arm_enc
-let result = arm_enc.encodeLine(input: "mov x0, x1")
-// → "e00301aa:\tmov\tx0, x1"
-```
-
-**Kotlin** (Android):
-```kotlin
-import uniffi.arm_enc.*
-val result = arm_enc.`encodeLine`("mov x0, x1")
-// → "e00301aa:\tmov\tx0, x1"
-```
-
-See [bindings/README.md](bindings/README.md) for full details.
-
 ## How It Works
 
-Direct instruction encoding from the ARM Architecture Reference Manual bit layouts — no external assembler. Runs anywhere Rust compiles: **Windows, Linux, macOS, iOS, Android, WASM**.
+Direct instruction encoding from the ARM Architecture Reference Manual bit
+layouts. The library has no external dependencies at runtime and builds
+wherever Rust builds: Windows, Linux, macOS, iOS, Android, WASM.
 
-## Project Structure
+## Test
 
+```bash
+cd core
+cargo test
 ```
-src/
-  main.rs     — CLI entry point
-  lib.rs      — Library + UniFFI + C FFI + WASM public API
-  parser.rs   — Tokenizer, register/immediate parsing
-  arm64.rs    — ARM64 encoder (~60 instruction types)
-  arm32.rs    — ARM32 encoder (~25 instruction types)
-  error.rs    — Error type
-tests/
-  compare_with_gnu_as.rs — 64 tests verified against GNU as
-js/
-  arm_enc.js      — JS wrapper + API contract
-  arm_enc.d.ts    — TypeScript definitions
-bindings/
-  swift/      — Generated Swift bindings (iOS/macOS)
-  kotlin/     — Generated Kotlin bindings (Android)
-  generate.sh — Script to regenerate UniFFI bindings
-```
+
+`tests/compare_with_gnu_as.rs` checks the encoder against GNU as. It uses the
+bundled binaries in `python/arm_converter/tools`.
 
 ## License
 

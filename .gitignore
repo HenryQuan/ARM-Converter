@@ -1,3 +1,4 @@
+node_modules/
 __pycache__/
 dist/
 *.egg-info/
@@ -5,3 +6,5 @@ dist/
 a.out
 target
 .venv
+.boltffi-wasm-files.json
+.boltffi-pack.lock
