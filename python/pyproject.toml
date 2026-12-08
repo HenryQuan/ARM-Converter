@@ -19,7 +19,7 @@ arm-converter = "arm_converter.__main__:main"
 Homepage = "https://github.com/HenryQuan/ARM-Converter"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/arm_converter"]
+packages = ["arm_converter"]
 
 [tool.hatch.build.targets.sdist]
-include = ["src/arm_converter/**"]
+include = ["arm_converter/**"]
