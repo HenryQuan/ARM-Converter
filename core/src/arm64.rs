@@ -29,7 +29,7 @@ fn b_bl(is_bl: bool, off: u32) -> u32 {
     ic![if is_bl { 0x25 } else { 0x05u32 },31,26, off&0x3FFFFFF,25,0]
 }
 fn mov_wide(sf: u32, oc: u32, hw: u32, imm16: u16, rd: u8) -> u32 {
-    ic![sf,31,31, (((oc>>1)&1)<<7)|0b0100101,30,23, hw,22,21, imm16,20,5, rd,4,0]
+    ic![sf,31,31, (oc<<6)|0b0100101,30,23, hw,22,21, imm16,20,5, rd,4,0]
 }
 fn logical_reg(sf: u32, oc: u32, n: u32, rm: u8, sh: u8, i6: u8, rn: u8, rd: u8) -> u32 {
     ic![sf,31,31, ((oc>>1)&1)<<6|(oc&1)<<5|0b01010,30,24, sh,23,22, n,21,21, 0,20,20,
@@ -74,17 +74,19 @@ fn extr(sf: u32, rm: u8, imms: u8, rn: u8, rd: u8) -> u32 {
     ic![sf,31,31, 0b0010011,30,24, sf,23,23, 1,22,22, 0,21,21, rm,20,16, imms,15,10, rn,9,5, rd,4,0]
 }
 fn adr(rd: u8, imm: i32) -> u32 {
-    let i21 = imm & 0x1FFFFF;
-    ic![0,31,31, 1,30,30, ((i21>>19)&3) as u32,29,28, 0b0000,27,24, (i21&0x7FFFF) as u32,23,5, rd,4,0]
+    let i21 = (imm as u32) & 0x1FFFFF;
+    let immlo = i21 & 3;
+    let immhi = (i21 >> 2) & 0x7FFFF;
+    ic![0,31,31, immlo,30,29, 0b10000,28,24, immhi,23,5, rd,4,0]
 }
 
-/// System register name → u32 sysreg field value
-fn parse_sysreg(s: &str) -> Result<u32> {
+/// System register name → (MRS encoding, MSR encoding), base + field.
+fn parse_sysreg(s: &str) -> Result<(u32, u32)> {
     Ok(match s.to_lowercase().as_str() {
-        "nzcv" => 0x4200,
-        "currentel" => 0x4208,
-        "daif" => 0x4210,
-        "spsel" => 0x4218,
+        "nzcv" => (0xD53B4200, 0xD51B4200),
+        "daif" => (0xD53B4220, 0xD51B4220),
+        "currentel" => (0xD5384240, 0xD5184240),
+        "spsel" => (0xD5384200, 0xD5184200),
         _ => return Err(Error(format!("unknown system register '{}'", s))),
     })
 }
@@ -228,14 +230,36 @@ pub fn encode(mnemonic: &str, operands: &[&str]) -> Result<u32> {
         "mrs" => {
             // mrs Xt, <sysreg>
             let rd = parser::parse_reg(operands.first().ok_or("need Rd")?)?.0;
-            let sysreg = parse_sysreg(operands.get(1).ok_or("need system register")?)?;
-            Ok(0xD53B0000 | sysreg | (rd as u32 & 0x1F))
+            let (base, _) = parse_sysreg(operands.get(1).ok_or("need system register")?)?;
+            Ok(base | (rd as u32 & 0x1F))
         }
         "msr" => {
             // msr <sysreg>, Xn
-            let sysreg = parse_sysreg(operands.first().ok_or("need system register")?)?;
+            let (_, base) = parse_sysreg(operands.first().ok_or("need system register")?)?;
             let rn = parser::parse_reg(operands.get(1).ok_or("need Rn")?)?.0;
-            Ok(0xD51B0000 | sysreg | ((rn as u32 & 0x1F) << 5))
+            Ok(base | (rn as u32 & 0x1F))
+        }
+
+        "movz"|"movn"|"movk" => {
+            if operands.len()<2{return Err(Error("needs Rd,#imm".into()));}
+            let(rd,w)=parser::parse_reg(operands[0])?;let sf=sf_from(w);
+            let imm=parser::parse_imm(operands[1])?;
+            if imm>0xFFFF{return Err(Error("16-bit immediate max".into()));}
+            let hw=if operands.len()>2{
+                let last=operands[operands.len()-1];
+                last.find('#').and_then(|p| last[p+1..].trim().parse::<u32>().ok()).unwrap_or(0)/16
+            }else{0};
+            if hw>3{return Err(Error("shift out of range".into()));}
+            let oc=match mnemonic{"movz"=>2,"movn"=>0,_=>3};
+            Ok(mov_wide(sf,oc,hw,imm as u16,rd))
+        }
+
+        "neg"|"negs" => {
+            if operands.len()<2{return Err(Error("neg needs Rd,Rm".into()));}
+            let(rd,w)=parser::parse_reg(operands[0])?;let sf=sf_from(w);
+            let rm=parser::parse_reg(operands[1])?.0;
+            let s=matches!(mnemonic,"negs")as u32;
+            Ok(addsub_reg(sf,1,s,rm,0,0,31,rd))
         }
 
         "adr" => {
