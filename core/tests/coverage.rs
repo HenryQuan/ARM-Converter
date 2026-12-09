@@ -166,7 +166,7 @@ fn corpus_coverage() {
         let mut roundtrip = false;
         let ok = match &encoded {
             Ok((word, hex)) => {
-                let decoded = decode::decode_line(hex);
+                let decoded = decode::decode_line_arch(hex, arch64);
                 if !decoded.starts_with("error") {
                     if let Ok((word2, _)) = encode_hex(arch64, decoded.trim()) {
                         roundtrip = word2 == *word;

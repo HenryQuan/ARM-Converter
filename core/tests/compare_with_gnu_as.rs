@@ -7,6 +7,26 @@ static TEST_ID: AtomicU32 = AtomicU32::new(0);
 /// Integration test: compare our encoder output with GNU assembler + objdump.
 const TOOLS_DIR: &str = "../python/arm_converter/tools";
 
+/// Pull the 8-digit hex codes out of objdump -d output.
+fn objdump_hex_codes(stdout: &str) -> Vec<String> {
+    let mut codes = Vec::new();
+    for line in stdout.lines() {
+        let line = line.trim();
+        // objdump format: "   addr:\thex_code\tmnemonic ..."
+        if let Some(pos) = line.find(":\t") {
+            let after_colon = &line[pos+2..]; // skip past ":\t"
+            // hex_code is the first token (8 hex chars)
+            if let Some(end) = after_colon.find(|c: char| c == '\t' || c == ' ') {
+                let hex_code = &after_colon[..end];
+                if hex_code.len() == 8 && hex_code.chars().all(|c| c.is_ascii_hexdigit()) {
+                    codes.push(hex_code.to_string());
+                }
+            }
+        }
+    }
+    codes
+}
+
 fn gnu_assemble_arm64(source: &str) -> Result<String, String> {
     let cwd = std::env::current_dir().map_err(|e| e.to_string())?;
     let as_path = cwd.join(TOOLS_DIR).join("aarch64-none-elf-as.exe");
@@ -51,23 +71,7 @@ fn gnu_assemble_arm64(source: &str) -> Result<String, String> {
     let _ = std::fs::remove_file(&obj_file);
 
     let stdout = String::from_utf8_lossy(&obj_output.stdout);
-    
-    let mut codes = Vec::new();
-    for line in stdout.lines() {
-        let line = line.trim();
-        // objdump format: "   addr:\thex_code\tmnemonic ..."
-        if let Some(pos) = line.find(":\t") {
-            let after_colon = &line[pos+2..]; // skip past ":\t"
-            // hex_code is the first token (8 hex chars)
-            if let Some(end) = after_colon.find(|c: char| c == '\t' || c == ' ') {
-                let hex_code = &after_colon[..end];
-                if hex_code.len() == 8 && hex_code.chars().all(|c| c.is_ascii_hexdigit()) {
-                    codes.push(hex_code.to_string());
-                }
-            }
-        }
-    }
-    Ok(codes.join("\n"))
+    Ok(objdump_hex_codes(&stdout).join("\n"))
 }
 
 fn our_arm64(source: &str) -> Result<Vec<String>, String> {
@@ -98,10 +102,12 @@ macro_rules! assert_encodes {
             let source = $source;
             let gnu = match gnu_assemble_arm64(source) {
                 Ok(v) => v,
-                Err(e) => {
+                // Missing tools is fine; `as` rejecting the source is not.
+                Err(e) if e.starts_with("tools not found") => {
                     eprintln!("GNU as unavailable: {}", e);
                     return;
                 }
+                Err(e) => panic!("GNU as rejected the source: {}", e),
             };
             let ours = match our_arm64(source) {
                 Ok(v) => v,
@@ -273,10 +279,12 @@ ret x5
 fn bulk_compare() {
     let gnu = match gnu_assemble_arm64(BULK_SOURCE) {
         Ok(v) => v,
-        Err(e) => {
+        // Missing tools is fine; `as` rejecting the source is not.
+        Err(e) if e.starts_with("tools not found") => {
             eprintln!("GNU as unavailable: {}", e);
             return;
         }
+        Err(e) => panic!("GNU as rejected the source: {}", e),
     };
     let ours = match our_arm64(BULK_SOURCE) {
         Ok(v) => v,
@@ -302,5 +310,131 @@ fn bulk_compare() {
             eprintln!("    ours: {}", o);
         }
         panic!("{} mismatches", mismatches.len());
+    }
+}
+
+// ── ARM32 (arm-none-eabi) ─────────────────────────────────────────
+
+fn gnu_assemble_arm32(source: &str) -> Result<String, String> {
+    let cwd = std::env::current_dir().map_err(|e| e.to_string())?;
+    let as_path = cwd.join(TOOLS_DIR).join("arm-none-eabi-as.exe");
+    let objdump_path = cwd.join(TOOLS_DIR).join("arm-none-eabi-objdump.exe");
+
+    if !as_path.exists() || !objdump_path.exists() {
+        return Err(format!("tools not found at {:?} / {:?}", as_path, objdump_path));
+    }
+
+    let id = TEST_ID.fetch_add(1, Ordering::SeqCst);
+    let asm_file = cwd.join(format!("test_input_{}.s", id));
+    let obj_file = cwd.join(format!("test_output_{}.o", id));
+    std::fs::write(&asm_file, source).map_err(|e| e.to_string())?;
+
+    let as_output = Command::new(&as_path)
+        .arg(asm_file.to_str().unwrap()).arg("-o").arg(obj_file.to_str().unwrap())
+        .output().map_err(|e| e.to_string())?;
+    if !as_output.status.success() {
+        let stderr = String::from_utf8_lossy(&as_output.stderr);
+        let _ = std::fs::remove_file(&asm_file);
+        let _ = std::fs::remove_file(&obj_file);
+        return Err(format!("as failed: {}", stderr.trim()));
+    }
+
+    let obj_output = Command::new(&objdump_path)
+        .arg("-d").arg(obj_file.to_str().unwrap())
+        .output().map_err(|e| e.to_string())?;
+    let _ = std::fs::remove_file(&asm_file);
+    let _ = std::fs::remove_file(&obj_file);
+    if !obj_output.status.success() {
+        let stderr = String::from_utf8_lossy(&obj_output.stderr);
+        return Err(format!("objdump failed: {}", stderr.trim()));
+    }
+
+    let stdout = String::from_utf8_lossy(&obj_output.stdout);
+    Ok(objdump_hex_codes(&stdout).join("\n"))
+}
+
+fn our_arm32(source: &str) -> Result<Vec<String>, String> {
+    let mut out = Vec::new();
+    for line in source.lines() {
+        let line = line.trim();
+        if line.is_empty() || line.starts_with('#') || line.starts_with('.') {
+            continue;
+        }
+        let (mnemonic, rest) = line.split_once(|c: char| c.is_whitespace()).unwrap_or((line, ""));
+        let tokens = arm_enc::parser::tokenize(rest.trim());
+        match arm_enc::arm32::encode(&mnemonic.to_lowercase(), &tokens) {
+            Ok(code) => {
+                let bytes: [u8; 4] = code.to_be_bytes();
+                out.push(format!("{:02x}{:02x}{:02x}{:02x}",
+                    bytes[0], bytes[1], bytes[2], bytes[3]));
+            }
+            Err(e) => return Err(format!("line '{}': {}", line, e.0)),
+        }
+    }
+    Ok(out)
+}
+
+macro_rules! assert_encodes_a32 {
+    ($name:ident, $source:expr) => {
+        #[test]
+        fn $name() {
+            let source = $source;
+            let gnu = match gnu_assemble_arm32(source) {
+                Ok(v) => v,
+                // Missing tools is fine; `as` rejecting the source is not.
+                Err(e) if e.starts_with("tools not found") => {
+                    eprintln!("GNU as unavailable: {}", e);
+                    return;
+                }
+                Err(e) => panic!("GNU as rejected the source: {}", e),
+            };
+            let ours = match our_arm32(source) {
+                Ok(v) => v,
+                Err(e) => panic!("our encoder failed: {}", e),
+            };
+            let gnu_codes: Vec<&str> = gnu.lines().collect();
+            assert_eq!(gnu_codes.len(), ours.len(),
+                "line count: gnu={} ours={}", gnu_codes.len(), ours.len());
+            for (i, (g, o)) in gnu_codes.iter().zip(ours.iter()).enumerate() {
+                assert_eq!(*g, o, "line {}", i+1);
+            }
+        }
+    };
+}
+
+// ── A32 conditional suffix tests ──────────────────────────────────
+
+assert_encodes_a32!(test_movne, "movne r0, r1\n");
+assert_encodes_a32!(test_addeq, "addeq r0, r1, #42\n");
+assert_encodes_a32!(test_cmpne, "cmpne r0, #1\n");
+assert_encodes_a32!(test_ldreq, "ldreq r0, [r1, #8]\n");
+assert_encodes_a32!(test_strne_neg, "strne r0, [r1, #-8]\n");
+assert_encodes_a32!(test_teq, "teq r0, #1\n");
+assert_encodes_a32!(test_teqne, "teqne r0, #1\n");
+
+// ── branches ──────────────────────────────────────────────────────
+
+// GAS rejects "#N" on branches; its PC-relative form is ".+N". ARM branches
+// are PC-relative (PC = instruction + 8), so ".+8" is our "#0" and ".+16" is
+// our "#8". "bal" is "b" + "al", a plain branch with no link bit, as GAS does.
+#[test]
+fn a32_branches_match_gnu_as() {
+    let gnu = match gnu_assemble_arm32("blt .+8\nbal .+8\nb .+16\n") {
+        Ok(v) => v,
+        Err(e) if e.starts_with("tools not found") => {
+            eprintln!("GNU as unavailable: {}", e);
+            return;
+        }
+        Err(e) => panic!("GNU as rejected the source: {}", e),
+    };
+    let ours = match our_arm32("blt #0\nbal #0\nb #8\n") {
+        Ok(v) => v,
+        Err(e) => panic!("our encoder failed: {}", e),
+    };
+    let gnu_codes: Vec<&str> = gnu.lines().collect();
+    assert_eq!(gnu_codes.len(), ours.len(),
+        "line count: gnu={} ours={}", gnu_codes.len(), ours.len());
+    for (i, (g, o)) in gnu_codes.iter().zip(ours.iter()).enumerate() {
+        assert_eq!(*g, o.as_str(), "line {}", i + 1);
     }
 }

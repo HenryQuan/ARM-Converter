@@ -30,15 +30,15 @@ resolved first before there is an offset to encode.
 
 | | |
 |---|---|
-| compiler lines that encode | 6,410 of 8,364 (76.6%) |
+| compiler lines that encode | 6,651 of 8,364 (79.5%) |
 | AArch64 | 3,219 of 4,099 (78.5%) |
-| ARMv7 | 3,191 of 4,265 (74.8%) |
-| unique instruction forms | 999 of 1,590 (62.8%) |
-| roundtrip of encoded lines | 6,410 of 6,410 (100%) |
+| ARMv7 | 3,432 of 4,265 (80.5%) |
+| unique instruction forms | 1,050 of 1,590 (66.0%) |
+| roundtrip of encoded lines | 6,651 of 6,651 (100%) |
 
-About half of the misses are SIMD and floating point. After that come the
-missing scalar instructions and ARM32 condition suffixes like `moveq` and
-`bxlt`.
+About three quarters of the misses are SIMD and floating point. ARM32
+condition suffixes (`movne`, `addeq`, `blt`) encode now; the 24 that still
+fail are `movw<cond>`, which needs the wide-immediate form first.
 
 It is not 99%. Not close yet. SIMD and floating point is the big one, and that
 will take a while.

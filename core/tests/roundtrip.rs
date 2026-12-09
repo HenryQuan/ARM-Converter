@@ -53,6 +53,12 @@ const A32: &[&str] = &[
     "bic r0, r0, r1, lsl r2", "and r0, r2, r0, lsr r1",
     "dmb ish", "dsb sy", "isb",
     "nop",
+    // conditional suffixes
+    "movne r0, r1", "addeq r0, r1, #42", "cmpne r0, #1",
+    "ldreq r0, [r1, #8]", "strne r0, [r1, #-8]",
+    "blt #8", "bne #-4",
+    // edge cases: bal is b + al (plain branch, no link); teq must not split
+    "bal #8", "teq r0, #1",
 ];
 
 fn encode_line(line: &str, is64: bool) -> u32 {
@@ -73,7 +79,8 @@ fn to_hex(word: u32) -> String {
 fn check(corpus: &[&str], is64: bool) {
     for line in corpus {
         let word = encode_line(line, is64);
-        let decoded = arm_enc::decode::decode_line(&to_hex(word));
+        // arch is known here, so ambiguous words can't be guessed wrong
+        let decoded = arm_enc::decode::decode_line_arch(&to_hex(word), is64);
         assert!(!decoded.starts_with("error"), "{} -> {:#010X}: {}", line, word, decoded);
         let reencoded = encode_line(&decoded, is64);
         assert_eq!(word, reencoded, "{} decoded as '{}'", line, decoded);
