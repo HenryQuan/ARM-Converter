@@ -109,7 +109,39 @@ fn parse_reglist(s: &str) -> Result<u16> {
 
 // ── dispatch ─────────────────────────────────────────────────────
 
+pub const CONDS: [&str; 16] = [
+    "eq", "ne", "cs", "cc", "mi", "pl", "vs", "vc", "hi", "ls", "ge", "lt", "gt", "le", "al", "nv",
+];
+
+/// Split "movne" into ("mov", 1). Only exact two-letter condition suffixes.
+fn split_cond(m: &str) -> Option<(&str, u32)> {
+    if m.len() < 3 {
+        return None;
+    }
+    let (base, suffix) = m.split_at(m.len() - 2);
+    let idx = CONDS.iter().position(|c| *c == suffix)?;
+    Some((base, idx as u32))
+}
+
+/// `movne` is `mov` with bits 31-28 set to ne. The full mnemonic is tried
+/// first and the suffix is only stripped when the base encodes on its own,
+/// so `teq` never becomes `t` + `eq`.
 pub fn encode(mnemonic: &str, operands: &[&str]) -> Result<u32> {
+    let m = mnemonic.trim().to_lowercase();
+    match encode_inner(&m, operands) {
+        Ok(code) => Ok(code),
+        Err(e) => {
+            if let Some((base, cond)) = split_cond(&m) {
+                if let Ok(code) = encode_inner(base, operands) {
+                    return Ok((code & !0xF000_0000) | (cond << 28));
+                }
+            }
+            Err(e)
+        }
+    }
+}
+
+fn encode_inner(mnemonic: &str, operands: &[&str]) -> Result<u32> {
     match mnemonic {
         "nop" => Ok(0xE1A00000),
 
@@ -161,16 +193,16 @@ pub fn encode(mnemonic: &str, operands: &[&str]) -> Result<u32> {
             Ok(data_proc(opcode, false, rn, rd, encode_operand2(rm_shift, shift_kind, shift_amt, reg_shift), false))
         }
 
-        "add" | "adds" | "sub" | "subs" | "cmp" | "and" | "orr" | "eor" | "bic" | "ands" | "tst" => {
+        "add" | "adds" | "sub" | "subs" | "cmp" | "and" | "orr" | "eor" | "bic" | "ands" | "tst" | "teq" => {
             let opcode: u8 = match mnemonic {
                 "and" | "ands" => 0, "eor" => 1, "sub" | "subs" => 2, "rsb" => 3,
-                "add" | "adds" => 4, "tst" => 8, "cmp" => 10, "orr" => 12, "bic" => 14,
+                "add" | "adds" => 4, "tst" => 8, "teq" => 9, "cmp" => 10, "orr" => 12, "bic" => 14,
                 _ => 0
             };
-            let s = matches!(mnemonic, "cmp" | "tst" | "ands" | "adds" | "subs");
-            let needs_rn = !matches!(mnemonic, "cmp" | "tst");
+            let s = matches!(mnemonic, "cmp" | "tst" | "teq" | "ands" | "adds" | "subs");
+            let needs_rn = !matches!(mnemonic, "cmp" | "tst" | "teq");
             
-            if matches!(mnemonic, "cmp" | "tst") && operands.len() < 2 {
+            if matches!(mnemonic, "cmp" | "tst" | "teq") && operands.len() < 2 {
                 return Err(Error(format!("{} needs Rn, Rm/imm", mnemonic)));
             }
             if needs_rn && operands.len() < 3 {
@@ -264,6 +296,9 @@ pub fn encode(mnemonic: &str, operands: &[&str]) -> Result<u32> {
         }
 
         // ── branch ───────────────────────────────────────────────
+        // "bal" is not handled here: the suffix stripper reads it as "b" +
+        // "al", an unconditional branch with no link bit, which is what GNU
+        // as produces. There is no BAL instruction in the architecture.
         "b" | "bl" => {
             let off = parser::parse_imm(operands.first().ok_or("b/bl needs offset")?)?;
             if off % 4 != 0 { return Err(Error("offset not word-aligned".into())); }

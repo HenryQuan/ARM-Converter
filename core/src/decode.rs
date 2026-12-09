@@ -605,8 +605,11 @@ fn decode_a32(w: u32) -> Option<String> {
         return Some(format!("{} {}", mnemonic, name));
     }
 
-    if (w >> 28) != 0xE {
-        return None;
+    // Conditional instruction: decode the AL form, then glue the condition
+    // suffix onto the mnemonic so "movne" round-trips.
+    let cond = (w >> 28) & 0xF;
+    if cond != 0xE {
+        return decode_a32_cond(w, cond);
     }
 
     // nop
@@ -702,6 +705,19 @@ fn decode_a32(w: u32) -> Option<String> {
     None
 }
 
+/// Decode a conditional A32 word: force the condition to AL, decode, then
+/// append the suffix to the mnemonic ("mov r0, r1" -> "movne r0, r1").
+fn decode_a32_cond(w: u32, cond: u32) -> Option<String> {
+    let suffix = CONDS[cond as usize];
+    let al = decode_a32((w & !0xF000_0000) | 0xE000_0000)?;
+    let (mnem, rest) = al.split_once(' ').unwrap_or((al.as_str(), ""));
+    if rest.is_empty() {
+        Some(format!("{}{}", mnem, suffix))
+    } else {
+        Some(format!("{}{} {}", mnem, suffix, rest))
+    }
+}
+
 fn decode_data_proc(w: u32) -> Option<String> {
     let immediate = (w >> 25) & 1 == 1;
     let opcode = (w >> 21) & 0xF;
@@ -717,6 +733,7 @@ fn decode_data_proc(w: u32) -> Option<String> {
         3 => "rsb",
         4 => "add",
         8 => "tst",
+        9 => "teq",
         10 => "cmp",
         12 => "orr",
         13 => "mov",
@@ -769,7 +786,7 @@ fn decode_data_proc(w: u32) -> Option<String> {
         ""
     };
 
-    if base == "tst" || base == "cmp" {
+    if base == "tst" || base == "cmp" || base == "teq" {
         return Some(format!("{} {}, {}", base, r32(rn), operand));
     }
     if base == "mov" || base == "mvn" {
@@ -798,21 +815,23 @@ fn verify(text: &str, arm64: bool, word: u32) -> bool {
     matches!(encoded, Ok(code) if code == word)
 }
 
-fn decode_word(word: u32) -> Option<String> {
-    let a64 = decode_a64(word);
-    let a32 = decode_a32(word);
-
-    if let Some(text) = &a64 {
-        if verify(text, true, word) {
-            return Some(text.clone());
+fn decode_word_pref(word: u32, arch64: bool) -> Option<String> {
+    // Preferred arch first, then the other. A word can be valid in both
+    // (an A32 conditional str is also a plausible A64 branch), so context
+    // decides; without it we guess ARM64.
+    let mut unverified: Option<String> = None;
+    for prefer64 in [arch64, !arch64] {
+        let text = if prefer64 { decode_a64(word) } else { decode_a32(word) };
+        if let Some(t) = text {
+            if verify(&t, prefer64, word) {
+                return Some(t);
+            }
+            if unverified.is_none() {
+                unverified = Some(t);
+            }
         }
     }
-    if let Some(text) = &a32 {
-        if verify(text, false, word) {
-            return Some(text.clone());
-        }
-    }
-    a64.or(a32)
+    unverified
 }
 
 fn parse_hex(token: &str) -> Option<u32> {
@@ -827,6 +846,13 @@ fn parse_hex(token: &str) -> Option<u32> {
 
 /// Decode a single line of hex (8 digits, optional 0x and trailing colon).
 pub fn decode_line(input: &str) -> String {
+    decode_line_arch(input, true)
+}
+
+/// Decode a single line of hex with the architecture known. Words valid in
+/// both ISAs (an A32 conditional str is also a plausible A64 branch) resolve
+/// toward `arch64` instead of guessing ARM64.
+pub fn decode_line_arch(input: &str, arch64: bool) -> String {
     let input = input.trim();
     if input.is_empty() || input.starts_with('#') || input.starts_with('.') {
         return String::new();
@@ -841,7 +867,7 @@ pub fn decode_line(input: &str) -> String {
             );
         }
     };
-    match decode_word(word) {
+    match decode_word_pref(word, arch64) {
         Some(text) => text,
         None => format!("error: no instruction for {}", token),
     }

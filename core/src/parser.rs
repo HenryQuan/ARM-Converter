@@ -47,6 +47,8 @@ pub fn parse_reg(s: &str) -> Result<(u8, u8)> {
 /// Parse an immediate value (#123, $0x1A, -8, 42, etc.)
 pub fn parse_imm(s: &str) -> Result<u64> {
     let s = s.trim().trim_start_matches(|c: char| c == '#' || c == '$');
+    // decoded branches come back as "#+8", so strip a leading plus too
+    let s = s.strip_prefix('+').unwrap_or(s);
     if s.starts_with('-') {
         // Negative value: parse as i64, convert to two's complement u64
         let val: i64 = s.parse().map_err(|_| Error(format!("bad immediate '{}'", s)))?;
@@ -102,6 +104,16 @@ pub fn is_arm64(mnemonic: &str, operands: &[&str]) -> bool {
     }
     if has_arm32 { return false; }
     if has_arm64 { return true; }
+    // Registerless conditional branches (beq, blt) are ARM32; bare b/bl
+    // stay ambiguous and fall through to the ARM64 default below.
+    if m_low.len() >= 3 && m_low.starts_with('b') {
+        let (base, suffix) = m_low.split_at(m_low.len() - 2);
+        if matches!(base, "b" | "bl")
+            && crate::arm32::CONDS.iter().any(|c| *c == suffix)
+        {
+            return false;
+        }
+    }
     // Ambiguous (e.g. bare nop, ret): default to ARM64
     true
 }
