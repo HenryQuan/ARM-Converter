@@ -35,7 +35,14 @@
                 <div class="panel">
                     <div class="panel-head">
                         <span>Machine code</span>
-                        <button class="copy" id="copy" type="button">Copy</button>
+                        <span class="head-controls">
+                            <label class="switch">
+                                <input type="checkbox" id="bigendian" aria-label="show bytes big endian" />
+                                <span class="track"></span>
+                            </label>
+                            <span class="hint" id="endianness">little endian</span>
+                            <button class="copy" id="copy" type="button">Copy</button>
+                        </span>
                     </div>
                     <textarea
                         id="hex"
@@ -52,6 +59,9 @@
                 <button type="button" data-example="ldp x0, x1, [x2]">ldp x0, x1, [x2]</button>
                 <button type="button" data-example="add r0, r1, r2">add r0, r1, r2</button>
                 <button type="button" data-example="push {r4, lr}">push {r4, lr}</button>
+                <button type="button" data-example="movne r0, r1">movne r0, r1</button>
+                <button type="button" data-example="ldr r0, [r1, #8]">ldr r0, [r1, #8]</button>
+                <button type="button" data-example="mov x0, #42">mov x0, #42</button>
             </section>
         </main>
 

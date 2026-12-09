@@ -6,8 +6,14 @@ const asmBox = document.querySelector<HTMLTextAreaElement>("#asm")!;
 const hexBox = document.querySelector<HTMLTextAreaElement>("#hex")!;
 const detected = document.querySelector<HTMLSpanElement>("#detected")!;
 const copyButton = document.querySelector<HTMLButtonElement>("#copy")!;
+const endianToggle = document.querySelector<HTMLInputElement>("#bigendian")!;
+const endiannessLabel = document.querySelector<HTMLSpanElement>("#endianness")!;
 
 let ready = false;
+let bigEndian = false;
+// Canonical little-endian hex, one word per line. The core always emits LE;
+// the endianness toggle only changes how these bytes are shown and fed back.
+let leHex = "";
 
 async function boot() {
     const response = await fetch(wasmUrl);
@@ -32,6 +38,18 @@ function detectArchitecture(source: string): string {
     return "auto-detect";
 }
 
+// The core emits little-endian bytes. Big-endian display shows each 32-bit
+// word reversed. The swap is its own inverse, so it converts both ways.
+function swapBytesPerWord(text: string): string {
+    return text
+        .split("\n")
+        .map((line) => {
+            if (!/^[0-9a-fA-F]{8}$/.test(line)) return line;
+            return line.slice(6) + line.slice(4, 6) + line.slice(2, 4) + line.slice(0, 2);
+        })
+        .join("\n");
+}
+
 // encode() returns "HEX:\tmnemonic\toperands" per line. The hex pane only
 // wants the bytes, so drop everything after the colon.
 function toHexText(source: string): string {
@@ -47,6 +65,10 @@ function toHexText(source: string): string {
         .join("\n");
 }
 
+function renderHex() {
+    hexBox.value = bigEndian ? swapBytesPerWord(leHex) : leHex;
+}
+
 function toAsmText(source: string): string {
     return decode(source);
 }
@@ -60,7 +82,8 @@ function debounce(run: () => void) {
 asmBox.addEventListener("input", () => {
     if (!ready) return;
     debounce(() => {
-        hexBox.value = toHexText(asmBox.value);
+        leHex = toHexText(asmBox.value);
+        renderHex();
         detected.textContent = detectArchitecture(asmBox.value);
     });
 });
@@ -68,9 +91,18 @@ asmBox.addEventListener("input", () => {
 hexBox.addEventListener("input", () => {
     if (!ready) return;
     debounce(() => {
-        asmBox.value = toAsmText(hexBox.value);
+        leHex = bigEndian ? swapBytesPerWord(hexBox.value) : hexBox.value;
+        asmBox.value = toAsmText(leHex);
         detected.textContent = detectArchitecture(asmBox.value);
     });
+});
+
+endianToggle.addEventListener("change", () => {
+    bigEndian = endianToggle.checked;
+    endiannessLabel.textContent = bigEndian ? "BIG ENDIAN" : "little endian";
+    // The instruction is unchanged, only its byte order, so re-project the
+    // canonical LE hex instead of re-encoding.
+    renderHex();
 });
 
 copyButton.addEventListener("click", async () => {
@@ -82,7 +114,8 @@ copyButton.addEventListener("click", async () => {
 
 function show(assembly: string) {
     asmBox.value = assembly;
-    hexBox.value = toHexText(assembly);
+    leHex = toHexText(assembly);
+    renderHex();
     detected.textContent = detectArchitecture(assembly);
 }
 
