@@ -133,6 +133,11 @@ fn corpus_coverage() {
     let mut examples: BTreeMap<String, Vec<String>> = BTreeMap::new();
     let mut cats: BTreeMap<&'static str, usize> = BTreeMap::new();
     let mut other_examples: BTreeMap<String, Vec<String>> = BTreeMap::new();
+    // (arch64, mnemonic) -> failed line count, for the verbose dump below.
+    let mut fail_by_arch: BTreeMap<(bool, String), usize> = BTreeMap::new();
+    // category -> (mnemonic, line) -> count, for the verbose dump below.
+    let mut cat_detail: BTreeMap<&'static str, BTreeMap<(String, String), usize>> =
+        BTreeMap::new();
 
     let mut ok_a64 = 0usize;
     let mut ok_a32 = 0usize;
@@ -174,8 +179,14 @@ fn corpus_coverage() {
                     branch_target_fail += 1;
                 } else {
                     *failures.entry(mnemonic.clone()).or_default() += 1;
+                    *fail_by_arch.entry((arch64, mnemonic.clone())).or_default() += 1;
                     let cat = category(arch64, &mnemonic, line);
                     *cats.entry(cat).or_default() += 1;
+                    *cat_detail
+                        .entry(cat)
+                        .or_default()
+                        .entry((mnemonic.clone(), line.to_string()))
+                        .or_default() += 1;
                     if cat == "other" {
                         let list = other_examples.entry(mnemonic.clone()).or_default();
                         if list.len() < 2 {
@@ -321,6 +332,53 @@ fn corpus_coverage() {
         println!("\nroundtrip failures ({}):", rt_bad.len());
         for f in rt_bad.iter().take(20) {
             println!("  {} {}", if f.arch64 { "a64" } else { "a32" }, f.text);
+        }
+    }
+
+    // Verbose dump for planning work: set ARM_COV_VERBOSE=1 to print every
+    // failing mnemonic split by architecture, plus a per-category breakdown.
+    if std::env::var("ARM_COV_VERBOSE").is_ok() {
+        println!("\n== verbose: failures by (arch, mnemonic) ==");
+        let mut v: Vec<(&(bool, String), &usize)> = fail_by_arch.iter().collect();
+        v.sort_by_key(|(_, n)| std::cmp::Reverse(**n));
+        for ((arch64, mn), n) in v {
+            println!(
+                "  {} {:14} {:5}",
+                if *arch64 { "a64" } else { "a32" },
+                mn,
+                n
+            );
+        }
+
+        println!("\n== verbose: per-category mnemonic totals ==");
+        // Sum each category's line counts straight from cat_detail; the earlier
+        // `cats` map was already folded into a Vec for the main report.
+        let cat_line_total = |cat: &str| -> usize {
+            cat_detail
+                .get(cat)
+                .map(|d| d.values().sum())
+                .unwrap_or(0)
+        };
+        let mut cat_names: Vec<&'static str> = cat_detail.keys().copied().collect();
+        cat_names.sort_by_key(|c| std::cmp::Reverse(cat_line_total(c)));
+        for cat in cat_names {
+            let detail = cat_detail.get(cat).unwrap();
+            // fold mnemonic -> total lines
+            let mut by_mn: BTreeMap<String, usize> = BTreeMap::new();
+            for ((mn, _), n) in detail {
+                *by_mn.entry(mn.clone()).or_default() += n;
+            }
+            let mut bm: Vec<(String, usize)> = by_mn.into_iter().collect();
+            bm.sort_by_key(|(_, n)| std::cmp::Reverse(*n));
+            println!(
+                "\n  [{}] {} lines, {} distinct mnemonics",
+                cat,
+                cat_line_total(cat),
+                bm.len()
+            );
+            for (mn, n) in bm.iter().take(40) {
+                println!("      {:14} {:5}", mn, n);
+            }
         }
     }
 
